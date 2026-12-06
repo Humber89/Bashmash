@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://mipgv6diqg1a"]
 
-[ext_resource type="Texture2D" uid="uid://2upvv2igqqh4" path="res://Bashmash/icon.svg" id="1_1piol"]
-[ext_resource type="Script" uid="uid://cosfml6d75cc8" path="res://Bashmash/placeholder_enemy.gd" id="1_8ayjk"]
+[ext_resource type="Texture2D" uid="uid://2upvv2igqqh4" path="res://icon.svg" id="1_1piol"]
+[ext_resource type="Script" uid="uid://cosfml6d75cc8" path="res://placeholder_enemy.gd" id="1_8ayjk"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8ayjk"]
 size = Vector2(128, 128)

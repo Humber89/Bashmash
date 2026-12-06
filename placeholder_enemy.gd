@@ -1,6 +1,6 @@
 extends CharacterBody2D
 
-var health = 20
+var health = 100
 
 func damage(amount):
 	health -= amount

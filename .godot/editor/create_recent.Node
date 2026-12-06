@@ -1,3 +1,4 @@
+CanvasLayer
 CollisionShape2D
 CharacterBody2D
 Timer

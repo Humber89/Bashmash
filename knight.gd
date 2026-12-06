@@ -4,29 +4,44 @@ extends CharacterBody2D
 @export var move_range := 150
 @export var damage := 10
 
-enum states{moving, attacking, ability}
+enum states{moving, attacking, ability, no_target}
 var current_state : states = states.moving
 
 var target_enemy : Node2D = null
 
+var steps : float = 0
 
 func _physics_process(delta: float) -> void:
 	print(str(target_enemy))
 	if target_enemy == null:
 		target_enemy = find_target()
+		steps = 0
+		current_state = states.no_target
 	else:
 		$Nav.target_position = target_enemy.global_position
 		if position.distance_to($Nav.target_position) >= move_range:
 			velocity = to_local($Nav.get_next_path_position()).normalized() * speed * delta
 			current_state = states.moving
+			steps += delta
 		else:
+			if velocity != Vector2.ZERO:
+				steps = 0
 			velocity = Vector2.ZERO
 			current_state = states.attacking
+			steps += delta
 		
 		if current_state == states.attacking and $Attack.time_left == 0:
-			target_enemy.damage(damage)
+			steps = 0
+			delay_damage()
 			$Attack.start()
-		
+	
+	
+	if current_state == states.moving:
+		rotation = sin( (8 * PI) * steps) * (PI/12)
+	elif current_state == states.attacking:
+		rotation = sin( (6 * PI) * steps + (PI/9.245)) * (PI/-8) + (PI/24)
+	else:
+		rotation = 0
 	move_and_slide()
 
 
@@ -53,3 +68,7 @@ func find_target():
 		index += 1
 	print("how did we get here")
 	return available_enemies[0]
+
+func delay_damage():
+	await get_tree().create_timer(.232).timeout
+	target_enemy.damage(damage)
