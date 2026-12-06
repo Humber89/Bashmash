@@ -64,7 +64,7 @@ func find_target():
 	var total_distance : float = 0
 	for enemy in available_enemies:
 		total_distance += enemy.global_position.distance_to(global_position)
-	var random_num = randf()
+	var random_num = randf_range(0,available_enemies.size() - 1)
 	var chance_count : float = 0
 	var chances : Array[float]
 	for enemy in available_enemies:
