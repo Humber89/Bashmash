@@ -81,7 +81,7 @@ func find_target():
 	return available_enemies[0]
 
 func delay_damage():
-	await get_tree().create_timer(.464 / boost_atk_speed_amount).timeout
+	await get_tree().create_timer(.464 / (base_atk_speed/$Attack.wait_time)).timeout
 	target_enemy.damage(damage)
 
 
