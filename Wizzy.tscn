@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://bykogghlbm3bg"]
+
+[ext_resource type="Script" uid="uid://dtkxuynhn4qu" path="res://wizzy.gd" id="1_spomu"]
+[ext_resource type="Texture2D" uid="uid://brfhhclgl5cyk" path="res://art/wizzy.png" id="2_mqbs0"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nsuie"]
+size = Vector2(48, 18)
+
+[node name="Wizzy" type="CharacterBody2D" unique_id=111822820 groups=["Player"]]
+script = ExtResource("1_spomu")
+
+[node name="Icon" type="Sprite2D" parent="." unique_id=1938456628]
+texture_filter = 1
+position = Vector2(0, 60)
+scale = Vector2(3, 3)
+texture = ExtResource("2_mqbs0")
+offset = Vector2(0, -20)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1842301517]
+position = Vector2(0, 51)
+shape = SubResource("RectangleShape2D_nsuie")
+
+[node name="Nav" type="NavigationAgent2D" parent="." unique_id=647768291]
+debug_enabled = true
+
+[node name="Attack" type="Timer" parent="." unique_id=2023211236]
+wait_time = 0.666
+one_shot = true
+autostart = true

@@ -84,12 +84,13 @@ func find_target():
 
 func delay_damage():
 	await get_tree().create_timer(.464 / (base_atk_speed/$Attack.wait_time)).timeout
-	target_enemy.damage(dmg)
+	if target_enemy != null:
+		target_enemy.damage(dmg)
 
 
 func damage(amount):
 	health -= amount
-	damage_flash()
+	#damage_flash()
 	if health <= 0:
 		queue_free()
 

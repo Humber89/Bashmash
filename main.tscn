@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://cuwkvtco4lr6a" path="res://Spirose.tscn" id="1_ig7tw"]
 [ext_resource type="PackedScene" uid="uid://mipgv6diqg1a" path="res://placeholder_enemy.tscn" id="2_0xm2m"]
 [ext_resource type="PackedScene" uid="uid://ce0u14naag5gi" path="res://Speedup_button.tscn" id="3_h2yge"]
+[ext_resource type="PackedScene" uid="uid://bykogghlbm3bg" path="res://Wizzy.tscn" id="4_1bvp3"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_26ldq"]
 vertices = PackedVector2Array(1142, 638, 10, 638, 10, 10, 1142, 10)
@@ -20,16 +21,22 @@ position = Vector2(195, 397)
 
 [node name="Placeholder Enemy" parent="." unique_id=643941579 instance=ExtResource("2_0xm2m")]
 position = Vector2(610, 164)
+health = 100
 
 [node name="Placeholder Enemy3" parent="." unique_id=1476709204 instance=ExtResource("2_0xm2m")]
 position = Vector2(922, 479)
+health = 100
 
 [node name="Placeholder Enemy2" parent="." unique_id=796800990 instance=ExtResource("2_0xm2m")]
 position = Vector2(472, 538)
+health = 100
 
 [node name="Speedup_button" parent="." unique_id=442486293 instance=ExtResource("3_h2yge")]
 offset_right = 138.94737
 offset_bottom = 110.0
 stretch_mode = 0
+
+[node name="Wizzy" parent="." unique_id=1104280627 instance=ExtResource("4_1bvp3")]
+position = Vector2(957, 98)
 
 [connection signal="pressed" from="Speedup_button" to="Knight" method="_on_speedup_button_pressed"]

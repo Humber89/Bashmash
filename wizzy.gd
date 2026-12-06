@@ -1,0 +1,109 @@
+extends CharacterBody2D
+
+@export var speed := 16000.0
+@export var move_range := 400
+@export var dmg := 10
+
+var mana = 100
+
+var health = 500
+
+enum states{moving, attacking, ability, no_target}
+var current_state : states = states.moving
+
+var target_enemy : Node2D = null
+
+var steps : float = 0
+var flip : int = 1
+
+var base_atk_speed = .666
+var boost_atk_speed_amount = 2
+
+func _physics_process(delta: float) -> void:
+	#print(str(target_enemy))
+	if target_enemy == null:
+		target_enemy = find_target()
+		steps = 0
+		current_state = states.no_target
+	else:
+		$Nav.target_position = target_enemy.global_position
+		if position.distance_to($Nav.target_position) >= move_range:
+			velocity = to_local($Nav.get_next_path_position()).normalized() * speed * delta
+			current_state = states.moving
+			steps += delta
+			
+			if velocity.x > 0:
+				$Icon.flip_h = false
+				flip = 1
+			else:
+				$Icon.flip_h = true
+				flip = -1
+		else:
+			if velocity != Vector2.ZERO:
+				steps = 0
+			velocity = Vector2.ZERO
+			current_state = states.attacking
+			steps += delta
+		
+		if current_state == states.attacking and $Attack.time_left == 0:
+			steps = 0
+			delay_damage()
+			$Attack.start()
+	
+	
+	if current_state == states.moving:
+		$Icon.rotation = sin( (PI/2) * steps) * (PI/12) * flip
+	elif current_state == states.attacking:
+		$Icon.rotation = (sin( (3 * PI * (base_atk_speed/$Attack.wait_time)) * steps + (PI/9.245)) * (PI/-8) + (PI/24)) * flip
+	else:
+		$Icon.rotation = 0
+	move_and_slide()
+
+
+func find_target():
+	var available_enemies = get_tree().get_nodes_in_group("Enemy")
+	if available_enemies.size() == 0:
+		#print("no list")
+		return null
+	var total_distance : float = 0
+	for enemy in available_enemies:
+		total_distance += enemy.global_position.distance_to(global_position)
+	var random_num = randf_range(0,available_enemies.size() - 1)
+	var chance_count : float = 0
+	var chances : Array[float]
+	for enemy in available_enemies:
+		chance_count += (total_distance - enemy.global_position.distance_to(global_position))/total_distance
+		chances.append(chance_count)
+	var min_greater_than_rand_index = 0
+	var index = 0
+	for c in chances:
+		if c >= random_num:
+			min_greater_than_rand_index = index
+			return available_enemies[min_greater_than_rand_index]
+		index += 1
+	print("how did we get here")
+	return available_enemies[0]
+
+func delay_damage():
+	await get_tree().create_timer(.464 / (base_atk_speed/$Attack.wait_time)).timeout
+	if target_enemy != null:
+		target_enemy.damage(dmg)
+
+
+func damage(amount):
+	health -= amount
+	#damage_flash()
+	if health <= 0:
+		queue_free()
+
+func damage_flash():
+	$Icon.modulate = Color(4.823, 4.823, 4.823)
+	await get_tree().create_timer(.15).timeout
+	$Icon.modulate = Color("ffffff")
+
+
+func _on_speedup_button_pressed() -> void:
+	$Attack.wait_time = base_atk_speed / boost_atk_speed_amount
+	await get_tree().create_timer(2).timeout
+	steps = 0
+	$Attack.wait_time = base_atk_speed
