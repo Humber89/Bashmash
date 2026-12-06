@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://brfhhclgl5cyk"
-path="res://.godot/imported/wizzy.png-b5d3bdbf3beff04d7e6f5b783f84e705.ctex"
+path="res://.godot/imported/wizzy.png-008f8ae7cf26d12b7727095617ce1b4a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Bashmash/art/wizzy.png"
-dest_files=["res://.godot/imported/wizzy.png-b5d3bdbf3beff04d7e6f5b783f84e705.ctex"]
+source_file="res://art/wizzy.png"
+dest_files=["res://.godot/imported/wizzy.png-008f8ae7cf26d12b7727095617ce1b4a.ctex"]
 
 [params]
 

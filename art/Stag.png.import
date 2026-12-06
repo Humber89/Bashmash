@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://guyo2oulpfn1"
-path="res://.godot/imported/Stag.png-dd51ed7109daef1cd58d58511901db96.ctex"
+path="res://.godot/imported/Stag.png-d5ba34b62fa4b4d26961b42cb5a9df10.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Bashmash/art/Stag.png"
-dest_files=["res://.godot/imported/Stag.png-dd51ed7109daef1cd58d58511901db96.ctex"]
+source_file="res://art/Stag.png"
+dest_files=["res://.godot/imported/Stag.png-d5ba34b62fa4b4d26961b42cb5a9df10.ctex"]
 
 [params]
 
