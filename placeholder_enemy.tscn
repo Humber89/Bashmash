@@ -21,3 +21,10 @@ offset = Vector2(0, -16)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=801301316]
 position = Vector2(0, 39)
 shape = SubResource("RectangleShape2D_8ayjk")
+
+[node name="Nav" type="NavigationAgent2D" parent="." unique_id=430511632]
+
+[node name="Attack" type="Timer" parent="." unique_id=116582241]
+wait_time = 0.75
+one_shot = true
+autostart = true

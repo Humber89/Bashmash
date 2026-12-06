@@ -1,6 +1,48 @@
 extends CharacterBody2D
 
-var health = 100
+@export var speed := 10000.0
+@export var health := 100
+@export var move_range := 200
+@export var base_atk_speed := .75
+
+var target_player : Node2D = null
+var steps : float = 0
+enum states{moving, attacking, ability, no_target}
+var current_state : states = states.moving
+
+
+func _physics_process(delta: float) -> void:
+	if target_player == null:
+		target_player = find_target()
+		steps = 0
+		current_state = states.no_target
+	else:
+		$Nav.target_position = target_player.global_position
+		if position.distance_to($Nav.target_position) >= move_range:
+			velocity = to_local($Nav.get_next_path_position()).normalized() * speed * delta
+			current_state = states.moving
+			steps += delta
+			
+		else:
+			if velocity != Vector2.ZERO:
+				steps = 0
+			velocity = Vector2.ZERO
+			current_state = states.attacking
+			steps += delta
+		
+		if current_state == states.attacking and $Attack.time_left == 0:
+			steps = 0
+			delay_damage()
+			$Attack.start()
+	
+	
+	if current_state == states.moving:
+		$Icon.rotation = sin( (4 * PI) * steps) * (PI/12) 
+	elif current_state == states.attacking:
+		$Icon.rotation = (sin( (3 * PI * (base_atk_speed/$Attack.wait_time)) * steps + (PI/9.245)) * (PI/-8) + (PI/24)) 
+	else:
+		$Icon.rotation = 0
+	move_and_slide()
 
 func damage(amount):
 	health -= amount
@@ -13,3 +55,16 @@ func damage_flash():
 	$Icon.modulate = Color(4.823, 4.823, 4.823)
 	await get_tree().create_timer(.15).timeout
 	$Icon.modulate = Color("ffffff")
+
+func find_target():
+	var available_players = get_tree().get_nodes_in_group("Player")
+	if available_players.size() == 0:
+		print("no list")
+		return null
+	var closest : Node2D = available_players[0]
+	for player in available_players:
+		if min(player.global_position.distance_to(global_position), closest.global_position.distance_to(global_position)) == player.global_position.distance_to(global_position):
+			closest = player
+	return closest
+func delay_damage():
+	pass

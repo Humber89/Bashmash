@@ -59,7 +59,7 @@ func _physics_process(delta: float) -> void:
 func find_target():
 	var available_enemies = get_tree().get_nodes_in_group("Enemy")
 	if available_enemies.size() == 0:
-		print("no list")
+		#print("no list")
 		return null
 	var total_distance : float = 0
 	for enemy in available_enemies:

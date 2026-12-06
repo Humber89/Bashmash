@@ -1,10 +1,4 @@
-res://knight.tscn
 res://placeholder_enemy.tscn
-res://knight.gd
 res://placeholder_enemy.gd
-res://main.tscn
-res://Spirose.tscn
 res://Spirose.gd
-res://button.tscn
-res://Speedup_button.tscn
-res://button.gd
+res://Spirose.tscn

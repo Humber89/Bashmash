@@ -1,8 +1,8 @@
+Timer
+NavigationAgent2D
 TextureButton
 Button
 CanvasLayer
 CollisionShape2D
 CharacterBody2D
-Timer
 NavigationRegion2D
-NavigationAgent2D
