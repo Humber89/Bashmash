@@ -10,6 +10,7 @@ var current_state : states = states.moving
 var target_enemy : Node2D = null
 
 var steps : float = 0
+var flip : int = 1
 
 func _physics_process(delta: float) -> void:
 	print(str(target_enemy))
@@ -23,6 +24,13 @@ func _physics_process(delta: float) -> void:
 			velocity = to_local($Nav.get_next_path_position()).normalized() * speed * delta
 			current_state = states.moving
 			steps += delta
+			
+			if velocity.x > 0:
+				$Icon.flip_h = false
+				flip = 1
+			else:
+				$Icon.flip_h = true
+				flip = -1
 		else:
 			if velocity != Vector2.ZERO:
 				steps = 0
@@ -37,11 +45,11 @@ func _physics_process(delta: float) -> void:
 	
 	
 	if current_state == states.moving:
-		rotation = sin( (8 * PI) * steps) * (PI/12)
+		$Icon.rotation = sin( (4 * PI) * steps) * (PI/12) * flip
 	elif current_state == states.attacking:
-		rotation = sin( (6 * PI) * steps + (PI/9.245)) * (PI/-8) + (PI/24)
+		$Icon.rotation = (sin( (3 * PI) * steps + (PI/9.245)) * (PI/-8) + (PI/24)) * flip
 	else:
-		rotation = 0
+		$Icon.rotation = 0
 	move_and_slide()
 
 
@@ -70,5 +78,5 @@ func find_target():
 	return available_enemies[0]
 
 func delay_damage():
-	await get_tree().create_timer(.232).timeout
+	await get_tree().create_timer(.464).timeout
 	target_enemy.damage(damage)

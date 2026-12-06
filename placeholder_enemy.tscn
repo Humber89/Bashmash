@@ -13,7 +13,9 @@ script = ExtResource("1_8ayjk")
 
 [node name="Icon" type="Sprite2D" parent="." unique_id=378234159]
 modulate = Color(1, 0, 0, 1)
+position = Vector2(0, -64)
 texture = ExtResource("1_1piol")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=801301316]
+position = Vector2(0, -64)
 shape = SubResource("RectangleShape2D_8ayjk")

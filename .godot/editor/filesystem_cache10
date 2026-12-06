@@ -1,11 +1,11 @@
 6d3b77f294a95ad2bb592a87da89201d
-::res://::1796569007
+::res://::1796572807
 icon.svg::CompressedTexture2D::1937335734943790955::1796512008::1796569030::1::::<><><>0<>0<>e638aef3494ec1eb5cabd72cbf8d636d<>res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex::
-knight.gd::GDScript::6386130673035541058::1796518986::0::1::::<>CharacterBody2D<><>0<>0<><>::
-knight.tscn::PackedScene::6222680224044396618::1796568900::0::1::::<><><>0<>0<><>::uid://cw8qvy4r5efy5::::res://Bashmash/knight.gd<>uid://2upvv2igqqh4::::res://Bashmash/icon.svg
-main.tscn::PackedScene::902270675027820978::1796568895::0::1::::<><><>0<>0<><>::uid://cuwkvtco4lr6a::::res://Bashmash/knight.tscn<>uid://mipgv6diqg1a::::res://Bashmash/placeholder_enemy.tscn
-placeholder_enemy.gd::GDScript::5792969618208461565::1796519474::0::1::::<>CharacterBody2D<><>0<>0<><>::
-placeholder_enemy.tscn::PackedScene::859703766370716716::1796568895::0::1::::<><><>0<>0<><>::uid://2upvv2igqqh4::::res://Bashmash/icon.svg<>uid://cosfml6d75cc8::::res://Bashmash/placeholder_enemy.gd
+main.tscn::PackedScene::902270675027820978::1796572807::0::1::::<><><>0<>0<><>::uid://cuwkvtco4lr6a::::res://Spirose.tscn<>uid://mipgv6diqg1a::::res://placeholder_enemy.tscn
+placeholder_enemy.gd::GDScript::5792969618208461565::1796570782::0::1::::<>CharacterBody2D<><>0<>0<><>::
+placeholder_enemy.tscn::PackedScene::859703766370716716::1796571770::0::1::::<><><>0<>0<><>::uid://2upvv2igqqh4::::res://icon.svg<>uid://cosfml6d75cc8::::res://placeholder_enemy.gd
+Spirose.gd::GDScript::6386130673035541058::1796572732::0::1::::<>CharacterBody2D<><>0<>0<><>::
+Spirose.tscn::PackedScene::6222680224044396618::1796572812::0::1::::<><><>0<>0<><>::uid://cw8qvy4r5efy5::::res://knight.gd<>uid://db8v2urf4kgih::::res://art/Spirose.png
 ::res://art/::1796568863
 bunal.png::CompressedTexture2D::5814742187852830441::1796568763::1796569030::1::::<><><>0<>0<>4f20b3b0346f0514cc26ead7db92ad80<>res://.godot/imported/bunal.png-a035d869dba3a65c1dd95ab0d40235af.ctex::
 Spirose.png::CompressedTexture2D::7298899710879845167::1796568803::1796569030::1::::<><><>0<>0<>0ae3122cc4fba5fbcf30551a7f3264f2<>res://.godot/imported/Spirose.png-128a61a33ed17a01a3cb8cca9fcc5d5e.ctex::
