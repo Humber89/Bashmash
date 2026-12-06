@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://mipgv6diqg1a"]
+
+[ext_resource type="Texture2D" uid="uid://2upvv2igqqh4" path="res://Bashmash/icon.svg" id="1_1piol"]
+[ext_resource type="Script" uid="uid://cosfml6d75cc8" path="res://Bashmash/placeholder_enemy.gd" id="1_8ayjk"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8ayjk"]
+size = Vector2(128, 128)
+
+[node name="Placeholder Enemy" type="CharacterBody2D" unique_id=643941579 groups=["Enemy"]]
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("1_8ayjk")
+
+[node name="Icon" type="Sprite2D" parent="." unique_id=378234159]
+modulate = Color(1, 0, 0, 1)
+texture = ExtResource("1_1piol")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=801301316]
+shape = SubResource("RectangleShape2D_8ayjk")
