@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://mipgv6diqg1a"]
 
-[ext_resource type="Texture2D" uid="uid://2upvv2igqqh4" path="res://icon.svg" id="1_1piol"]
 [ext_resource type="Script" uid="uid://cosfml6d75cc8" path="res://placeholder_enemy.gd" id="1_8ayjk"]
+[ext_resource type="Texture2D" uid="uid://dk6tr1awwaspw" path="res://art/quab.png" id="2_8ayjk"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8ayjk"]
-size = Vector2(128, 128)
+size = Vector2(78, 18)
 
 [node name="Placeholder Enemy" type="CharacterBody2D" unique_id=643941579 groups=["Enemy"]]
 collision_layer = 2
@@ -12,10 +12,11 @@ collision_mask = 2
 script = ExtResource("1_8ayjk")
 
 [node name="Icon" type="Sprite2D" parent="." unique_id=378234159]
-modulate = Color(1, 0, 0, 1)
-position = Vector2(0, -64)
-texture = ExtResource("1_1piol")
+texture_filter = 1
+scale = Vector2(3, 3)
+texture = ExtResource("2_8ayjk")
+offset = Vector2(0, -16)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=801301316]
-position = Vector2(0, -64)
+position = Vector2(0, -9)
 shape = SubResource("RectangleShape2D_8ayjk")

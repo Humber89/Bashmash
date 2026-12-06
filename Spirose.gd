@@ -12,8 +12,11 @@ var target_enemy : Node2D = null
 var steps : float = 0
 var flip : int = 1
 
+var base_atk_speed = .666
+var boost_atk_speed_amount = 2
+
 func _physics_process(delta: float) -> void:
-	print(str(target_enemy))
+	#print(str(target_enemy))
 	if target_enemy == null:
 		target_enemy = find_target()
 		steps = 0
@@ -47,7 +50,7 @@ func _physics_process(delta: float) -> void:
 	if current_state == states.moving:
 		$Icon.rotation = sin( (4 * PI) * steps) * (PI/12) * flip
 	elif current_state == states.attacking:
-		$Icon.rotation = (sin( (3 * PI) * steps + (PI/9.245)) * (PI/-8) + (PI/24)) * flip
+		$Icon.rotation = (sin( (3 * PI * (base_atk_speed/$Attack.wait_time)) * steps + (PI/9.245)) * (PI/-8) + (PI/24)) * flip
 	else:
 		$Icon.rotation = 0
 	move_and_slide()
@@ -78,5 +81,15 @@ func find_target():
 	return available_enemies[0]
 
 func delay_damage():
-	await get_tree().create_timer(.464).timeout
+	await get_tree().create_timer(.464 / boost_atk_speed_amount).timeout
 	target_enemy.damage(damage)
+
+
+
+
+
+func _on_speedup_button_pressed() -> void:
+	$Attack.wait_time = base_atk_speed / boost_atk_speed_amount
+	await get_tree().create_timer(2).timeout
+	steps = 0
+	$Attack.wait_time = base_atk_speed

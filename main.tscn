@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://cuwkvtco4lr6a" path="res://Spirose.tscn" id="1_ig7tw"]
 [ext_resource type="PackedScene" uid="uid://mipgv6diqg1a" path="res://placeholder_enemy.tscn" id="2_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://ce0u14naag5gi" path="res://Speedup_button.tscn" id="3_h2yge"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_26ldq"]
 vertices = PackedVector2Array(1142, 638, 10, 638, 10, 10, 1142, 10)
@@ -11,6 +12,7 @@ outlines = Array[PackedVector2Array]([PackedVector2Array(0, 0, 1152, 0, 1152, 64
 [node name="Main" type="Node2D" unique_id=1246680692]
 
 [node name="NavigationRegion2D" type="NavigationRegion2D" parent="." unique_id=1038196056]
+visible = false
 navigation_polygon = SubResource("NavigationPolygon_26ldq")
 
 [node name="Knight" parent="." unique_id=111822820 instance=ExtResource("1_ig7tw")]
@@ -24,3 +26,10 @@ position = Vector2(922, 479)
 
 [node name="Placeholder Enemy2" parent="." unique_id=796800990 instance=ExtResource("2_0xm2m")]
 position = Vector2(472, 538)
+
+[node name="Speedup_button" parent="." unique_id=442486293 instance=ExtResource("3_h2yge")]
+offset_right = 138.94737
+offset_bottom = 110.0
+stretch_mode = 0
+
+[connection signal="pressed" from="Speedup_button" to="Knight" method="_on_speedup_button_pressed"]

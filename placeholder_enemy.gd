@@ -12,4 +12,4 @@ func damage(amount):
 func damage_flash():
 	$Icon.modulate = Color(4.823, 4.823, 4.823)
 	await get_tree().create_timer(.15).timeout
-	$Icon.modulate = Color("ff000f")
+	$Icon.modulate = Color("ffffff")
