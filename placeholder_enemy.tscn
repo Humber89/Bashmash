@@ -13,10 +13,11 @@ script = ExtResource("1_8ayjk")
 
 [node name="Icon" type="Sprite2D" parent="." unique_id=378234159]
 texture_filter = 1
+position = Vector2(0, 48)
 scale = Vector2(3, 3)
 texture = ExtResource("2_8ayjk")
 offset = Vector2(0, -16)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=801301316]
-position = Vector2(0, -9)
+position = Vector2(0, 39)
 shape = SubResource("RectangleShape2D_8ayjk")
