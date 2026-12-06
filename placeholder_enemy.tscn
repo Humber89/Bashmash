@@ -10,6 +10,7 @@ size = Vector2(78, 18)
 collision_layer = 2
 collision_mask = 2
 script = ExtResource("1_8ayjk")
+health = 50
 
 [node name="Icon" type="Sprite2D" parent="." unique_id=378234159]
 texture_filter = 1
@@ -25,6 +26,6 @@ shape = SubResource("RectangleShape2D_8ayjk")
 [node name="Nav" type="NavigationAgent2D" parent="." unique_id=430511632]
 
 [node name="Attack" type="Timer" parent="." unique_id=116582241]
-wait_time = 0.75
+wait_time = 0.333
 one_shot = true
 autostart = true

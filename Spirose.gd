@@ -2,7 +2,9 @@ extends CharacterBody2D
 
 @export var speed := 16000.0
 @export var move_range := 150
-@export var damage := 10
+@export var dmg := 10
+
+var health = 500
 
 enum states{moving, attacking, ability, no_target}
 var current_state : states = states.moving
@@ -82,10 +84,19 @@ func find_target():
 
 func delay_damage():
 	await get_tree().create_timer(.464 / (base_atk_speed/$Attack.wait_time)).timeout
-	target_enemy.damage(damage)
+	target_enemy.damage(dmg)
 
 
+func damage(amount):
+	health -= amount
+	damage_flash()
+	if health <= 0:
+		queue_free()
 
+func damage_flash():
+	$Icon.modulate = Color(4.823, 4.823, 4.823)
+	await get_tree().create_timer(.15).timeout
+	$Icon.modulate = Color("ffffff")
 
 
 func _on_speedup_button_pressed() -> void:

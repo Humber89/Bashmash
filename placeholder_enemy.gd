@@ -3,8 +3,7 @@ extends CharacterBody2D
 @export var speed := 10000.0
 @export var health := 100
 @export var move_range := 200
-@export var base_atk_speed := .75
-
+@export var dmg := 5
 var target_player : Node2D = null
 var steps : float = 0
 enum states{moving, attacking, ability, no_target}
@@ -37,9 +36,9 @@ func _physics_process(delta: float) -> void:
 	
 	
 	if current_state == states.moving:
-		$Icon.rotation = sin( (4 * PI) * steps) * (PI/12) 
+		$Icon.rotation = sin( (8 * PI) * steps) * (PI/24) 
 	elif current_state == states.attacking:
-		$Icon.rotation = (sin( (3 * PI * (base_atk_speed/$Attack.wait_time)) * steps + (PI/9.245)) * (PI/-8) + (PI/24)) 
+		$Icon.rotation = (sin((6*PI) * steps + (0.23228 * PI)) * (PI/-16) + (PI/24)) 
 	else:
 		$Icon.rotation = 0
 	move_and_slide()
@@ -66,5 +65,7 @@ func find_target():
 		if min(player.global_position.distance_to(global_position), closest.global_position.distance_to(global_position)) == player.global_position.distance_to(global_position):
 			closest = player
 	return closest
+
 func delay_damage():
-	pass
+	await get_tree().create_timer(.211).timeout
+	target_player.damage(dmg)
