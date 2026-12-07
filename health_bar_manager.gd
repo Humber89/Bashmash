@@ -15,3 +15,7 @@ func _process(_delta: float) -> void:
 	$Spirose_bar.value = $"../SubViewportContainer/SubViewport/Knight".health
 	$Bunnal_bar.value = $"../SubViewportContainer/SubViewport/Bunnal".health
 	$Stag_bar.value = $"../SubViewportContainer/SubViewport/Stag".health
+	if $"../SubViewportContainer/SubViewport/Stag".shield == 2:
+		$Stag_bar.tint_progress = Color(0.0, 3.028, 18.892)
+	else:
+		$Stag_bar.tint_progress = Color("ffffff")

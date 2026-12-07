@@ -18,6 +18,8 @@ var flip : int = 1
 var base_atk_speed = .666
 var boost_atk_speed_amount = 2
 
+var shield := 1
+
 func _physics_process(delta: float) -> void:
 	z_index = int(position.y / 100) + $Icon.position.y
 	#print(str(target_enemy))
@@ -92,7 +94,7 @@ func delay_damage():
 
 
 func damage(amount):
-	health -= amount
+	health -= amount / shield
 	#damage_flash()
 	if health <= 0:
 		queue_free()
@@ -115,3 +117,9 @@ func _on_speedup_button_pressed() -> void:
 
 func _on_heal_button_stag_pressed() -> void:
 	heal(100)
+
+
+func _on_shield_button_pressed() -> void:
+	shield = 2
+	await get_tree().create_timer(4).timeout
+	shield = 1

@@ -6,8 +6,13 @@
 [ext_resource type="Script" uid="uid://dci1b62ai0134" path="res://shield_button.gd" id="4_t2qkt"]
 
 [node name="shield_button" type="TextureButton" unique_id=236669271]
-offset_right = 56.0
-offset_bottom = 36.0
+offset_left = 55.999996
+offset_top = 36.0
+offset_right = 112.0
+offset_bottom = 72.0
+offset_transform_enabled = true
+offset_transform_scale = Vector2(3, 3)
+offset_transform_visual_only = false
 texture_normal = ExtResource("1_vt3mr")
 texture_pressed = ExtResource("2_wbbd1")
 texture_disabled = ExtResource("3_makaa")
