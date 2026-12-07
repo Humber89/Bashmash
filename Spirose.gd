@@ -3,8 +3,9 @@ extends CharacterBody2D
 @export var speed := 16000.0
 @export var move_range := 150
 @export var dmg := 10
+@export var max_health := 500
 
-var health = 500
+var health = max_health
 
 enum states{moving, attacking, ability, no_target}
 var current_state : states = states.moving
@@ -18,11 +19,13 @@ var base_atk_speed = .666
 var boost_atk_speed_amount = 2
 
 func _physics_process(delta: float) -> void:
+	z_index = int(position.y / 100) + $Icon.position.y
 	#print(str(target_enemy))
 	if target_enemy == null:
 		target_enemy = find_target()
 		steps = 0
 		current_state = states.no_target
+		velocity = Vector2.ZERO
 	else:
 		$Nav.target_position = target_enemy.global_position
 		if position.distance_to($Nav.target_position) >= move_range:
@@ -93,6 +96,9 @@ func damage(amount):
 	#damage_flash()
 	if health <= 0:
 		queue_free()
+
+func heal(amount):
+	health = clamp(health + amount, 0, max_health)
 
 func damage_flash():
 	$Icon.modulate = Color(4.823, 4.823, 4.823)

@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://unbg186kqm5v"]
+
+[ext_resource type="Texture2D" uid="uid://bys22orxp8tk6" path="res://art/button_mana.png" id="1_80acp"]
+[ext_resource type="Texture2D" uid="uid://obfnwb5mbs8f" path="res://art/button_mana_down.png" id="1_ahaar"]
+[ext_resource type="Script" uid="uid://cysd0x61nb813" path="res://mana_button.gd" id="2_80acp"]
+[ext_resource type="Texture2D" uid="uid://bc7p1vb7jsbvs" path="res://art/button_mana_bar.png" id="3_hrasg"]
+
+[node name="Mana_button" type="TextureButton" unique_id=1169992544]
+offset_right = 132.0
+offset_bottom = 138.0
+texture_normal = ExtResource("1_80acp")
+texture_pressed = ExtResource("1_ahaar")
+stretch_mode = 0
+script = ExtResource("2_80acp")
+
+[node name="ManaBar" type="TextureProgressBar" parent="." unique_id=1444341054]
+layout_mode = 0
+offset_left = 24.000002
+offset_top = 24.0
+offset_right = 30.000002
+offset_bottom = 44.0
+scale = Vector2(3, 3)
+value = 100.0
+fill_mode = 3
+texture_progress = ExtResource("3_hrasg")
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]

@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://dfeaye3lvkfrt"]
+
+[ext_resource type="Script" uid="uid://dbyjerti3faau" path="res://stag.gd" id="1_fsc4x"]
+[ext_resource type="Texture2D" uid="uid://guyo2oulpfn1" path="res://art/Stag.png" id="2_fsc4x"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nsuie"]
+size = Vector2(54, 18)
+
+[node name="Stag" type="CharacterBody2D" unique_id=111822820 groups=["Player"]]
+script = ExtResource("1_fsc4x")
+speed = 12000.0
+dmg = 8
+
+[node name="Icon" type="Sprite2D" parent="." unique_id=1938456628]
+texture_filter = 1
+position = Vector2(0, 60)
+scale = Vector2(3, 3)
+texture = ExtResource("2_fsc4x")
+offset = Vector2(0, -20)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1842301517]
+position = Vector2(0, 66)
+shape = SubResource("RectangleShape2D_nsuie")
+
+[node name="Nav" type="NavigationAgent2D" parent="." unique_id=647768291]
+
+[node name="Attack" type="Timer" parent="." unique_id=2023211236]
+wait_time = 0.666
+one_shot = true
+autostart = true

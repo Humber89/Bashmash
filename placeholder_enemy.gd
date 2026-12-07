@@ -8,9 +8,10 @@ var target_player : Node2D = null
 var steps : float = 0
 enum states{moving, attacking, ability, no_target}
 var current_state : states = states.moving
-
+var flip : int = 1
 
 func _physics_process(delta: float) -> void:
+	z_index = int(position.y / 100) + $Icon.position.y
 	if target_player == null:
 		target_player = find_target()
 		steps = 0
@@ -21,6 +22,13 @@ func _physics_process(delta: float) -> void:
 			velocity = to_local($Nav.get_next_path_position()).normalized() * speed * delta
 			current_state = states.moving
 			steps += delta
+			
+			if velocity.x > 0:
+				$Icon.flip_h = false
+				flip = 1
+			else:
+				$Icon.flip_h = true
+				flip = -1
 			
 		else:
 			if velocity != Vector2.ZERO:
@@ -36,9 +44,9 @@ func _physics_process(delta: float) -> void:
 	
 	
 	if current_state == states.moving:
-		$Icon.rotation = sin( (8 * PI) * steps) * (PI/24) 
+		$Icon.rotation = sin( (8 * PI) * steps) * (PI/24) * flip
 	elif current_state == states.attacking:
-		$Icon.rotation = (sin((6*PI) * steps + (0.23228 * PI)) * (PI/-16) + (PI/24)) 
+		$Icon.rotation = ((sin((6*PI) * steps + (0.23228 * PI)) * (PI/-16) + (PI/24))) * flip
 	else:
 		$Icon.rotation = 0
 	move_and_slide()

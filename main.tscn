@@ -1,42 +1,153 @@
 [gd_scene format=3 uid="uid://m4cjbyrbp7te"]
 
+[ext_resource type="Texture2D" uid="uid://cbludi458y8ic" path="res://art/overlay.png" id="1_7mycd"]
 [ext_resource type="PackedScene" uid="uid://cuwkvtco4lr6a" path="res://Spirose.tscn" id="1_ig7tw"]
 [ext_resource type="PackedScene" uid="uid://mipgv6diqg1a" path="res://placeholder_enemy.tscn" id="2_0xm2m"]
+[ext_resource type="Texture2D" uid="uid://d1ww6ya28xdxb" path="res://art/bunnal_bar.png" id="2_kek77"]
+[ext_resource type="Script" uid="uid://cfn8vv6l5u2wg" path="res://health_bar_manager.gd" id="2_ycdy4"]
+[ext_resource type="Texture2D" uid="uid://dgspl2xdbjm62" path="res://art/wizzy_bar.png" id="3_dg77c"]
 [ext_resource type="PackedScene" uid="uid://ce0u14naag5gi" path="res://Speedup_button.tscn" id="3_h2yge"]
 [ext_resource type="PackedScene" uid="uid://bykogghlbm3bg" path="res://Wizzy.tscn" id="4_1bvp3"]
+[ext_resource type="Texture2D" uid="uid://xg6uyadl7f22" path="res://art/stag_bar.png" id="4_ycdy4"]
+[ext_resource type="Shader" uid="uid://bkowmd3xiojbq" path="res://viewport.gdshader" id="5_5vw27"]
+[ext_resource type="Texture2D" uid="uid://wv5b0qbkai4p" path="res://art/overlay_top.png" id="5_272bh"]
+[ext_resource type="PackedScene" uid="uid://unbg186kqm5v" path="res://mana_button.tscn" id="5_lquwl"]
+[ext_resource type="Texture2D" uid="uid://0872hirsghg7" path="res://art/spirose_bar.png" id="5_w48qg"]
+[ext_resource type="PackedScene" uid="uid://bahkimrv48p58" path="res://Bunnal.tscn" id="10_w48qg"]
+[ext_resource type="PackedScene" uid="uid://dfeaye3lvkfrt" path="res://Stag.tscn" id="11_vivmo"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_26ldq"]
 vertices = PackedVector2Array(1142, 638, 10, 638, 10, 10, 1142, 10)
 polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
 outlines = Array[PackedVector2Array]([PackedVector2Array(0, 0, 1152, 0, 1152, 648, 0, 648)])
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5vw27"]
+shader = ExtResource("5_5vw27")
+shader_parameter/resolution = Vector2(320, 180)
+shader_parameter/scan_line_amount = 0.066000003135
+shader_parameter/warp_amount = 0.0130000006175
+shader_parameter/vignette_amount = 0.510000024225
+shader_parameter/vignette_intensity = 0.3
+shader_parameter/grille_amount = 0.00400000019
+shader_parameter/brightness_boost = 1.0
+
 [node name="Main" type="Node2D" unique_id=1246680692]
 
-[node name="NavigationRegion2D" type="NavigationRegion2D" parent="." unique_id=1038196056]
+[node name="bg" type="Sprite2D" parent="." unique_id=1068784187]
+position = Vector2(576, 324)
+scale = Vector2(3, 3)
+texture = ExtResource("1_7mycd")
+
+[node name="Health_bar_manager" type="Node2D" parent="." unique_id=892757117]
+script = ExtResource("2_ycdy4")
+
+[node name="Bunnal_bar" type="TextureProgressBar" parent="Health_bar_manager" unique_id=107382823]
+offset_left = 81.0
+offset_top = 343.0
+offset_right = 111.0
+offset_bottom = 347.0
+offset_transform_enabled = true
+offset_transform_scale = Vector2(3, 3)
+value = 100.0
+texture_progress = ExtResource("2_kek77")
+
+[node name="Wizzy_bar" type="TextureProgressBar" parent="Health_bar_manager" unique_id=1295122615]
+offset_left = 81.0
+offset_top = 151.0
+offset_right = 111.0
+offset_bottom = 155.0
+offset_transform_enabled = true
+offset_transform_scale = Vector2(3, 3)
+value = 100.0
+texture_progress = ExtResource("3_dg77c")
+
+[node name="Stag_bar" type="TextureProgressBar" parent="Health_bar_manager" unique_id=881374623]
+offset_left = 1041.0
+offset_top = 151.0
+offset_right = 1071.0
+offset_bottom = 155.0
+offset_transform_enabled = true
+offset_transform_scale = Vector2(3, 3)
+value = 100.0
+texture_progress = ExtResource("4_ycdy4")
+
+[node name="Spirose_bar" type="TextureProgressBar" parent="Health_bar_manager" unique_id=1894759947]
+offset_left = 1041.0
+offset_top = 343.0
+offset_right = 1071.0
+offset_bottom = 347.0
+offset_transform_enabled = true
+offset_transform_scale = Vector2(3, 3)
+value = 100.0
+texture_progress = ExtResource("5_w48qg")
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=1655952885]
+offset_left = 240.0
+offset_top = 57.0
+offset_right = 912.0
+offset_bottom = 435.0
+
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainer" unique_id=462169218]
+handle_input_locally = false
+size = Vector2i(672, 378)
+size_2d_override = Vector2i(1152, 648)
+size_2d_override_stretch = true
+render_target_update_mode = 4
+
+[node name="NavigationRegion2D" type="NavigationRegion2D" parent="SubViewportContainer/SubViewport" unique_id=1038196056]
 visible = false
 navigation_polygon = SubResource("NavigationPolygon_26ldq")
 
-[node name="Knight" parent="." unique_id=111822820 instance=ExtResource("1_ig7tw")]
+[node name="Knight" parent="SubViewportContainer/SubViewport" unique_id=111822820 instance=ExtResource("1_ig7tw")]
 position = Vector2(195, 397)
 
-[node name="Placeholder Enemy" parent="." unique_id=643941579 instance=ExtResource("2_0xm2m")]
-position = Vector2(610, 164)
+[node name="Placeholder Enemy" parent="SubViewportContainer/SubViewport" unique_id=643941579 instance=ExtResource("2_0xm2m")]
+position = Vector2(755, 135)
 health = 100
 
-[node name="Placeholder Enemy3" parent="." unique_id=1476709204 instance=ExtResource("2_0xm2m")]
-position = Vector2(922, 479)
+[node name="Placeholder Enemy3" parent="SubViewportContainer/SubViewport" unique_id=1476709204 instance=ExtResource("2_0xm2m")]
+position = Vector2(1009, 362)
 health = 100
 
-[node name="Placeholder Enemy2" parent="." unique_id=796800990 instance=ExtResource("2_0xm2m")]
-position = Vector2(472, 538)
+[node name="Placeholder Enemy2" parent="SubViewportContainer/SubViewport" unique_id=796800990 instance=ExtResource("2_0xm2m")]
+position = Vector2(807, 570)
 health = 100
+
+[node name="Wizzy" parent="SubViewportContainer/SubViewport" unique_id=1104280627 instance=ExtResource("4_1bvp3")]
+position = Vector2(106, 251)
+
+[node name="Bunnal" parent="SubViewportContainer/SubViewport" unique_id=836835848 instance=ExtResource("10_w48qg")]
+position = Vector2(228, 99.42857)
+
+[node name="Stag" parent="SubViewportContainer/SubViewport" unique_id=1411789341 instance=ExtResource("11_vivmo")]
+position = Vector2(406.2857, 252)
+
+[node name="ColorRect" type="ColorRect" parent="SubViewportContainer/SubViewport" unique_id=1062202921]
+z_index = 1000
+material = SubResource("ShaderMaterial_5vw27")
+offset_left = -1.7142944
+offset_right = 1152.0
+offset_bottom = 642.8571
+offset_transform_enabled = true
+offset_transform_pivot_ratio = Vector2(0, 0)
+
+[node name="bg overlay" type="Sprite2D" parent="." unique_id=1519980675]
+position = Vector2(576, 324)
+scale = Vector2(3, 3)
+texture = ExtResource("5_272bh")
 
 [node name="Speedup_button" parent="." unique_id=442486293 instance=ExtResource("3_h2yge")]
-offset_right = 138.94737
-offset_bottom = 110.0
+offset_left = 122.0
+offset_top = 434.0
+offset_right = 260.9474
+offset_bottom = 544.0
 stretch_mode = 0
 
-[node name="Wizzy" parent="." unique_id=1104280627 instance=ExtResource("4_1bvp3")]
-position = Vector2(957, 98)
+[node name="Mana_button" parent="." unique_id=1169992544 node_paths=PackedStringArray("wizzy") instance=ExtResource("5_lquwl")]
+texture_filter = 1
+offset_top = 429.0
+offset_bottom = 567.0
+wizzy = NodePath("../SubViewportContainer/SubViewport/Wizzy")
 
-[connection signal="pressed" from="Speedup_button" to="Knight" method="_on_speedup_button_pressed"]
+[connection signal="pressed" from="Speedup_button" to="SubViewportContainer/SubViewport/Knight" method="_on_speedup_button_pressed"]
+[connection signal="pressed" from="Mana_button" to="SubViewportContainer/SubViewport/Wizzy" method="_on_mana_button_pressed"]

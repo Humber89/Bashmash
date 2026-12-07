@@ -1,12 +1,12 @@
 extends CharacterBody2D
 
 @export var speed := 16000.0
-@export var move_range := 400
+@export var move_range := 250
 @export var dmg := 10
-
+@export var max_health := 500
 var mana = 100
 
-var health = 500
+var health = max_health
 
 enum states{moving, attacking, ability, no_target}
 var current_state : states = states.moving
@@ -16,15 +16,16 @@ var target_enemy : Node2D = null
 var steps : float = 0
 var flip : int = 1
 
-var base_atk_speed = .666
-var boost_atk_speed_amount = 2
+var projectile = preload("uid://dyrw5sncr5sfn")
 
 func _physics_process(delta: float) -> void:
+	z_index = int(position.y / 100) + $Icon.position.y
 	#print(str(target_enemy))
 	if target_enemy == null:
 		target_enemy = find_target()
 		steps = 0
 		current_state = states.no_target
+		velocity = Vector2.ZERO
 	else:
 		$Nav.target_position = target_enemy.global_position
 		if position.distance_to($Nav.target_position) >= move_range:
@@ -35,9 +36,11 @@ func _physics_process(delta: float) -> void:
 			if velocity.x > 0:
 				$Icon.flip_h = false
 				flip = 1
+				$MagicOrigin.position = Vector2(46,-34)
 			else:
 				$Icon.flip_h = true
 				flip = -1
+				$MagicOrigin.position = Vector2(-46,-34)
 		else:
 			if velocity != Vector2.ZERO:
 				steps = 0
@@ -47,14 +50,14 @@ func _physics_process(delta: float) -> void:
 		
 		if current_state == states.attacking and $Attack.time_left == 0:
 			steps = 0
-			delay_damage()
+			fire_projectile()
 			$Attack.start()
 	
 	
 	if current_state == states.moving:
 		$Icon.rotation = sin( (PI/2) * steps) * (PI/12) * flip
 	elif current_state == states.attacking:
-		$Icon.rotation = (sin( (3 * PI * (base_atk_speed/$Attack.wait_time)) * steps + (PI/9.245)) * (PI/-8) + (PI/24)) * flip
+		$Icon.rotation = ((sin((PI) * steps)) * (PI/12)) * flip
 	else:
 		$Icon.rotation = 0
 	move_and_slide()
@@ -84,10 +87,13 @@ func find_target():
 	print("how did we get here")
 	return available_enemies[0]
 
-func delay_damage():
-	await get_tree().create_timer(.464 / (base_atk_speed/$Attack.wait_time)).timeout
-	if target_enemy != null:
-		target_enemy.damage(dmg)
+func fire_projectile():
+	if mana >= 10:
+		mana -= 10
+		var pro = projectile.instantiate()
+		pro.trajectory = position.direction_to(target_enemy.position)
+		get_parent().add_child(pro)
+		pro.position = $MagicOrigin.global_position
 
 
 func damage(amount):
@@ -96,14 +102,14 @@ func damage(amount):
 	if health <= 0:
 		queue_free()
 
+func heal(amount):
+	health = clamp(health + amount, 0, max_health)
+
 func damage_flash():
 	$Icon.modulate = Color(4.823, 4.823, 4.823)
 	await get_tree().create_timer(.15).timeout
 	$Icon.modulate = Color("ffffff")
 
 
-func _on_speedup_button_pressed() -> void:
-	$Attack.wait_time = base_atk_speed / boost_atk_speed_amount
-	await get_tree().create_timer(2).timeout
-	steps = 0
-	$Attack.wait_time = base_atk_speed
+func _on_mana_button_pressed() -> void:
+	mana = clamp(mana + 2, 0, 100)

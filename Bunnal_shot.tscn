@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://u28o8ucv40vn"]
+
+[ext_resource type="Script" uid="uid://cer5y08qmb563" path="res://bunnal_shot.gd" id="1_dggos"]
+[ext_resource type="Texture2D" uid="uid://dsjoo6xg3ea5w" path="res://art/Bunnal_shot.png" id="2_dggos"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5u1np"]
+size = Vector2(33, 45)
+
+[node name="WizzyShot" type="Node2D" unique_id=70253465]
+script = ExtResource("1_dggos")
+speed = 1000
+
+[node name="Icon" type="Sprite2D" parent="." unique_id=2141303329]
+scale = Vector2(3, 3)
+texture = ExtResource("2_dggos")
+offset = Vector2(0, 4)
+
+[node name="Area2D" type="Area2D" parent="." unique_id=119341888]
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1636659356]
+position = Vector2(-1.5, 7.5)
+shape = SubResource("RectangleShape2D_5u1np")
