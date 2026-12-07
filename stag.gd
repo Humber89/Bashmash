@@ -111,3 +111,7 @@ func _on_speedup_button_pressed() -> void:
 	await get_tree().create_timer(2).timeout
 	steps = 0
 	$Attack.wait_time = base_atk_speed
+
+
+func _on_heal_button_stag_pressed() -> void:
+	heal(100)

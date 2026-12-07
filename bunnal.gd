@@ -106,3 +106,7 @@ func damage_flash():
 	$Icon.modulate = Color(4.823, 4.823, 4.823)
 	await get_tree().create_timer(.15).timeout
 	$Icon.modulate = Color("ffffff")
+
+
+func _on_heal_button_bunnal_pressed() -> void:
+	heal(100)

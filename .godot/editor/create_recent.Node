@@ -1,3 +1,4 @@
+TextureButton
 Node2D
 TextureProgressBar
 ColorRect
@@ -5,7 +6,6 @@ Sprite2D
 SubViewportContainer
 SubViewport
 CanvasLayer
-TextureButton
 CollisionShape2D
 Area2D
 Marker2D

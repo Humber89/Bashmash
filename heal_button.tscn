@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://bikhc2qut5327"]
+
+[ext_resource type="Texture2D" uid="uid://d2ibsqor7e1pe" path="res://art/button_heal.png" id="1_f7b1i"]
+[ext_resource type="Texture2D" uid="uid://cyv5cbqfb0qoq" path="res://art/button_heal_down.png" id="2_k7tmm"]
+[ext_resource type="Texture2D" uid="uid://c43mf3m1543s5" path="res://art/button_heal_cool.png" id="3_ercyc"]
+[ext_resource type="Script" uid="uid://dfykucwfqie8f" path="res://heal_button.gd" id="4_k7tmm"]
+
+[node name="TextureButton" type="TextureButton" unique_id=266130050]
+offset_right = 120.0
+offset_bottom = 120.0
+offset_transform_enabled = true
+texture_normal = ExtResource("1_f7b1i")
+texture_pressed = ExtResource("2_k7tmm")
+texture_disabled = ExtResource("3_ercyc")
+stretch_mode = 0
+script = ExtResource("4_k7tmm")
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]

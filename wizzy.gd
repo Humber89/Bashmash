@@ -113,3 +113,7 @@ func damage_flash():
 
 func _on_mana_button_pressed() -> void:
 	mana = clamp(mana + 2, 0, 100)
+
+
+func _on_heal_button_wizzy_pressed() -> void:
+	heal(100)

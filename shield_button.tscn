@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://c87rpxk3eoox5"]
+
+[ext_resource type="Texture2D" uid="uid://cctp0e3xhvxga" path="res://art/button_shield.png" id="1_vt3mr"]
+[ext_resource type="Texture2D" uid="uid://b0n5ilb41hxxv" path="res://art/button_shield_down.png" id="2_wbbd1"]
+[ext_resource type="Texture2D" uid="uid://bah1lei5u2tbh" path="res://art/button_shield_cool.png" id="3_makaa"]
+[ext_resource type="Script" uid="uid://dci1b62ai0134" path="res://shield_button.gd" id="4_t2qkt"]
+
+[node name="shield_button" type="TextureButton" unique_id=236669271]
+offset_right = 56.0
+offset_bottom = 36.0
+texture_normal = ExtResource("1_vt3mr")
+texture_pressed = ExtResource("2_wbbd1")
+texture_disabled = ExtResource("3_makaa")
+script = ExtResource("4_t2qkt")
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]

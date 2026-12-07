@@ -13,6 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://wv5b0qbkai4p" path="res://art/overlay_top.png" id="5_272bh"]
 [ext_resource type="PackedScene" uid="uid://unbg186kqm5v" path="res://mana_button.tscn" id="5_lquwl"]
 [ext_resource type="Texture2D" uid="uid://0872hirsghg7" path="res://art/spirose_bar.png" id="5_w48qg"]
+[ext_resource type="PackedScene" uid="uid://bikhc2qut5327" path="res://heal_button.tscn" id="7_yaehf"]
 [ext_resource type="PackedScene" uid="uid://bahkimrv48p58" path="res://Bunnal.tscn" id="10_w48qg"]
 [ext_resource type="PackedScene" uid="uid://dfeaye3lvkfrt" path="res://Stag.tscn" id="11_vivmo"]
 
@@ -80,6 +81,38 @@ offset_transform_enabled = true
 offset_transform_scale = Vector2(3, 3)
 value = 100.0
 texture_progress = ExtResource("5_w48qg")
+
+[node name="heal_button_Bunnal" parent="Health_bar_manager" unique_id=397907963 instance=ExtResource("7_yaehf")]
+offset_left = 117.0
+offset_top = 234.0
+offset_right = 237.0
+offset_bottom = 354.0
+offset_transform_scale = Vector2(0.667, 0.667)
+offset_transform_visual_only = false
+
+[node name="heal_button_Wizzy" parent="Health_bar_manager" unique_id=2014309923 instance=ExtResource("7_yaehf")]
+offset_left = 117.0
+offset_top = 42.0
+offset_right = 237.0
+offset_bottom = 162.0
+offset_transform_scale = Vector2(0.667, 0.667)
+offset_transform_visual_only = false
+
+[node name="heal_button_Stag" parent="Health_bar_manager" unique_id=2085718099 instance=ExtResource("7_yaehf")]
+offset_left = 915.0
+offset_top = 42.0
+offset_right = 1035.0
+offset_bottom = 162.0
+offset_transform_scale = Vector2(0.667, 0.667)
+offset_transform_visual_only = false
+
+[node name="heal_button_Spirose" parent="Health_bar_manager" unique_id=266130050 instance=ExtResource("7_yaehf")]
+offset_left = 915.0
+offset_top = 235.0
+offset_right = 1035.0
+offset_bottom = 355.0
+offset_transform_scale = Vector2(0.667, 0.667)
+offset_transform_visual_only = false
 
 [node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=1655952885]
 offset_left = 240.0
@@ -149,5 +182,9 @@ offset_top = 429.0
 offset_bottom = 567.0
 wizzy = NodePath("../SubViewportContainer/SubViewport/Wizzy")
 
+[connection signal="pressed" from="Health_bar_manager/heal_button_Bunnal" to="SubViewportContainer/SubViewport/Bunnal" method="_on_heal_button_bunnal_pressed"]
+[connection signal="pressed" from="Health_bar_manager/heal_button_Wizzy" to="SubViewportContainer/SubViewport/Wizzy" method="_on_heal_button_wizzy_pressed"]
+[connection signal="pressed" from="Health_bar_manager/heal_button_Stag" to="SubViewportContainer/SubViewport/Stag" method="_on_heal_button_stag_pressed"]
+[connection signal="pressed" from="Health_bar_manager/heal_button_Spirose" to="SubViewportContainer/SubViewport/Knight" method="_on_heal_button_spirose_pressed"]
 [connection signal="pressed" from="Speedup_button" to="SubViewportContainer/SubViewport/Knight" method="_on_speedup_button_pressed"]
 [connection signal="pressed" from="Mana_button" to="SubViewportContainer/SubViewport/Wizzy" method="_on_mana_button_pressed"]
