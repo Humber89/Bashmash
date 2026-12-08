@@ -2,10 +2,13 @@
 
 [ext_resource type="Script" uid="uid://dabj1p3e0uiyr" path="res://timer.gd" id="1_o6fnk"]
 [ext_resource type="Texture2D" uid="uid://bsg6nfpr0iy1e" path="res://art/timer.png" id="1_ye2uk"]
+[ext_resource type="PackedScene" uid="uid://mipgv6diqg1a" path="res://placeholder_enemy.tscn" id="2_mxtnu"]
 [ext_resource type="FontFile" uid="uid://bdf8fudsai0vd" path="res://art/AdventurersScrib.ttf" id="2_o6fnk"]
 
 [node name="Timer" type="Node2D" unique_id=1190966512]
 script = ExtResource("1_o6fnk")
+enemy_pool = Array[PackedScene]([ExtResource("2_mxtnu")])
+weights = Array[int]([3])
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1406593432]
 position = Vector2(48, 48)
@@ -21,5 +24,5 @@ offset_bottom = 51.0
 theme_override_colors/font_color = Color(0.8509804, 0.34117648, 0.3882353, 1)
 theme_override_fonts/font = ExtResource("2_o6fnk")
 theme_override_font_sizes/font_size = 24
-text = "12"
+text = "8"
 horizontal_alignment = 1

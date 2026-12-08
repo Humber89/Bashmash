@@ -148,13 +148,31 @@ position = Vector2(228, 99.42857)
 position = Vector2(817.7143, 293.14285)
 
 [node name="Spawn" parent="SubViewportContainer/SubViewport" unique_id=227583128 instance=ExtResource("12_yaehf")]
-position = Vector2(485.14285, 265.7143)
+position = Vector2(318.85712, 572.5714)
 
 [node name="Spawn2" parent="SubViewportContainer/SubViewport" unique_id=1685054772 instance=ExtResource("12_yaehf")]
 position = Vector2(1016.5714, 519.4286)
 
 [node name="Spawn3" parent="SubViewportContainer/SubViewport" unique_id=2003199375 instance=ExtResource("12_yaehf")]
 position = Vector2(966.85706, 63.42859)
+
+[node name="Spawn4" parent="SubViewportContainer/SubViewport" unique_id=1352983196 instance=ExtResource("12_yaehf")]
+position = Vector2(661.71423, 582.8572)
+
+[node name="Spawn5" parent="SubViewportContainer/SubViewport" unique_id=1113883497 instance=ExtResource("12_yaehf")]
+position = Vector2(574.2857, 22.28572)
+
+[node name="Spawn6" parent="SubViewportContainer/SubViewport" unique_id=765814492 instance=ExtResource("12_yaehf")]
+position = Vector2(84.00012, 27.428572)
+
+[node name="Spawn7" parent="SubViewportContainer/SubViewport" unique_id=1466263758 instance=ExtResource("12_yaehf")]
+position = Vector2(34.28575, 348)
+
+[node name="Spawn8" parent="SubViewportContainer/SubViewport" unique_id=1947326790 instance=ExtResource("12_yaehf")]
+position = Vector2(78.85715, 546.8571)
+
+[node name="Spawn9" parent="SubViewportContainer/SubViewport" unique_id=226718089 instance=ExtResource("12_yaehf")]
+position = Vector2(1066.2858, 270.85718)
 
 [node name="ColorRect" type="ColorRect" parent="SubViewportContainer/SubViewport" unique_id=1062202921]
 z_index = 1000
@@ -189,8 +207,9 @@ offset_top = 571.0
 offset_right = 220.0
 offset_bottom = 607.0
 
-[node name="Timer" parent="." unique_id=1190966512 instance=ExtResource("18_074og")]
+[node name="Timer" parent="." unique_id=1190966512 node_paths=PackedStringArray("spawn_points") instance=ExtResource("18_074og")]
 position = Vector2(15, 558)
+spawn_points = [NodePath("../SubViewportContainer/SubViewport/Spawn"), NodePath("../SubViewportContainer/SubViewport/Spawn2"), NodePath("../SubViewportContainer/SubViewport/Spawn3"), NodePath("../SubViewportContainer/SubViewport/Spawn4"), NodePath("../SubViewportContainer/SubViewport/Spawn5"), NodePath("../SubViewportContainer/SubViewport/Spawn6"), NodePath("../SubViewportContainer/SubViewport/Spawn7"), NodePath("../SubViewportContainer/SubViewport/Spawn8"), NodePath("../SubViewportContainer/SubViewport/Spawn9")]
 
 [connection signal="pressed" from="Health_bar_manager/heal_button_Bunnal" to="SubViewportContainer/SubViewport/Bunnal" method="_on_heal_button_bunnal_pressed"]
 [connection signal="pressed" from="Health_bar_manager/heal_button_Wizzy" to="SubViewportContainer/SubViewport/Wizzy" method="_on_heal_button_wizzy_pressed"]
