@@ -19,3 +19,5 @@ func _process(_delta: float) -> void:
 		$Stag_bar.tint_progress = Color(0.0, 3.028, 18.892)
 	else:
 		$Stag_bar.tint_progress = Color("ffffff")
+	if $"../SubViewportContainer/SubViewport/Bunnal".dead:
+		$heal_button_Bunnal.off = true

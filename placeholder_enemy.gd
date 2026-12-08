@@ -11,8 +11,12 @@ var current_state : states = states.moving
 var flip : int = 1
 
 func _physics_process(delta: float) -> void:
-	z_index = int(position.y / 100) - $Icon.position.y
+	z_index = int($Icon.global_position.y / 5)
 	if target_player == null:
+		target_player = find_target()
+		steps = 0
+		current_state = states.no_target
+	elif target_player.dead:
 		target_player = find_target()
 		steps = 0
 		current_state = states.no_target
@@ -76,4 +80,5 @@ func find_target():
 
 func delay_damage():
 	await get_tree().create_timer(.211).timeout
-	target_player.damage(dmg)
+	if target_player != null:
+		target_player.damage(dmg)

@@ -17,6 +17,7 @@
 [ext_resource type="PackedScene" uid="uid://dfeaye3lvkfrt" path="res://Stag.tscn" id="11_vivmo"]
 [ext_resource type="PackedScene" uid="uid://blokvypb2ed31" path="res://spawn.tscn" id="12_yaehf"]
 [ext_resource type="PackedScene" uid="uid://c87rpxk3eoox5" path="res://shield_button.tscn" id="17_yaehf"]
+[ext_resource type="PackedScene" uid="uid://3740obvh3bso" path="res://timer.tscn" id="18_074og"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_26ldq"]
 vertices = PackedVector2Array(1142, 638, 10, 638, 10, 10, 1142, 10)
@@ -116,6 +117,7 @@ offset_transform_scale = Vector2(0.667, 0.667)
 offset_transform_visual_only = false
 
 [node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=1655952885]
+texture_filter = 1
 offset_left = 240.0
 offset_top = 57.0
 offset_right = 912.0
@@ -123,6 +125,7 @@ offset_bottom = 435.0
 
 [node name="SubViewport" type="SubViewport" parent="SubViewportContainer" unique_id=462169218]
 handle_input_locally = false
+canvas_item_default_texture_filter = 0
 size = Vector2i(672, 378)
 size_2d_override = Vector2i(1152, 648)
 size_2d_override_stretch = true
@@ -176,8 +179,8 @@ stretch_mode = 0
 
 [node name="Mana_button" parent="." unique_id=1169992544 node_paths=PackedStringArray("wizzy") instance=ExtResource("5_lquwl")]
 texture_filter = 1
-offset_top = 429.0
-offset_bottom = 567.0
+offset_top = 426.0
+offset_bottom = 564.0
 wizzy = NodePath("../SubViewportContainer/SubViewport/Wizzy")
 
 [node name="shield_button" parent="." unique_id=236669271 instance=ExtResource("17_yaehf")]
@@ -185,6 +188,9 @@ offset_left = 164.0
 offset_top = 571.0
 offset_right = 220.0
 offset_bottom = 607.0
+
+[node name="Timer" parent="." unique_id=1190966512 instance=ExtResource("18_074og")]
+position = Vector2(15, 558)
 
 [connection signal="pressed" from="Health_bar_manager/heal_button_Bunnal" to="SubViewportContainer/SubViewport/Bunnal" method="_on_heal_button_bunnal_pressed"]
 [connection signal="pressed" from="Health_bar_manager/heal_button_Wizzy" to="SubViewportContainer/SubViewport/Wizzy" method="_on_heal_button_wizzy_pressed"]

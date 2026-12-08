@@ -8,7 +8,7 @@ func _ready() -> void:
 		var enemy = enemies[0].instantiate()
 		get_parent().add_child.call_deferred(enemy)
 		enemy.position = position
-		await get_tree().create_timer(15).timeout
+		await $"../../../Timer".next_wave
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

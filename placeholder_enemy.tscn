@@ -8,7 +8,7 @@ size = Vector2(78, 81)
 
 [node name="Placeholder Enemy" type="CharacterBody2D" unique_id=643941579 groups=["Enemy"]]
 collision_layer = 2
-collision_mask = 2
+collision_mask = 0
 script = ExtResource("1_8ayjk")
 health = 50
 move_range = 150

@@ -3,9 +3,10 @@ extends CharacterBody2D
 @export var speed := 16000.0
 @export var move_range := 150
 @export var dmg := 10
-@export var max_health := 1000
+@export var max_health := 800
 
-var health = max_health
+var health = 800
+var dead := false
 
 enum states{moving, attacking, ability, no_target}
 var current_state : states = states.moving
@@ -21,8 +22,11 @@ var boost_atk_speed_amount = 2
 var shield := 1
 
 func _physics_process(delta: float) -> void:
-	z_index = int(position.y / 100) - $Icon.position.y
+	z_index = int($Icon.global_position.y / 5)
+	handle_mortality()
 	#print(str(target_enemy))
+	if dead:
+		return
 	if target_enemy == null:
 		target_enemy = find_target()
 		steps = 0
@@ -101,12 +105,24 @@ func delay_damage():
 
 func damage(amount):
 	health -= amount / shield
-	#damage_flash()
+	damage_flash()
 	if health <= 0:
-		queue_free()
+		dead = true
 
 func heal(amount):
 	health = clamp(health + amount, 0, max_health)
+
+func handle_mortality():
+	if dead:
+		$dead.show()
+		$Icon.hide()
+		if is_in_group("Player"):
+			remove_from_group("Player")
+	else:
+		$dead.hide()
+		$Icon.show()
+		if not is_in_group("Player"):
+			add_to_group("Player")
 
 func damage_flash():
 	$Icon.modulate = Color(4.823, 4.823, 4.823)
@@ -122,7 +138,10 @@ func _on_speedup_button_pressed() -> void:
 
 
 func _on_heal_button_stag_pressed() -> void:
-	heal(100)
+	if $"../../../Health_bar_manager/heal_button_Stag".boost:
+		heal(200)
+	else:
+		heal(100)
 
 
 func _on_shield_button_pressed() -> void:

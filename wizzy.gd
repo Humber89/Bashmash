@@ -3,10 +3,11 @@ extends CharacterBody2D
 @export var speed := 16000.0
 @export var move_range := 250
 @export var dmg := 10
-@export var max_health := 500
+@export var max_health := 300
 var mana = 100
 
-var health = max_health
+var health = 300
+var dead := false
 
 enum states{moving, attacking, ability, no_target}
 var current_state : states = states.moving
@@ -19,8 +20,11 @@ var flip : int = 1
 var projectile = preload("uid://dyrw5sncr5sfn")
 
 func _physics_process(delta: float) -> void:
-	z_index = int(position.y / 100) - $Icon.position.y
+	z_index = int($Icon.global_position.y / 5)
+	handle_mortality()
 	#print(str(target_enemy))
+	if dead:
+		return
 	if target_enemy == null:
 		target_enemy = find_target()
 		steps = 0
@@ -106,12 +110,24 @@ func fire_projectile():
 
 func damage(amount):
 	health -= amount
-	#damage_flash()
+	damage_flash()
 	if health <= 0:
-		queue_free()
+		dead = true
 
 func heal(amount):
 	health = clamp(health + amount, 0, max_health)
+
+func handle_mortality():
+	if dead:
+		$dead.show()
+		$Icon.hide()
+		if is_in_group("Player"):
+			remove_from_group("Player")
+	else:
+		$dead.hide()
+		$Icon.show()
+		if not is_in_group("Player"):
+			add_to_group("Player")
 
 func damage_flash():
 	$Icon.modulate = Color(4.823, 4.823, 4.823)
@@ -124,4 +140,7 @@ func _on_mana_button_pressed() -> void:
 
 
 func _on_heal_button_wizzy_pressed() -> void:
-	heal(100)
+	if $"../../../Health_bar_manager/heal_button_Wizzy".boost:
+		heal(200)
+	else:
+		heal(100)
