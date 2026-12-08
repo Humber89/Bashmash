@@ -11,7 +11,7 @@ var current_state : states = states.moving
 var flip : int = 1
 
 func _physics_process(delta: float) -> void:
-	z_index = int(position.y / 100) + $Icon.position.y
+	z_index = int(position.y / 100) - $Icon.position.y
 	if target_player == null:
 		target_player = find_target()
 		steps = 0
@@ -70,7 +70,7 @@ func find_target():
 		return null
 	var closest : Node2D = available_players[0]
 	for player in available_players:
-		if min(player.global_position.distance_to(global_position), closest.global_position.distance_to(global_position)) == player.global_position.distance_to(global_position):
+		if min(player.global_position.distance_to(global_position) / player.health, closest.global_position.distance_to(global_position) / player.health) == player.global_position.distance_to(global_position) / player.health:
 			closest = player
 	return closest
 

@@ -2,7 +2,6 @@
 
 [ext_resource type="Texture2D" uid="uid://cbludi458y8ic" path="res://art/overlay.png" id="1_7mycd"]
 [ext_resource type="PackedScene" uid="uid://cuwkvtco4lr6a" path="res://Spirose.tscn" id="1_ig7tw"]
-[ext_resource type="PackedScene" uid="uid://mipgv6diqg1a" path="res://placeholder_enemy.tscn" id="2_0xm2m"]
 [ext_resource type="Texture2D" uid="uid://d1ww6ya28xdxb" path="res://art/bunnal_bar.png" id="2_kek77"]
 [ext_resource type="Script" uid="uid://cfn8vv6l5u2wg" path="res://health_bar_manager.gd" id="2_ycdy4"]
 [ext_resource type="Texture2D" uid="uid://dgspl2xdbjm62" path="res://art/wizzy_bar.png" id="3_dg77c"]
@@ -16,6 +15,7 @@
 [ext_resource type="PackedScene" uid="uid://bikhc2qut5327" path="res://heal_button.tscn" id="7_yaehf"]
 [ext_resource type="PackedScene" uid="uid://bahkimrv48p58" path="res://Bunnal.tscn" id="10_w48qg"]
 [ext_resource type="PackedScene" uid="uid://dfeaye3lvkfrt" path="res://Stag.tscn" id="11_vivmo"]
+[ext_resource type="PackedScene" uid="uid://blokvypb2ed31" path="res://spawn.tscn" id="12_yaehf"]
 [ext_resource type="PackedScene" uid="uid://c87rpxk3eoox5" path="res://shield_button.tscn" id="17_yaehf"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_26ldq"]
@@ -27,7 +27,7 @@ outlines = Array[PackedVector2Array]([PackedVector2Array(0, 0, 1152, 0, 1152, 64
 shader = ExtResource("5_5vw27")
 shader_parameter/resolution = Vector2(320, 180)
 shader_parameter/scan_line_amount = 0.066000003135
-shader_parameter/warp_amount = 0.0130000006175
+shader_parameter/warp_amount = 0.0
 shader_parameter/vignette_amount = 0.510000024225
 shader_parameter/vignette_intensity = 0.3
 shader_parameter/grille_amount = 0.00400000019
@@ -135,18 +135,6 @@ navigation_polygon = SubResource("NavigationPolygon_26ldq")
 [node name="Knight" parent="SubViewportContainer/SubViewport" unique_id=111822820 instance=ExtResource("1_ig7tw")]
 position = Vector2(195, 397)
 
-[node name="Placeholder Enemy" parent="SubViewportContainer/SubViewport" unique_id=643941579 instance=ExtResource("2_0xm2m")]
-position = Vector2(755, 135)
-health = 100
-
-[node name="Placeholder Enemy3" parent="SubViewportContainer/SubViewport" unique_id=1476709204 instance=ExtResource("2_0xm2m")]
-position = Vector2(1009, 362)
-health = 100
-
-[node name="Placeholder Enemy2" parent="SubViewportContainer/SubViewport" unique_id=796800990 instance=ExtResource("2_0xm2m")]
-position = Vector2(807, 570)
-health = 100
-
 [node name="Wizzy" parent="SubViewportContainer/SubViewport" unique_id=1104280627 instance=ExtResource("4_1bvp3")]
 position = Vector2(106, 251)
 
@@ -154,7 +142,16 @@ position = Vector2(106, 251)
 position = Vector2(228, 99.42857)
 
 [node name="Stag" parent="SubViewportContainer/SubViewport" unique_id=1411789341 instance=ExtResource("11_vivmo")]
-position = Vector2(406.2857, 252)
+position = Vector2(817.7143, 293.14285)
+
+[node name="Spawn" parent="SubViewportContainer/SubViewport" unique_id=227583128 instance=ExtResource("12_yaehf")]
+position = Vector2(485.14285, 265.7143)
+
+[node name="Spawn2" parent="SubViewportContainer/SubViewport" unique_id=1685054772 instance=ExtResource("12_yaehf")]
+position = Vector2(1016.5714, 519.4286)
+
+[node name="Spawn3" parent="SubViewportContainer/SubViewport" unique_id=2003199375 instance=ExtResource("12_yaehf")]
+position = Vector2(966.85706, 63.42859)
 
 [node name="ColorRect" type="ColorRect" parent="SubViewportContainer/SubViewport" unique_id=1062202921]
 z_index = 1000

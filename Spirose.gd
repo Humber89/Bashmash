@@ -19,7 +19,7 @@ var base_atk_speed = .666
 var boost_atk_speed_amount = 2
 
 func _physics_process(delta: float) -> void:
-	z_index = int(position.y / 100) + $Icon.position.y
+	z_index = int(position.y / 100) - $Icon.position.y
 	#print(str(target_enemy))
 	if target_enemy == null:
 		target_enemy = find_target()
@@ -50,6 +50,12 @@ func _physics_process(delta: float) -> void:
 			steps = 0
 			delay_damage()
 			$Attack.start()
+			if position.x < target_enemy.position.x:
+				$Icon.flip_h = false
+				flip = 1
+			else:
+				$Icon.flip_h = true
+				flip = -1
 	
 	
 	if current_state == states.moving:

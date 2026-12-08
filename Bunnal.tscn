@@ -11,6 +11,7 @@ script = ExtResource("1_m7el8")
 speed = 10000.0
 move_range = 300
 dmg = 5
+max_health = 400
 
 [node name="Icon" type="Sprite2D" parent="." unique_id=1938456628]
 texture_filter = 1
@@ -24,7 +25,6 @@ position = Vector2(0, 72)
 shape = SubResource("RectangleShape2D_nsuie")
 
 [node name="Nav" type="NavigationAgent2D" parent="." unique_id=647768291]
-debug_enabled = true
 
 [node name="Attack" type="Timer" parent="." unique_id=2023211236]
 wait_time = 1.5

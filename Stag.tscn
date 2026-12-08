@@ -10,6 +10,7 @@ size = Vector2(54, 18)
 script = ExtResource("1_fsc4x")
 speed = 12000.0
 dmg = 8
+max_health = 800
 
 [node name="Icon" type="Sprite2D" parent="." unique_id=1938456628]
 texture_filter = 1

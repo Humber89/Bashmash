@@ -10,6 +10,7 @@ size = Vector2(48, 18)
 script = ExtResource("1_spomu")
 speed = 8000.0
 move_range = 400
+max_health = 300
 
 [node name="Icon" type="Sprite2D" parent="." unique_id=1938456628]
 texture_filter = 1

@@ -19,7 +19,7 @@ var flip : int = 1
 var projectile = preload("uid://dyrw5sncr5sfn")
 
 func _physics_process(delta: float) -> void:
-	z_index = int(position.y / 100) + $Icon.position.y
+	z_index = int(position.y / 100) - $Icon.position.y
 	#print(str(target_enemy))
 	if target_enemy == null:
 		target_enemy = find_target()
@@ -47,6 +47,14 @@ func _physics_process(delta: float) -> void:
 			velocity = Vector2.ZERO
 			current_state = states.attacking
 			steps += delta
+			if position.x < target_enemy.position.x:
+				$Icon.flip_h = false
+				flip = 1
+				$MagicOrigin.position = Vector2(32,-63)
+			else:
+				$Icon.flip_h = true
+				flip = -1
+				$MagicOrigin.position = Vector2(-32,-63)
 		
 		if current_state == states.attacking and $Attack.time_left == 0:
 			steps = 0
@@ -91,7 +99,7 @@ func fire_projectile():
 	if mana >= 10:
 		mana -= 10
 		var pro = projectile.instantiate()
-		pro.trajectory = position.direction_to(target_enemy.position)
+		pro.trajectory = $MagicOrigin.global_position.direction_to(target_enemy.position)
 		get_parent().add_child(pro)
 		pro.position = $MagicOrigin.global_position
 
