@@ -10,6 +10,8 @@ enum states{moving, attacking, ability, no_target}
 var current_state : states = states.moving
 var flip : int = 1
 
+var attack_lock := false
+
 func _physics_process(delta: float) -> void:
 	z_index = int($Icon.global_position.y / 5)
 	if target_player == null:
@@ -27,7 +29,7 @@ func _physics_process(delta: float) -> void:
 			$Nav.target_position = Vector2(target_player.global_position.x - move_range, target_player.global_position.y)
 		else:
 			$Nav.target_position = Vector2(target_player.global_position.x + move_range*.3 , target_player.global_position.y)
-		if position.distance_to($Nav.target_position) >= move_range:
+		if position.distance_to($Nav.target_position) >= move_range and not attack_lock:
 			velocity = to_local($Nav.get_next_path_position()).normalized() * speed * delta
 			current_state = states.moving
 			steps += delta
@@ -84,6 +86,8 @@ func find_target():
 	return farthest
 
 func delay_damage():
+	attack_lock = true
 	await get_tree().create_timer(.464).timeout
 	if target_player != null:
 		target_player.damage(dmg)
+	attack_lock = false

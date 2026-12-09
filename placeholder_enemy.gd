@@ -10,6 +10,8 @@ enum states{moving, attacking, ability, no_target}
 var current_state : states = states.moving
 var flip : int = 1
 
+var attack_lock := false
+
 func _physics_process(delta: float) -> void:
 	z_index = int($Icon.global_position.y / 5)
 	if target_player == null:
@@ -84,6 +86,8 @@ func find_target():
 	return closest
 
 func delay_damage():
+	attack_lock = false
 	await get_tree().create_timer(.211).timeout
 	if target_player != null:
 		target_player.damage(dmg)
+	attack_lock = true

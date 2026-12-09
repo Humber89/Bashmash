@@ -21,7 +21,9 @@ func _process(delta: float) -> void:
 		$Label.text = "X"
 	if wave_timer <= 0 and (wave_round < 4 or get_tree().get_nodes_in_group("Enemy").size() == 0):
 		wave_timer = 8.0
-		wave_round = (wave_round + 1) % 4
+		if wave_round == 4:
+			get_tree().paused = true
+		wave_round = (wave_round + 1) % 5
 		var spawns = generate_enemies(4 + value_boost)
 		value_boost += 1
 		spawn_points.shuffle()

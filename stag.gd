@@ -21,6 +21,8 @@ var boost_atk_speed_amount = 2
 
 var shield := 1
 
+var attack_lock := false
+
 func _physics_process(delta: float) -> void:
 	z_index = int($Icon.global_position.y / 5)
 	handle_mortality()
@@ -38,7 +40,7 @@ func _physics_process(delta: float) -> void:
 		else:
 			$Nav.target_position = Vector2(target_enemy.global_position.x + move_range*.3 , target_enemy.global_position.y)
 			
-		if position.distance_to($Nav.target_position) >= move_range:
+		if position.distance_to($Nav.target_position) >= move_range and not attack_lock:
 			velocity = to_local($Nav.get_next_path_position()).normalized() * speed * delta
 			current_state = states.moving
 			steps += delta
@@ -50,9 +52,7 @@ func _physics_process(delta: float) -> void:
 				$Icon.flip_h = true
 				flip = -1
 		else:
-			if current_state != states.attacking:
-				steps = 0
-			velocity = velocity * Vector2(1.0/2,1.0/2)
+			velocity = velocity * Vector2(.5, .5)
 			current_state = states.attacking
 			steps += delta
 			if position.x < target_enemy.position.x:
@@ -102,9 +102,11 @@ func find_target():
 	return available_enemies[0]
 
 func delay_damage():
+	attack_lock = true
 	await get_tree().create_timer(.464 / (base_atk_speed/$Attack.wait_time)).timeout
 	if target_enemy != null:
 		target_enemy.damage(dmg)
+	attack_lock = false
 
 
 func damage(amount):
