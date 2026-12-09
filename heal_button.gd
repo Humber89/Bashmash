@@ -3,6 +3,7 @@ extends TextureButton
 var boost_texture = preload("uid://drsc7vav7w417")
 var norm_texture = preload("uid://d2ibsqor7e1pe")
 var boost := false
+var local_off = false
 static var off = false
 
 func _ready() -> void:
@@ -15,7 +16,7 @@ func _ready() -> void:
 		texture_normal = norm_texture
 
 func _process(_delta: float) -> void:
-	if off:
+	if off or local_off:
 		disabled = true
 	else:
 		disabled = false

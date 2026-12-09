@@ -19,3 +19,5 @@ res://placeholder_enemy.tscn
 res://health_bar_manager.gd
 res://pause.gd
 res://default_bus_layout.tres
+res://heal_button.tscn
+res://heal_button.gd

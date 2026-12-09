@@ -15,6 +15,10 @@ func _process(_delta: float) -> void:
 	$Spirose_bar.value = $"../SubViewportContainer/SubViewport/Knight".health
 	$Bunnal_bar.value = $"../SubViewportContainer/SubViewport/Bunnal".health
 	$Stag_bar.value = $"../SubViewportContainer/SubViewport/Stag".health
+	$heal_button_Bunnal.local_off = $"../SubViewportContainer/SubViewport/Bunnal".dead
+	$heal_button_Wizzy.local_off = $"../SubViewportContainer/SubViewport/Wizzy".dead
+	$heal_button_Stag.local_off = $"../SubViewportContainer/SubViewport/Stag".dead
+	$heal_button_Spirose.local_off = $"../SubViewportContainer/SubViewport/Knight".dead
 	if $"../SubViewportContainer/SubViewport/Stag".shield == 2:
 		$Stag_bar.tint_progress = Color(0.0, 3.028, 18.892)
 	else:
