@@ -152,5 +152,5 @@ func _on_heal_button_stag_pressed() -> void:
 
 func _on_shield_button_pressed() -> void:
 	shield = 2
-	await get_tree().create_timer(4).timeout
+	await get_tree().create_timer(6).timeout
 	shield = 1

@@ -84,6 +84,7 @@ func find_target():
 
 func fire_projectile():
 	var pro = projectile.instantiate()
+	pro.dmg = dmg
 	pro.trajectory = $MagicOrigin.global_position.direction_to(target_player.position)
 	get_parent().add_child(pro)
 	pro.position = $MagicOrigin.global_position

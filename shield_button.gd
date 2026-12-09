@@ -1,17 +1,25 @@
 extends TextureButton
 
-
+var time := 12.0
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass # Replace with function body.
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(_delta: float) -> void:
-	pass
+func _process(delta: float) -> void:
+	time -= delta
 
 
 func _on_pressed() -> void:
 	disabled = true
-	await get_tree().create_timer(8).timeout
+	if get_tree().get_nodes_in_group("Enemy"):
+		get_tree().get_nodes_in_group("Enemy").pick_random().target_player = $"../SubViewportContainer/SubViewport/Stag"
+	while time > 0:
+		await get_tree().process_frame
+	time = 12.0
 	disabled = false
+
+
+func _on_timer_next_wave(time_left: float) -> void:
+	time -= time_left

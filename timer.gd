@@ -1,9 +1,10 @@
 extends Node2D
 
-signal next_wave
+signal next_wave(time_left : float)
 var wave_timer := 0.1
 var value_boost := 0
-var wave_round := 0
+var wave := -1
+var round_num := 1
 @export var spawn_points : Array[Node2D]
 @export var enemy_pool : Array[PackedScene]
 @export var weights : Array[int] ##must corespond with enemy_pool
@@ -15,58 +16,85 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	wave_timer -= delta
-	if wave_round != 4:
+	if wave != 4:
 		$Label.text = str(int(ceil(wave_timer)))
 	else:
 		$Label.text = "X"
-	if wave_timer <= 0 and (wave_round < 4 or get_tree().get_nodes_in_group("Enemy").size() == 0):
-		wave_timer = 8.0
-		if wave_round == 4:
-			get_tree().paused = true
-		wave_round = (wave_round + 1) % 5
-		var spawns = generate_enemies(4 + value_boost)
+	if (wave_timer <= 0 and wave < 4) or (get_tree().get_nodes_in_group("Enemy").size() == 0):
+		
+		wave = (wave + 1) % 5
+		match wave: #controls light dots
+			0:
+				$dot1.hide()
+				$dot2.hide()
+				$dot3.hide()
+				$dot4.hide()
+				value_boost = 0
+			1:
+				$dot1.show()
+				$dot2.hide()
+				$dot3.hide()
+				$dot4.hide()
+				value_boost = 0
+			2:
+				$dot1.show()
+				$dot2.show()
+				$dot3.hide()
+				$dot4.hide()
+				value_boost = 1
+			3:
+				$dot1.show()
+				$dot2.show()
+				$dot3.show()
+				$dot4.hide()
+				value_boost = 1
+			4:
+				$dot1.show()
+				$dot2.show()
+				$dot3.show()
+				$dot4.show()
+				value_boost = 2
+		var spawns = generate_enemies(3 + value_boost + round_num)
 		value_boost += 1
 		spawn_points.shuffle()
 		var i = 0
 		for sp in spawns:
 			spawn_points[i%spawn_points.size()].spawn(sp)
 			i += 1
-		match wave_round: #controls light dots
-			0:
-				$dot1.hide()
-				$dot2.hide()
-				$dot3.hide()
-				$dot4.hide()
-			1:
-				$dot1.show()
-				$dot2.hide()
-				$dot3.hide()
-				$dot4.hide()
-			2:
-				$dot1.show()
-				$dot2.show()
-				$dot3.hide()
-				$dot4.hide()
-			3:
-				$dot1.show()
-				$dot2.show()
-				$dot3.show()
-				$dot4.hide()
-			4:
-				$dot1.show()
-				$dot2.show()
-				$dot3.show()
-				$dot4.show()
-		next_wave.emit()
+		
+		next_wave.emit(wave_timer)
+		wave_timer = 8.0
+		if wave == 4:
+			#get_tree().paused = true
+			round_num += 1
 
 func generate_enemies(value : int) -> Array[PackedScene]:
 	var ret : Array[PackedScene]
 	var val = value
 	for i in range(0,60):
 		var rand_pick = randi_range(0, weights.size() - 1)
-		if weights[rand_pick] <= val:
+		print(str(val), " start")
+		if weights[rand_pick] * 2 <= val and randi_range(0,5) == 5 and round_num >= 3:
+			val -=  weights[rand_pick] * 2
+			print(str(val), " elite")
+			
+			var mod = enemy_pool[rand_pick].instantiate()
+			mod.health *= 2
+			mod.dmg *= 2
+			mod.speed *= 1.5
+			mod.modulate = Color("4b4b4b")
+			for child in mod.get_children():
+				child.owner = mod
+			var packed = PackedScene.new()
+			packed.pack(mod)
+			ret.append(packed)
+			if val == 0:
+				return ret
+		elif weights[rand_pick] <= val:
 			val -=  weights[rand_pick]
-
+			print(str(val), " normal")
+			
+			
 			ret.append(enemy_pool[rand_pick])
 			if val == 0:
 				return ret

@@ -19,3 +19,8 @@ res://Spirose.gd
 res://stag.gd
 res://placeholder_enemy.tscn
 res://timer.tscn
+res://Stolick.tscn
+res://stolick.gd
+res://shield_button.gd
+res://shield_button.tscn
+res://button.gd

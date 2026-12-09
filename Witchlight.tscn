@@ -12,6 +12,7 @@ collision_mask = 0
 script = ExtResource("1_k1c8k")
 health = 20
 move_range = 400
+dmg = 20
 
 [node name="Icon" type="Sprite2D" parent="." unique_id=378234159]
 texture_filter = 1

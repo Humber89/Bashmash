@@ -53,11 +53,14 @@ func _physics_process(delta: float) -> void:
 	
 	
 	if current_state == states.moving:
-		$Icon.offset.x = sin( (PI) * steps - 0.34) * (6) + 2 * flip
+		$Icon.rotation = sin( (PI) * steps) * (PI/16) * flip
+		$Icon.offset.x = 0
 	elif current_state == states.attacking:
 		$Icon.offset.x = (-1 * (sin((6*PI) * steps + (0.34)) * 6 + 2)) * flip + 2
+		$Icon.rotation = 0
 	else:
 		$Icon.offset.x = 0
+		$Icon.rotation = 0
 	move_and_slide()
 
 func damage(amount):
