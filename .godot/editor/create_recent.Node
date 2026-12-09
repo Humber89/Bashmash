@@ -1,9 +1,10 @@
-Sprite2D
+HSlider
 Label
+ColorRect
+Sprite2D
 TextureButton
 Node2D
 TextureProgressBar
-ColorRect
 SubViewportContainer
 SubViewport
 CanvasLayer

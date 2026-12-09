@@ -20,6 +20,8 @@
 [ext_resource type="PackedScene" uid="uid://c87rpxk3eoox5" path="res://shield_button.tscn" id="17_yaehf"]
 [ext_resource type="PackedScene" uid="uid://3740obvh3bso" path="res://timer.tscn" id="18_074og"]
 [ext_resource type="PackedScene" uid="uid://mipgv6diqg1a" path="res://placeholder_enemy.tscn" id="19_82xsv"]
+[ext_resource type="FontFile" uid="uid://bdf8fudsai0vd" path="res://art/AdventurersScrib.ttf" id="21_getpj"]
+[ext_resource type="Script" uid="uid://bpttqut05s81r" path="res://pause.gd" id="21_ryguw"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_26ldq"]
 vertices = PackedVector2Array(1142, 638, 10, 638, 10, 10, 1142, 10)
@@ -138,16 +140,16 @@ visible = false
 navigation_polygon = SubResource("NavigationPolygon_26ldq")
 
 [node name="Knight" parent="SubViewportContainer/SubViewport" unique_id=111822820 instance=ExtResource("1_ig7tw")]
-position = Vector2(195, 397)
+position = Vector2(659.51025, 360.97958)
 
 [node name="Wizzy" parent="SubViewportContainer/SubViewport" unique_id=1104280627 instance=ExtResource("4_1bvp3")]
-position = Vector2(106, 251)
+position = Vector2(486.36737, 201.551)
 
 [node name="Bunnal" parent="SubViewportContainer/SubViewport" unique_id=836835848 instance=ExtResource("10_w48qg")]
-position = Vector2(228, 99.42857)
+position = Vector2(501.79596, 340.4081)
 
 [node name="Stag" parent="SubViewportContainer/SubViewport" unique_id=1411789341 instance=ExtResource("11_vivmo")]
-position = Vector2(817.7143, 293.14285)
+position = Vector2(661.22455, 203.26527)
 
 [node name="Spawn" parent="SubViewportContainer/SubViewport" unique_id=227583128 instance=ExtResource("12_yaehf")]
 position = Vector2(318.85712, 572.5714)
@@ -215,6 +217,42 @@ spawn_points = [NodePath("../SubViewportContainer/SubViewport/Spawn"), NodePath(
 enemy_pool = Array[PackedScene]([ExtResource("19_82xsv"), ExtResource("14_cegan")])
 weights = Array[int]([3, 1])
 
+[node name="Pause" type="ColorRect" parent="." unique_id=1767843916]
+process_mode = 3
+visible = false
+z_index = 2000
+offset_right = 1152.0
+offset_bottom = 648.0
+color = Color(0.29, 0.29, 0.29, 0.62352943)
+script = ExtResource("21_ryguw")
+
+[node name="Label" type="Label" parent="Pause" unique_id=1669783373]
+layout_mode = 0
+offset_top = 201.0
+offset_right = 1152.0
+offset_bottom = 224.0
+theme_override_fonts/font = ExtResource("21_getpj")
+theme_override_font_sizes/font_size = 64
+text = "PAUSED"
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="Pause" unique_id=284743842]
+layout_mode = 0
+offset_top = 281.0
+offset_right = 1152.0
+offset_bottom = 304.0
+theme_override_fonts/font = ExtResource("21_getpj")
+text = "VOLUME"
+horizontal_alignment = 1
+
+[node name="HSlider" type="HSlider" parent="Pause" unique_id=319259100]
+layout_mode = 0
+offset_left = 312.0
+offset_top = 307.0
+offset_right = 840.0
+offset_bottom = 323.0
+value = 100.0
+
 [connection signal="pressed" from="Health_bar_manager/heal_button_Bunnal" to="SubViewportContainer/SubViewport/Bunnal" method="_on_heal_button_bunnal_pressed"]
 [connection signal="pressed" from="Health_bar_manager/heal_button_Wizzy" to="SubViewportContainer/SubViewport/Wizzy" method="_on_heal_button_wizzy_pressed"]
 [connection signal="pressed" from="Health_bar_manager/heal_button_Stag" to="SubViewportContainer/SubViewport/Stag" method="_on_heal_button_stag_pressed"]
@@ -222,3 +260,4 @@ weights = Array[int]([3, 1])
 [connection signal="pressed" from="Speedup_button" to="SubViewportContainer/SubViewport/Knight" method="_on_speedup_button_pressed"]
 [connection signal="pressed" from="Mana_button" to="SubViewportContainer/SubViewport/Wizzy" method="_on_mana_button_pressed"]
 [connection signal="pressed" from="shield_button" to="SubViewportContainer/SubViewport/Stag" method="_on_shield_button_pressed"]
+[connection signal="value_changed" from="Pause/HSlider" to="Pause" method="_on_h_slider_value_changed"]
