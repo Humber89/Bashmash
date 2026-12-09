@@ -1,3 +1,5 @@
+Marker2D
+PointLight2D
 HSlider
 Label
 ColorRect
@@ -10,6 +12,3 @@ SubViewport
 CanvasLayer
 CollisionShape2D
 Area2D
-Marker2D
-Timer
-NavigationAgent2D

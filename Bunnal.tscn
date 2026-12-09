@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://bnf68dtfdm80v" path="res://art/bunal_dead.png" id="3_6o8jg"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nsuie"]
-size = Vector2(66, 18)
+size = Vector2(66, 120)
 
 [node name="Bunnal" type="CharacterBody2D" unique_id=111822820 groups=["Player"]]
 collision_mask = 0
@@ -29,7 +29,7 @@ scale = Vector2(3, 3)
 texture = ExtResource("3_6o8jg")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1842301517]
-position = Vector2(0, 72)
+position = Vector2(0, 21)
 shape = SubResource("RectangleShape2D_nsuie")
 
 [node name="Nav" type="NavigationAgent2D" parent="." unique_id=647768291]

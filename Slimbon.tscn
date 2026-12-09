@@ -26,8 +26,8 @@ position = Vector2(0, 3)
 shape = SubResource("RectangleShape2D_8ayjk")
 
 [node name="Nav" type="NavigationAgent2D" parent="." unique_id=430511632]
-debug_enabled = true
 
 [node name="Attack" type="Timer" parent="." unique_id=116582241]
+wait_time = 0.333
 one_shot = true
 autostart = true

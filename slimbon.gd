@@ -84,6 +84,6 @@ func find_target():
 	return closest
 
 func delay_damage():
-	await get_tree().create_timer(.211).timeout
+	await get_tree().create_timer(.232).timeout
 	if target_player != null:
 		target_player.damage(dmg)

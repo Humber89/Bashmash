@@ -19,7 +19,7 @@ func _process(delta: float) -> void:
 		$Label.text = str(int(ceil(wave_timer)))
 	else:
 		$Label.text = "X"
-	if wave_timer <= 0:
+	if wave_timer <= 0 and (wave_round < 4 or get_tree().get_nodes_in_group("Enemy").size() == 0):
 		wave_timer = 8.0
 		wave_round = (wave_round + 1) % 4
 		var spawns = generate_enemies(4 + value_boost)
@@ -64,6 +64,7 @@ func generate_enemies(value : int) -> Array[PackedScene]:
 		var rand_pick = randi_range(0, weights.size() - 1)
 		if weights[rand_pick] <= val:
 			val -=  weights[rand_pick]
+
 			ret.append(enemy_pool[rand_pick])
 			if val == 0:
 				return ret

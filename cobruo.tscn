@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://b3vjivfffsle3"]
+
+[ext_resource type="Script" uid="uid://0tu3vydv60ks" path="res://cobruo.gd" id="1_3mvll"]
+[ext_resource type="Texture2D" uid="uid://yne3e46xge0y" path="res://art/cobruo.png" id="2_qx0g4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8ayjk"]
+size = Vector2(78, 81)
+
+[node name="cobruo" type="CharacterBody2D" unique_id=643941579 groups=["Enemy"]]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("1_3mvll")
+move_range = 50
+
+[node name="Icon" type="Sprite2D" parent="." unique_id=378234159]
+texture_filter = 1
+position = Vector2(0, 48)
+scale = Vector2(3, 3)
+texture = ExtResource("2_qx0g4")
+offset = Vector2(0, -16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=801301316]
+position = Vector2(0, 7.5)
+shape = SubResource("RectangleShape2D_8ayjk")
+
+[node name="Nav" type="NavigationAgent2D" parent="." unique_id=430511632]
+
+[node name="Attack" type="Timer" parent="." unique_id=116582241]
+wait_time = 0.666
+one_shot = true
+autostart = true

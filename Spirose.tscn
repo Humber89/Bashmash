@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://dofnt5fokwlas" path="res://art/Spirose_dead.png" id="3_cs8on"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nsuie"]
-size = Vector2(48, 18)
+size = Vector2(48, 111)
 
 [node name="Spirose" type="CharacterBody2D" unique_id=111822820 groups=["Player"]]
 collision_mask = 0
@@ -26,11 +26,10 @@ scale = Vector2(3, 3)
 texture = ExtResource("3_cs8on")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1842301517]
-position = Vector2(0, 54)
+position = Vector2(0, 7.5)
 shape = SubResource("RectangleShape2D_nsuie")
 
 [node name="Nav" type="NavigationAgent2D" parent="." unique_id=647768291]
-debug_enabled = true
 
 [node name="Attack" type="Timer" parent="." unique_id=2023211236]
 wait_time = 0.666

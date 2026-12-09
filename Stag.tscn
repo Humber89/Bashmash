@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://batf6xk8ogurx" path="res://art/Stag_dead.png" id="3_mdns1"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nsuie"]
-size = Vector2(54, 18)
+size = Vector2(54, 120)
 
 [node name="Stag" type="CharacterBody2D" unique_id=111822820 groups=["Player"]]
 collision_mask = 0
@@ -28,7 +28,7 @@ scale = Vector2(3, 3)
 texture = ExtResource("3_mdns1")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1842301517]
-position = Vector2(0, 66)
+position = Vector2(0, 15)
 shape = SubResource("RectangleShape2D_nsuie")
 
 [node name="Nav" type="NavigationAgent2D" parent="." unique_id=647768291]
