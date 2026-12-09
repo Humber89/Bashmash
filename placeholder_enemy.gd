@@ -16,12 +16,17 @@ func _physics_process(delta: float) -> void:
 		target_player = find_target()
 		steps = 0
 		current_state = states.no_target
+		velocity = Vector2.ZERO
 	elif target_player.dead:
 		target_player = find_target()
 		steps = 0
 		current_state = states.no_target
+		velocity = Vector2.ZERO
 	else:
-		$Nav.target_position = target_player.global_position
+		if target_player.global_position.x > position.x:
+			$Nav.target_position = Vector2(target_player.global_position.x - move_range, target_player.global_position.y)
+		else:
+			$Nav.target_position = Vector2(target_player.global_position.x + move_range*.3 , target_player.global_position.y)
 		if position.distance_to($Nav.target_position) >= move_range:
 			velocity = to_local($Nav.get_next_path_position()).normalized() * speed * delta
 			current_state = states.moving
@@ -35,9 +40,9 @@ func _physics_process(delta: float) -> void:
 				flip = -1
 			
 		else:
-			if velocity != Vector2.ZERO:
+			if current_state != states.attacking:
 				steps = 0
-			velocity = Vector2.ZERO
+			velocity = velocity * Vector2(1.0/2,1.0/2)
 			current_state = states.attacking
 			steps += delta
 		
@@ -70,7 +75,7 @@ func damage_flash():
 func find_target():
 	var available_players = get_tree().get_nodes_in_group("Player")
 	if available_players.size() == 0:
-		print("no list")
+		#print("no list")
 		return null
 	var closest : Node2D = available_players[0]
 	for player in available_players:

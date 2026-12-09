@@ -45,9 +45,9 @@ func _physics_process(delta: float) -> void:
 				flip = -1
 				$MagicOrigin.position = Vector2(-32,-63)
 		else:
-			if velocity != Vector2.ZERO:
+			if current_state != states.attacking:
 				steps = 0
-			velocity = Vector2.ZERO
+			velocity = velocity * Vector2(1.0/2,1.0/2)
 			current_state = states.attacking
 			steps += delta
 			if position.x < target_enemy.position.x:

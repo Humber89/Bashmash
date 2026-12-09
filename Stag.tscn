@@ -8,8 +8,10 @@
 size = Vector2(54, 18)
 
 [node name="Stag" type="CharacterBody2D" unique_id=111822820 groups=["Player"]]
+collision_mask = 0
 script = ExtResource("1_fsc4x")
 speed = 12000.0
+move_range = 70
 dmg = 8
 
 [node name="Icon" type="Sprite2D" parent="." unique_id=1938456628]

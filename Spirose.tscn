@@ -8,7 +8,9 @@
 size = Vector2(48, 18)
 
 [node name="Spirose" type="CharacterBody2D" unique_id=111822820 groups=["Player"]]
+collision_mask = 0
 script = ExtResource("1_ddbrj")
+move_range = 50
 
 [node name="Icon" type="Sprite2D" parent="." unique_id=1938456628]
 texture_filter = 1
@@ -28,6 +30,7 @@ position = Vector2(0, 54)
 shape = SubResource("RectangleShape2D_nsuie")
 
 [node name="Nav" type="NavigationAgent2D" parent="." unique_id=647768291]
+debug_enabled = true
 
 [node name="Attack" type="Timer" parent="." unique_id=2023211236]
 wait_time = 0.666

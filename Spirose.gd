@@ -31,7 +31,11 @@ func _physics_process(delta: float) -> void:
 		current_state = states.no_target
 		velocity = Vector2.ZERO
 	else:
-		$Nav.target_position = target_enemy.global_position
+		if target_enemy.global_position.x > position.x:
+			$Nav.target_position = Vector2(target_enemy.global_position.x - move_range, target_enemy.global_position.y)
+		else:
+			$Nav.target_position = Vector2(target_enemy.global_position.x + move_range*.3 , target_enemy.global_position.y)
+		
 		if position.distance_to($Nav.target_position) >= move_range:
 			velocity = to_local($Nav.get_next_path_position()).normalized() * speed * delta
 			current_state = states.moving
@@ -44,9 +48,9 @@ func _physics_process(delta: float) -> void:
 				$Icon.flip_h = true
 				flip = -1
 		else:
-			if velocity != Vector2.ZERO:
+			if current_state != states.attacking:
 				steps = 0
-			velocity = Vector2.ZERO
+			velocity = velocity * Vector2(1.0/2,1.0/2)
 			current_state = states.attacking
 			steps += delta
 		

@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://lepiv8d7kr6n"]
+
+[ext_resource type="Script" uid="uid://ya2ohycjcr31" path="res://slimbon.gd" id="1_01fvy"]
+[ext_resource type="Texture2D" uid="uid://cp3wn3vbo4ruu" path="res://art/slimbon.png" id="2_01fvy"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8ayjk"]
+size = Vector2(78, 72)
+
+[node name="Slimbon" type="CharacterBody2D" unique_id=643941579 groups=["Enemy"]]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("1_01fvy")
+health = 50
+move_range = 30
+dmg = 4
+
+[node name="Icon" type="Sprite2D" parent="." unique_id=378234159]
+texture_filter = 1
+position = Vector2(0, 39)
+scale = Vector2(3, 3)
+texture = ExtResource("2_01fvy")
+offset = Vector2(2, -7)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=801301316]
+position = Vector2(0, 3)
+shape = SubResource("RectangleShape2D_8ayjk")
+
+[node name="Nav" type="NavigationAgent2D" parent="." unique_id=430511632]
+debug_enabled = true
+
+[node name="Attack" type="Timer" parent="." unique_id=116582241]
+one_shot = true
+autostart = true

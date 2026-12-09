@@ -4,11 +4,12 @@
 [ext_resource type="Texture2D" uid="uid://bsg6nfpr0iy1e" path="res://art/timer.png" id="1_ye2uk"]
 [ext_resource type="PackedScene" uid="uid://mipgv6diqg1a" path="res://placeholder_enemy.tscn" id="2_mxtnu"]
 [ext_resource type="FontFile" uid="uid://bdf8fudsai0vd" path="res://art/AdventurersScrib.ttf" id="2_o6fnk"]
+[ext_resource type="Texture2D" uid="uid://bv1ywxnm0l621" path="res://art/dot.png" id="5_kurt1"]
 
 [node name="Timer" type="Node2D" unique_id=1190966512]
 script = ExtResource("1_o6fnk")
 enemy_pool = Array[PackedScene]([ExtResource("2_mxtnu")])
-weights = Array[int]([3])
+weights = Array[int]([1])
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1406593432]
 position = Vector2(48, 48)
@@ -26,3 +27,31 @@ theme_override_fonts/font = ExtResource("2_o6fnk")
 theme_override_font_sizes/font_size = 24
 text = "8"
 horizontal_alignment = 1
+
+[node name="dot1" type="Sprite2D" parent="." unique_id=985701192]
+visible = false
+position = Vector2(33, 69)
+scale = Vector2(3, 3)
+texture = ExtResource("5_kurt1")
+centered = false
+
+[node name="dot2" type="Sprite2D" parent="." unique_id=773154334]
+visible = false
+position = Vector2(39, 72)
+scale = Vector2(3, 3)
+texture = ExtResource("5_kurt1")
+centered = false
+
+[node name="dot3" type="Sprite2D" parent="." unique_id=1680791214]
+visible = false
+position = Vector2(51, 72)
+scale = Vector2(3, 3)
+texture = ExtResource("5_kurt1")
+centered = false
+
+[node name="dot4" type="Sprite2D" parent="." unique_id=1664933119]
+visible = false
+position = Vector2(60, 69)
+scale = Vector2(3, 3)
+texture = ExtResource("5_kurt1")
+centered = false

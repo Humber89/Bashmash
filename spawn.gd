@@ -8,7 +8,7 @@ extends Node2D
 func _process(_delta: float) -> void:
 	pass
 
-func spawn(input_enemy : Node2D):
+func spawn(input_enemy : PackedScene):
 	var enemy = input_enemy.instantiate()
 	get_parent().add_child.call_deferred(enemy)
-	enemy.position = position
+	enemy.position = Vector2(position.x + randf_range(-30,30), position.y + randf_range(-30,30))
