@@ -263,6 +263,7 @@ value = 100.0
 [connection signal="pressed" from="Speedup_button" to="SubViewportContainer/SubViewport/Knight" method="_on_speedup_button_pressed"]
 [connection signal="pressed" from="Mana_button" to="SubViewportContainer/SubViewport/Wizzy" method="_on_mana_button_pressed"]
 [connection signal="pressed" from="shield_button" to="SubViewportContainer/SubViewport/Stag" method="_on_shield_button_pressed"]
+[connection signal="next_wave" from="Timer" to="Health_bar_manager/heal_button_Bunnal" method="_on_timer_next_wave"]
 [connection signal="next_wave" from="Timer" to="Speedup_button" method="_on_timer_next_wave"]
 [connection signal="next_wave" from="Timer" to="shield_button" method="_on_timer_next_wave"]
 [connection signal="value_changed" from="Pause/HSlider" to="Pause" method="_on_h_slider_value_changed"]

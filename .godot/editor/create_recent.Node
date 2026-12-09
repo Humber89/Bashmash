@@ -1,3 +1,5 @@
+CollisionShape2D
+Area2D
 Marker2D
 PointLight2D
 HSlider
@@ -10,5 +12,3 @@ TextureProgressBar
 SubViewportContainer
 SubViewport
 CanvasLayer
-CollisionShape2D
-Area2D

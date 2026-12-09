@@ -15,9 +15,9 @@ func _on_pressed() -> void:
 	disabled = true
 	if get_tree().get_nodes_in_group("Enemy"):
 		get_tree().get_nodes_in_group("Enemy").pick_random().target_player = $"../SubViewportContainer/SubViewport/Stag"
+	time = 12.0
 	while time > 0:
 		await get_tree().process_frame
-	time = 12.0
 	disabled = false
 
 
