@@ -2,7 +2,7 @@ extends Node2D
 
 var mouse_on = false
 var held = false
-@export var speed = 6
+@export var speed = 5
 
 signal summon_demon
 

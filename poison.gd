@@ -1,23 +1,33 @@
 extends TextureButton
 
 var norm_texture = preload("uid://d2ibsqor7e1pe")
-var local_off = false
-static var off = false
 
 var time := randf_range(30,40)
-var random_time_loop = 0
+
+func _ready() -> void:
+	disable_loop()
 
 func _process(delta: float) -> void:
 	time -= delta
-	random_time_loop = fmod(random_time_loop + delta, 30)
-	if off or local_off:
-		disabled = true
-	else:
-		disabled = false
 
 func _on_pressed() -> void:
-	off = true
-	time = randf_range(30,40)
-	while time > 0:
-		await get_tree().process_frame
-	off = false
+	disabled = true
+
+func disable_loop():
+	while true:
+		disabled = true
+		time = randf_range(30,40)
+		while time > 0:
+			await get_tree().process_frame
+		disabled = false
+		await get_tree().create_timer(3).timeout
+		if not disabled:
+			disabled = true
+			var hero_hit = get_tree().get_nodes_in_group("Player").pick_random()
+			if hero_hit != null:
+				poison(hero_hit)
+
+func poison(target : Node2D):
+	for i in range(0,14):
+		target.damage(5)
+		await get_tree().create_timer(.33).timeout

@@ -140,9 +140,11 @@ func damage_flash():
 
 func _on_speedup_button_pressed() -> void:
 	$Attack.wait_time = base_atk_speed / boost_atk_speed_amount
+	speed *= 2
 	await get_tree().create_timer(2).timeout
-	steps = 0
+	#steps = 0
 	$Attack.wait_time = base_atk_speed
+	speed /= 2
 
 
 func _on_heal_button_spirose_pressed() -> void:

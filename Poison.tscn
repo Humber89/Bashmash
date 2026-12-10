@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c2d2dgo3hb3vr"]
 
-[ext_resource type="Texture2D" uid="uid://d2ibsqor7e1pe" path="res://art/button_heal.png" id="1_wc1be"]
+[ext_resource type="Texture2D" uid="uid://drsc7vav7w417" path="res://art/button_heal_boost.png" id="1_wc1be"]
 [ext_resource type="Texture2D" uid="uid://cyv5cbqfb0qoq" path="res://art/button_heal_down.png" id="2_4rg85"]
 [ext_resource type="Texture2D" uid="uid://c43mf3m1543s5" path="res://art/button_heal_cool.png" id="3_ugvje"]
 [ext_resource type="Script" uid="uid://byatotu36qaqc" path="res://poison.gd" id="4_wc1be"]

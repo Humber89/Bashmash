@@ -27,6 +27,8 @@
 [ext_resource type="FontFile" uid="uid://bdf8fudsai0vd" path="res://art/AdventurersScrib.ttf" id="21_getpj"]
 [ext_resource type="Script" uid="uid://bpttqut05s81r" path="res://pause.gd" id="21_ryguw"]
 [ext_resource type="PackedScene" uid="uid://d2fp24to7aswt" path="res://demon_track.tscn" id="27_a6jrf"]
+[ext_resource type="PackedScene" uid="uid://c2d2dgo3hb3vr" path="res://Poison.tscn" id="28_xuqvo"]
+[ext_resource type="PackedScene" uid="uid://g51s2b36byru" path="res://overheat.tscn" id="29_qsp4k"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_26ldq"]
 vertices = PackedVector2Array(1142, 638, 10, 638, 10, 10, 1142, 10)
@@ -266,6 +268,18 @@ offset_top = 307.0
 offset_right = 840.0
 offset_bottom = 323.0
 value = 100.0
+
+[node name="TextureButton" parent="." unique_id=2142916994 instance=ExtResource("28_xuqvo")]
+offset_left = 975.0
+offset_top = 544.0
+offset_right = 1095.0
+offset_bottom = 664.0
+
+[node name="Overheat" parent="." unique_id=552097763 instance=ExtResource("29_qsp4k")]
+offset_left = 961.0
+offset_top = 424.0
+offset_right = 1093.0
+offset_bottom = 562.0
 
 [connection signal="pressed" from="Health_bar_manager/heal_button_Bunnal" to="SubViewportContainer/SubViewport/Bunnal" method="_on_heal_button_bunnal_pressed"]
 [connection signal="pressed" from="Health_bar_manager/heal_button_Wizzy" to="SubViewportContainer/SubViewport/Wizzy" method="_on_heal_button_wizzy_pressed"]

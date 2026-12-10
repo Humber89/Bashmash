@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://doplxklpbj3g5" path="res://art/demon.png" id="2_nntcr"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8ayjk"]
-size = Vector2(36, 99)
+size = Vector2(36, 72)
 
 [node name="Ramon" type="CharacterBody2D" unique_id=643941579 groups=["Enemy"]]
 collision_layer = 2
@@ -21,8 +21,7 @@ texture = ExtResource("2_nntcr")
 offset = Vector2(0, -13.666667)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=801301316]
-visible = false
-position = Vector2(0, -1)
+position = Vector2(0, -15)
 shape = SubResource("RectangleShape2D_8ayjk")
 
 [node name="Nav" type="NavigationAgent2D" parent="." unique_id=430511632]

@@ -2,18 +2,19 @@
 
 [ext_resource type="Texture2D" uid="uid://bys22orxp8tk6" path="res://art/button_mana.png" id="1_lg3p2"]
 [ext_resource type="Texture2D" uid="uid://obfnwb5mbs8f" path="res://art/button_mana_down.png" id="2_frd63"]
-[ext_resource type="Script" uid="uid://cysd0x61nb813" path="res://mana_button.gd" id="3_wrqqf"]
+[ext_resource type="Script" uid="uid://c2vp1sdenmgy1" path="res://overheat.gd" id="3_lg3p2"]
 [ext_resource type="Texture2D" uid="uid://bc7p1vb7jsbvs" path="res://art/button_mana_bar.png" id="4_3pkpa"]
 
-[node name="Mana_button" type="TextureButton" unique_id=1169992544]
+[node name="Overheat" type="TextureButton" unique_id=1169992544]
 offset_right = 132.0
 offset_bottom = 138.0
 texture_normal = ExtResource("1_lg3p2")
 texture_pressed = ExtResource("2_frd63")
 stretch_mode = 0
-script = ExtResource("3_wrqqf")
+script = ExtResource("3_lg3p2")
 
-[node name="ManaBar" type="TextureProgressBar" parent="." unique_id=1444341054]
+[node name="HeatBar" type="TextureProgressBar" parent="." unique_id=1444341054]
+modulate = Color(6.7197123, 1.0473623, 0, 1)
 layout_mode = 0
 offset_left = 24.000002
 offset_top = 24.0
