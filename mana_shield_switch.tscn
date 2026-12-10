@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://ctdrqkvcrmeo7"]
+
+[ext_resource type="Texture2D" uid="uid://cctp0e3xhvxga" path="res://art/button_shield.png" id="1_na6pk"]
+[ext_resource type="Texture2D" uid="uid://b0n5ilb41hxxv" path="res://art/button_shield_down.png" id="2_h0d3e"]
+[ext_resource type="Texture2D" uid="uid://bah1lei5u2tbh" path="res://art/button_shield_cool.png" id="3_iht36"]
+[ext_resource type="Script" uid="uid://cxe7mmsa6d5so" path="res://mana_shield_switch.gd" id="4_na6pk"]
+
+[node name="mana_shield_switch" type="TextureButton" unique_id=236669271]
+offset_left = 55.999996
+offset_top = 36.0
+offset_right = 112.0
+offset_bottom = 72.0
+offset_transform_enabled = true
+offset_transform_scale = Vector2(3, 3)
+offset_transform_visual_only = false
+toggle_mode = true
+texture_normal = ExtResource("1_na6pk")
+texture_pressed = ExtResource("2_h0d3e")
+texture_disabled = ExtResource("3_iht36")
+script = ExtResource("4_na6pk")
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]

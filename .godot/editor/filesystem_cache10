@@ -1,5 +1,5 @@
 6d3b77f294a95ad2bb592a87da89201d
-::res://::1796853196
+::res://::1796859988
 bunnal.gd::GDScript::5299939374922318968::1796818479::0::1::::<>CharacterBody2D<><>0<>0<><>::
 Bunnal.tscn::PackedScene::2401493441786513169::1796821603::0::1::::<><><>0<>0<><>::uid://chrlhyu38ij5i::::res://bunnal.gd<>uid://co3x7pfnmybs8::::res://art/bunal.png<>uid://bnf68dtfdm80v::::res://art/bunal_dead.png
 bunnal_shot.gd::GDScript::5090556897399436474::1796818479::0::1::::<>Node2D<><>0<>0<><>::
@@ -7,8 +7,8 @@ Bunnal_shot.tscn::PackedScene::1461545498282969907::1796818479::0::1::::<><><>0<
 button.gd::GDScript::2090237713899505264::1796852104::0::1::::<>TextureButton<><>0<>0<><>::
 cobruo.gd::GDScript::1795209750593887730::1796830033::0::1::::<>CharacterBody2D<><>0<>0<><>::
 cobruo.tscn::PackedScene::4395622088628354704::1796830116::0::1::::<><><>0<>0<><>::uid://0tu3vydv60ks::::res://cobruo.gd<>uid://yne3e46xge0y::::res://art/cobruo.png
-crank.gd::GDScript::5664244386608652814::1796853147::0::1::::<>Node2D<><>0<>0<><>::
-crank.tscn::PackedScene::75132335822150507::1796853147::0::1::::<><><>0<>0<><>::uid://cmx2jo1rgptcg::::res://crank.gd<>uid://2upvv2igqqh4::::res://icon.svg
+crank.gd::GDScript::5664244386608652814::1796854037::0::1::::<>Node2D<><>0<>0<><>::
+crank.tscn::PackedScene::75132335822150507::1796854273::0::1::::<><><>0<>0<><>::uid://cmx2jo1rgptcg::::res://crank.gd<>uid://2upvv2igqqh4::::res://icon.svg
 default_bus_layout.tres::AudioBusLayout::1885707482590591445::1796818479::0::1::::<><><>0<>0<><>::
 health_bar_manager.gd::GDScript::5152664810232424958::1796818479::0::1::::<>Node2D<><>0<>0<><>::
 heal_button.gd::GDScript::7560394360453938391::1796852126::0::1::::<>TextureButton<><>0<>0<><>::
@@ -20,6 +20,7 @@ mana_button.tscn::PackedScene::1430686633327775361::1796818479::0::1::::<><><>0<
 pause.gd::GDScript::3479659792150772697::1796818479::0::1::::<>ColorRect<><>0<>0<><>::
 placeholder_enemy.gd::GDScript::5792969618208461565::1796830088::0::1::::<>CharacterBody2D<><>0<>0<><>::
 placeholder_enemy.tscn::PackedScene::859703766370716716::1796830088::0::1::::<><><>0<>0<><>::uid://cosfml6d75cc8::::res://placeholder_enemy.gd<>uid://dk6tr1awwaspw::::res://art/quab.png
+mana_shield.gd::GDScript::8289040714419766973::1796859988::0::1::::<>TextureButton<><>0<>0<><>::
 shield_button.gd::GDScript::7317736857938957125::1796852115::0::1::::<>TextureButton<><>0<>0<><>::
 shield_button.tscn::PackedScene::7156193496119988884::1796849716::0::1::::<><><>0<>0<><>::uid://cctp0e3xhvxga::::res://art/button_shield.png<>uid://b0n5ilb41hxxv::::res://art/button_shield_down.png<>uid://bah1lei5u2tbh::::res://art/button_shield_cool.png<>uid://dci1b62ai0134::::res://shield_button.gd
 slimbon.gd::GDScript::1686197012073894390::1796831470::0::1::::<>CharacterBody2D<><>0<>0<><>::
@@ -35,7 +36,7 @@ stolick.gd::GDScript::807548331837667588::1796831220::0::1::::<>CharacterBody2D<
 Stolick.tscn::PackedScene::7073702435340338081::1796837262::0::1::::<><><>0<>0<><>::uid://lrgg5yldq0ia::::res://stolick.gd<>uid://ch1kx0t447j2p::::res://art/stolick.png
 timer.gd::GDScript::7161920143730510481::1796849643::0::1::::<>Node2D<><>0<>0<><>::
 timer.tscn::PackedScene::2033153885468976422::1796843641::0::1::::<><><>0<>0<><>::uid://dabj1p3e0uiyr::::res://timer.gd<>uid://bsg6nfpr0iy1e::::res://art/timer.png<>uid://mipgv6diqg1a::::res://placeholder_enemy.tscn<>uid://bdf8fudsai0vd::::res://art/AdventurersScrib.ttf<>uid://bv1ywxnm0l621::::res://art/dot.png
-viewport.gdshader::Shader::3118567813878822950::1796818584::0::1::::<><><>0<>0<><>::
+viewport.gdshader::Shader::3118567813878822950::1796853232::0::1::::<><><>0<>0<><>::
 witchlight.gd::GDScript::3083675130116837582::1796842610::0::1::::<>CharacterBody2D<><>0<>0<><>::
 Witchlight.tscn::PackedScene::2458679670525700497::1796842610::0::1::::<><><>0<>0<><>::uid://bj60xc1alhyd7::::res://witchlight.gd<>uid://bsf4fsdb5n7w6::::res://art/Witchlight.png
 witchlight_shot.gd::GDScript::8142811266950567287::1796828524::0::1::::<>Node2D<><>0<>0<><>::

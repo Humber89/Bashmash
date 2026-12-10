@@ -17,6 +17,8 @@ var target_enemy : Node2D = null
 var steps : float = 0
 var flip : int = 1
 
+var shielded := false
+
 var projectile = preload("uid://dyrw5sncr5sfn")
 
 func _physics_process(delta: float) -> void:
@@ -109,7 +111,14 @@ func fire_projectile():
 
 
 func damage(amount):
-	health -= amount
+	if shielded:
+		if mana - amount >= 0:
+			mana -= amount
+		else:
+			health -= (amount - mana) * 2
+			mana = 0
+	else:
+		health -= amount
 	damage_flash()
 	if health <= 0:
 		dead = true
@@ -144,3 +153,6 @@ func _on_heal_button_wizzy_pressed() -> void:
 		heal(200)
 	else:
 		heal(100)
+
+func _on_mana_shield_switch_toggled(toggled_on: bool) -> void:
+	shielded = toggled_on

@@ -22,6 +22,7 @@
 [ext_resource type="PackedScene" uid="uid://bbbadh1fcoxd6" path="res://Witchlight.tscn" id="14_d13ii"]
 [ext_resource type="PackedScene" uid="uid://c87rpxk3eoox5" path="res://shield_button.tscn" id="17_yaehf"]
 [ext_resource type="PackedScene" uid="uid://3740obvh3bso" path="res://timer.tscn" id="18_074og"]
+[ext_resource type="PackedScene" uid="uid://ctdrqkvcrmeo7" path="res://mana_shield_switch.tscn" id="18_lswn8"]
 [ext_resource type="PackedScene" uid="uid://mipgv6diqg1a" path="res://placeholder_enemy.tscn" id="19_82xsv"]
 [ext_resource type="FontFile" uid="uid://bdf8fudsai0vd" path="res://art/AdventurersScrib.ttf" id="21_getpj"]
 [ext_resource type="Script" uid="uid://bpttqut05s81r" path="res://pause.gd" id="21_ryguw"]
@@ -208,6 +209,12 @@ offset_top = 426.0
 offset_bottom = 564.0
 wizzy = NodePath("../SubViewportContainer/SubViewport/Wizzy")
 
+[node name="mana_shield_switch" parent="." unique_id=1933844904 instance=ExtResource("18_lswn8")]
+offset_left = 334.0
+offset_top = 566.0
+offset_right = 390.0
+offset_bottom = 602.0
+
 [node name="shield_button" parent="." unique_id=236669271 instance=ExtResource("17_yaehf")]
 offset_left = 164.0
 offset_top = 571.0
@@ -262,6 +269,7 @@ value = 100.0
 [connection signal="pressed" from="Health_bar_manager/heal_button_Spirose" to="SubViewportContainer/SubViewport/Knight" method="_on_heal_button_spirose_pressed"]
 [connection signal="pressed" from="Speedup_button" to="SubViewportContainer/SubViewport/Knight" method="_on_speedup_button_pressed"]
 [connection signal="pressed" from="Mana_button" to="SubViewportContainer/SubViewport/Wizzy" method="_on_mana_button_pressed"]
+[connection signal="toggled" from="mana_shield_switch" to="SubViewportContainer/SubViewport/Wizzy" method="_on_mana_shield_switch_toggled"]
 [connection signal="pressed" from="shield_button" to="SubViewportContainer/SubViewport/Stag" method="_on_shield_button_pressed"]
 [connection signal="next_wave" from="Timer" to="Health_bar_manager/heal_button_Bunnal" method="_on_timer_next_wave"]
 [connection signal="next_wave" from="Timer" to="Speedup_button" method="_on_timer_next_wave"]

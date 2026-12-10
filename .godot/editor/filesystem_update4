@@ -1,3 +1,7 @@
 res://crank.tscn
 res://viewport.gdshader
 res://crank.gd
+res://mana_shield_switch.gd
+res://mana_shield_switch.tscn
+res://wizzy.gd
+res://main.tscn
