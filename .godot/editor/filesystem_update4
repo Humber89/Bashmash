@@ -1,2 +1,4 @@
-res://witchlight_shot.tscn
+res://demon_track.gd
+res://demon_track.tscn
 res://viewport.gdshader
+res://main.tscn

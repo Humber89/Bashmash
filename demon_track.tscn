@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://d2fp24to7aswt"]
+
+[ext_resource type="Script" uid="uid://gwfsicvtums1" path="res://demon_track.gd" id="1_rd2k4"]
+[ext_resource type="Texture2D" uid="uid://bsk0bvq5hcisp" path="res://art/demon_slide.png" id="2_cww01"]
+[ext_resource type="Texture2D" uid="uid://3ji1v6rvblh3" path="res://art/demon_slide_handle.png" id="3_dhsxo"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dhsxo"]
+size = Vector2(73.14286, 118.85718)
+
+[node name="Demon track" type="Node2D" unique_id=1013987542]
+script = ExtResource("1_rd2k4")
+
+[node name="Back" type="Sprite2D" parent="." unique_id=1055728778]
+scale = Vector2(3, 3)
+texture = ExtResource("2_cww01")
+centered = false
+
+[node name="Demon" type="Sprite2D" parent="." unique_id=1076455802]
+position = Vector2(24, 104.00001)
+scale = Vector2(3, 3)
+texture = ExtResource("3_dhsxo")
+
+[node name="Area2D" type="Area2D" parent="Demon" unique_id=1516728840]
+position = Vector2(0, 15.999995)
+scale = Vector2(0.109375, 0.10937502)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Demon/Area2D" unique_id=870823221]
+position = Vector2(0, 1.0967255e-05)
+scale = Vector2(1, 0.9999999)
+shape = SubResource("RectangleShape2D_dhsxo")
+
+[connection signal="mouse_entered" from="Demon/Area2D" to="." method="_on_area_2d_mouse_entered"]
+[connection signal="mouse_exited" from="Demon/Area2D" to="." method="_on_area_2d_mouse_exited"]

@@ -1,5 +1,5 @@
 6d3b77f294a95ad2bb592a87da89201d
-::res://::1796864721
+::res://::1796865642
 bunnal.gd::GDScript::5299939374922318968::1796778630::0::1::::<>CharacterBody2D<><>0<>0<><>::
 Bunnal.tscn::PackedScene::2401493441786513169::1796864721::0::1::::<><><>0<>0<><>::uid://chrlhyu38ij5i::::res://bunnal.gd<>uid://co3x7pfnmybs8::::res://art/bunal.png<>uid://bnf68dtfdm80v::::res://art/bunal_dead.png
 bunnal_shot.gd::GDScript::5090556897399436474::1796608491::0::1::::<>Node2D<><>0<>0<><>::
@@ -10,6 +10,8 @@ cobruo.tscn::PackedScene::4395622088628354704::1796864721::0::1::::<><><>0<>0<><
 crank.gd::GDScript::5664244386608652814::1796864721::0::1::::<>Node2D<><>0<>0<><>::
 crank.tscn::PackedScene::75132335822150507::1796864721::0::1::::<><><>0<>0<><>::uid://cmx2jo1rgptcg::::res://crank.gd<>uid://2upvv2igqqh4::::res://icon.svg
 default_bus_layout.tres::AudioBusLayout::1885707482590591445::1796781814::0::1::::<><><>0<>0<><>::
+demon_track.gd::GDScript::466885525928374686::1796866134::0::1::::<>Node2D<><>0<>0<><>::
+demon_track.tscn::PackedScene::9065643242610723911::1796866134::0::1::::<><><>0<>0<><>::uid://gwfsicvtums1::::res://demon_track.gd<>uid://2upvv2igqqh4::::res://icon.svg
 health_bar_manager.gd::GDScript::5152664810232424958::1796784404::0::1::::<>Node2D<><>0<>0<><>::
 heal_button.gd::GDScript::7560394360453938391::1796864721::0::1::::<>TextureButton<><>0<>0<><>::
 heal_button.tscn::PackedScene::2969005244657768774::1796784383::0::1::::<><><>0<>0<><>::uid://d2ibsqor7e1pe::::res://art/button_heal.png<>uid://cyv5cbqfb0qoq::::res://art/button_heal_down.png<>uid://c43mf3m1543s5::::res://art/button_heal_cool.png<>uid://dfykucwfqie8f::::res://heal_button.gd
@@ -37,16 +39,16 @@ stolick.gd::GDScript::807548331837667588::1796864721::0::1::::<>CharacterBody2D<
 Stolick.tscn::PackedScene::7073702435340338081::1796864721::0::1::::<><><>0<>0<><>::uid://lrgg5yldq0ia::::res://stolick.gd<>uid://ch1kx0t447j2p::::res://art/stolick.png
 timer.gd::GDScript::7161920143730510481::1796864721::0::1::::<>Node2D<><>0<>0<><>::
 timer.tscn::PackedScene::2033153885468976422::1796776352::0::1::::<><><>0<>0<><>::uid://dabj1p3e0uiyr::::res://timer.gd<>uid://bsg6nfpr0iy1e::::res://art/timer.png<>uid://mipgv6diqg1a::::res://placeholder_enemy.tscn<>uid://bdf8fudsai0vd::::res://art/AdventurersScrib.ttf<>uid://bv1ywxnm0l621::::res://art/dot.png
-viewport.gdshader::Shader::3118567813878822950::1796774644::0::1::::<><><>0<>0<><>::
+viewport.gdshader::Shader::3118567813878822950::1796866134::0::1::::<><><>0<>0<><>::
 witchlight.gd::GDScript::3083675130116837582::1796864721::0::1::::<>CharacterBody2D<><>0<>0<><>::
 Witchlight.tscn::PackedScene::2458679670525700497::1796864721::0::1::::<><><>0<>0<><>::uid://bj60xc1alhyd7::::res://witchlight.gd<>uid://bsf4fsdb5n7w6::::res://art/Witchlight.png
 witchlight_shot.gd::GDScript::8142811266950567287::1796864721::0::1::::<>Node2D<><>0<>0<><>::
-witchlight_shot.tscn::PackedScene::7174322021179419474::1796864721::0::1::::<><><>0<>0<><>::uid://doao6ae2rithn::::res://witchlight_shot.gd<>uid://b1c4nenyxm56d::::res://art/wizzy_shot.png
+witchlight_shot.tscn::PackedScene::7174322021179419474::1796864967::0::1::::<><><>0<>0<><>::uid://doao6ae2rithn::::res://witchlight_shot.gd<>uid://c3p2v34qubv8l::::res://art/Witchlight_shot.png
 wizzy.gd::GDScript::250439039571578912::1796864721::0::1::::<>CharacterBody2D<><>0<>0<><>::
 Wizzy.tscn::PackedScene::4092457787663997736::1796864721::0::1::::<><><>0<>0<><>::uid://dtkxuynhn4qu::::res://wizzy.gd<>uid://brfhhclgl5cyk::::res://art/wizzy.png<>uid://bhneb3gltjpvo::::res://art/wizzy_dead.png
 wizzy_shot.gd::GDScript::6667941985276510128::1796603490::0::1::::<>Node2D<><>0<>0<><>::
 wizzy_shot.tscn::PackedScene::8880279033486654335::1796591016::0::1::::<><><>0<>0<><>::uid://c2aabba4vmomq::::res://wizzy_shot.gd<>uid://b1c4nenyxm56d::::res://art/wizzy_shot.png
-::res://art/::1796864896
+::res://art/::1796867391
 AdventurersScrib.ttf::FontFile::2609322749027912689::1796771523::1796771544::1::::<><><>0<>0<>dc002dba9a8a988363e46d837325db72<>res://.godot/imported/AdventurersScrib.ttf-8693fbc422092a151d09205491f8a95f.fontdata::
 bunal.png::CompressedTexture2D::5814742187852830441::1796568763::1796569030::1::::<><><>0<>0<>4f20b3b0346f0514cc26ead7db92ad80<>res://.godot/imported/bunal.png-a035d869dba3a65c1dd95ab0d40235af.ctex::
 bunal_dead.png::CompressedTexture2D::3311138884885474011::1796763315::1796763317::1::::<><><>0<>0<>05b1d85ccb1f081befd00345ac8e4053<>res://.godot/imported/bunal_dead.png-c8e5992f2003210d1a3a5e3d10c40896.ctex::
@@ -68,6 +70,8 @@ button_speedup_cool.png::CompressedTexture2D::2423382612932937474::1796574615::1
 button_speedup_down.png::CompressedTexture2D::541855506191891436::1796574626::1796574642::1::::<><><>0<>0<>6fd1fb8b14b37b3061e62e626dc73006<>res://.godot/imported/button_speedup_down.png-17f36f94e9300bd252b6b9b5b23ee53b.ctex::
 cobruo.png::CompressedTexture2D::1711662284648161082::1796783898::1796783922::1::::<><><>0<>0<>5b5d3488e71cf70d8cfa7172fd081139<>res://.godot/imported/cobruo.png-c14c4c6884502cbdb3212010924e461a.ctex::
 demon.png::CompressedTexture2D::8173581031412500946::1796784971::1796784972::1::::<><><>0<>0<>4a04af0ae048ba29f61e4eedacebe202<>res://.godot/imported/demon.png-ddb072c049220fc511ee76e761bfd9f0.ctex::
+demon_slide.png::CompressedTexture2D::3671984486411077459::1796867372::1796867392::1::::<><><>0<>0<>6f05a058129ea1f7fbc1c0ddcc327c49<>res://.godot/imported/demon_slide.png-be470d81446cea76e7aeb213652d506e.ctex::
+demon_slide_handle.png::CompressedTexture2D::1984400339914911214::1796867391::1796867392::1::::<><><>0<>0<>46f73b1912034684986fc19fd5b99b00<>res://.godot/imported/demon_slide_handle.png-eeabce47e07a589344d6357714a138ac.ctex::
 dot.png::CompressedTexture2D::3915557945688251476::1796775568::1796775648::1::::<><><>0<>0<>5130f765b4da6204e98f486f299d2334<>res://.godot/imported/dot.png-98e7b0d498431fd720879235f07c56a8.ctex::
 lineup.png::CompressedTexture2D::1878688760655292133::1796609389::1796609390::1::::<><><>0<>0<>949e46f2896ff8329ceebe82977767d9<>res://.godot/imported/lineup.png-002fc54477c552917685da7974f6a4b6.ctex::
 overlay.png::CompressedTexture2D::4866958529950208742::1796598615::1796598640::1::::<><><>0<>0<>34dc20ba1cdfc2463a1171ab079f2fef<>res://.godot/imported/overlay.png-8c2a5edc5a15584060fd8f76953f4577.ctex::

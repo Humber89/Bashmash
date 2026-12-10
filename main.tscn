@@ -26,6 +26,7 @@
 [ext_resource type="PackedScene" uid="uid://mipgv6diqg1a" path="res://placeholder_enemy.tscn" id="19_82xsv"]
 [ext_resource type="FontFile" uid="uid://bdf8fudsai0vd" path="res://art/AdventurersScrib.ttf" id="21_getpj"]
 [ext_resource type="Script" uid="uid://bpttqut05s81r" path="res://pause.gd" id="21_ryguw"]
+[ext_resource type="PackedScene" uid="uid://d2fp24to7aswt" path="res://demon_track.tscn" id="27_a6jrf"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_26ldq"]
 vertices = PackedVector2Array(1142, 638, 10, 638, 10, 10, 1142, 10)
@@ -262,6 +263,9 @@ offset_top = 307.0
 offset_right = 840.0
 offset_bottom = 323.0
 value = 100.0
+
+[node name="Demon track" parent="." unique_id=1013987542 instance=ExtResource("27_a6jrf")]
+position = Vector2(1094, 432)
 
 [connection signal="pressed" from="Health_bar_manager/heal_button_Bunnal" to="SubViewportContainer/SubViewport/Bunnal" method="_on_heal_button_bunnal_pressed"]
 [connection signal="pressed" from="Health_bar_manager/heal_button_Wizzy" to="SubViewportContainer/SubViewport/Wizzy" method="_on_heal_button_wizzy_pressed"]
