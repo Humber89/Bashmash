@@ -1,12 +1,13 @@
 extends Node2D
 
 var mouse_on = false
-var mana_use := 0
+var mana_use := 5
 
 @export var wizzy : Node2D
 
 func _process(_delta: float) -> void:
-	if mana_use < wizzy.mana:
+	print(str(wizzy.mana))
+	if mana_use <= wizzy.mana:
 		$TextureButton.disabled = false
 	else:
 		$TextureButton.disabled = true
@@ -14,8 +15,8 @@ func _process(_delta: float) -> void:
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and mouse_on:
 		while Input.is_action_pressed("click"):
-			$Demon.position.y = clamp(get_local_mouse_position().y -48,-14,104)
-			mana_use = 100 - clamp(($Demon.position.y + 14), 0, 95)
+			$Demon.position.y = clamp(get_local_mouse_position().y, 36,147)
+			mana_use = 100 - clamp(($Demon.position.y - 36), 5, 95)
 			print(str(mana_use))
 			await get_tree().process_frame
 

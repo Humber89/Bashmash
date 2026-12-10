@@ -30,6 +30,7 @@
 [ext_resource type="PackedScene" uid="uid://c2d2dgo3hb3vr" path="res://Poison.tscn" id="28_xuqvo"]
 [ext_resource type="PackedScene" uid="uid://g51s2b36byru" path="res://overheat.tscn" id="29_qsp4k"]
 [ext_resource type="PackedScene" uid="uid://byqrkj7s58e31" path="res://fireball_bar.tscn" id="30_kq58d"]
+[ext_resource type="PackedScene" uid="uid://bcnoh5oi0lqx" path="res://crank.tscn" id="31_seu75"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_26ldq"]
 vertices = PackedVector2Array(1142, 638, 10, 638, 10, 10, 1142, 10)
@@ -285,6 +286,10 @@ offset_bottom = 562.0
 [node name="Fireball_bar" parent="." unique_id=2076062350 node_paths=PackedStringArray("wizzy") instance=ExtResource("30_kq58d")]
 position = Vector2(423, 447)
 wizzy = NodePath("../SubViewportContainer/SubViewport/Wizzy")
+
+[node name="Heal_Crank" parent="." unique_id=699162751 node_paths=PackedStringArray("stag") instance=ExtResource("31_seu75")]
+position = Vector2(326, 481)
+stag = NodePath("../SubViewportContainer/SubViewport/Stag")
 
 [connection signal="pressed" from="Health_bar_manager/heal_button_Bunnal" to="SubViewportContainer/SubViewport/Bunnal" method="_on_heal_button_bunnal_pressed"]
 [connection signal="pressed" from="Health_bar_manager/heal_button_Wizzy" to="SubViewportContainer/SubViewport/Wizzy" method="_on_heal_button_wizzy_pressed"]

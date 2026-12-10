@@ -1,15 +1,6 @@
-res://Poison.tscn
+res://crank.tscn
 res://viewport.gdshader
-res://poison.gd
 res://main.tscn
-res://Ramon.tscn
-res://Stolick.tscn
-res://overheat.tscn
-res://overheat.gd
-res://Spirose.gd
-res://demon_track.gd
-res://timer.tscn
-res://timer.gd
+res://crank.gd
 res://fireball_bar.gd
 res://fireball_bar.tscn
-res://demon_track.tscn

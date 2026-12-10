@@ -6,13 +6,13 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_peh6c"]
 size = Vector2(19.999998, 3.999999)
 
-[node name="Crank" type="Node2D" unique_id=699162751]
+[node name="Heal_Crank" type="Node2D" unique_id=699162751]
 scale = Vector2(20, 20)
 script = ExtResource("1_66x42")
 
 [node name="Icon" type="Sprite2D" parent="." unique_id=180594919]
-position = Vector2(-3.7252903e-09, 0)
-scale = Vector2(0.15625, 0.03125)
+position = Vector2(-3.7252903e-09, 1.1920929e-07)
+scale = Vector2(0.017187502, 0.0062500006)
 texture = ExtResource("2_ak333")
 offset = Vector2(64, 0)
 

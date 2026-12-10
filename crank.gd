@@ -5,6 +5,8 @@ var checkpoint1 = false
 var checkpoint2 = false
 var checkpoint3 = false
 
+@export var stag : Node2D
+
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and mouse_on:
 		while Input.is_action_pressed("click"):
@@ -21,6 +23,8 @@ func _input(event: InputEvent) -> void:
 				#print("check3")
 			if $Icon.rotation > (-PI/6) and $Icon.rotation < (PI/6) and checkpoint1 and checkpoint2 and checkpoint3:
 				print("Full turn")
+				if not stag.dead:
+					stag.heal(25)
 				checkpoint1 = false
 				checkpoint2 = false
 				checkpoint3 = false

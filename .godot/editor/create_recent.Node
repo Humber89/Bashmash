@@ -1,11 +1,11 @@
 TextureButton
+Label
 CollisionShape2D
 Area2D
 Sprite2D
 Marker2D
 PointLight2D
 HSlider
-Label
 ColorRect
 Node2D
 TextureProgressBar
