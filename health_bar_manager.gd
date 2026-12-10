@@ -25,3 +25,10 @@ func _process(_delta: float) -> void:
 		$Stag_bar.tint_progress = Color("ffffff")
 	if $"../SubViewportContainer/SubViewport/Bunnal".dead:
 		$heal_button_Bunnal.off = true
+	if $"../SubViewportContainer/SubViewport/Wizzy".shielded:
+		if $"../SubViewportContainer/SubViewport/Wizzy".mana > 0:
+			$Wizzy_bar.tint_progress = Color(0.0, 3.028, 18.892)
+		else:
+			$Wizzy_bar.tint_progress = Color("909090")
+	else:
+		$Wizzy_bar.tint_progress = Color("ffffff")

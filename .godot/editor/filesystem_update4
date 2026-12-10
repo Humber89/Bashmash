@@ -5,3 +5,6 @@ res://mana_shield_switch.gd
 res://mana_shield_switch.tscn
 res://wizzy.gd
 res://main.tscn
+res://health_bar_manager.gd
+res://Ramon.tscn
+res://ramon.gd

@@ -18,6 +18,7 @@
 [ext_resource type="PackedScene" uid="uid://blokvypb2ed31" path="res://spawn.tscn" id="12_yaehf"]
 [ext_resource type="PackedScene" uid="uid://c71s30su0btyn" path="res://Stolick.tscn" id="14_0odxb"]
 [ext_resource type="PackedScene" uid="uid://b3vjivfffsle3" path="res://cobruo.tscn" id="14_1u8w0"]
+[ext_resource type="PackedScene" uid="uid://beu150xj7r6co" path="res://Ramon.tscn" id="14_a6jrf"]
 [ext_resource type="PackedScene" uid="uid://lepiv8d7kr6n" path="res://Slimbon.tscn" id="14_cegan"]
 [ext_resource type="PackedScene" uid="uid://bbbadh1fcoxd6" path="res://Witchlight.tscn" id="14_d13ii"]
 [ext_resource type="PackedScene" uid="uid://c87rpxk3eoox5" path="res://shield_button.tscn" id="17_yaehf"]
@@ -190,6 +191,9 @@ offset_right = 1152.0
 offset_bottom = 642.8571
 offset_transform_enabled = true
 offset_transform_pivot_ratio = Vector2(0, 0)
+
+[node name="Ramon" parent="SubViewportContainer/SubViewport" unique_id=643941579 instance=ExtResource("14_a6jrf")]
+position = Vector2(800.5714, 274.2857)
 
 [node name="bg overlay" type="Sprite2D" parent="." unique_id=1519980675]
 position = Vector2(576, 324)

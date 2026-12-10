@@ -5,11 +5,3 @@ extends TextureButton
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-
-
-
-
-
-
-func _on_toggled(toggled_on: bool) -> void:
-	pass # Replace with function body.
