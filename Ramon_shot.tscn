@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://bfxq72qe2uogv"]
+
+[ext_resource type="Script" uid="uid://bwklq0qlpyh1v" path="res://ramon_shot.gd" id="1_yifat"]
+[ext_resource type="Texture2D" uid="uid://bd25l5f21lmjn" path="res://art/Ramon_shot.png" id="2_yifat"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5u1np"]
+size = Vector2(42, 39)
+
+[node name="RamonShot" type="Node2D" unique_id=70253465]
+script = ExtResource("1_yifat")
+
+[node name="Icon" type="Sprite2D" parent="." unique_id=2141303329]
+scale = Vector2(3, 3)
+texture = ExtResource("2_yifat")
+
+[node name="Area" type="Area2D" parent="." unique_id=119341888]
+collision_layer = 2
+priority = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area" unique_id=1636659356]
+position = Vector2(0, 1.5)
+shape = SubResource("RectangleShape2D_5u1np")

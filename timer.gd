@@ -8,6 +8,7 @@ var round_num := 1
 @export var spawn_points : Array[Node2D]
 @export var enemy_pool : Array[PackedScene]
 @export var weights : Array[int] ##must corespond with enemy_pool
+var ramon = preload("uid://beu150xj7r6co")
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass # Replace with function body.
@@ -99,3 +100,7 @@ func generate_enemies(value : int) -> Array[PackedScene]:
 			if val == 0:
 				return ret
 	return ret
+
+
+func _on_demon_track_summon_demon() -> void:
+	spawn_points.pick_random().spawn(ramon)

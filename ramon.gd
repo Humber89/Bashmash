@@ -3,8 +3,7 @@ extends CharacterBody2D
 @export var speed := 10000.0
 @export var health := 100
 @export var move_range := 200
-@export var ranged_dmg := 2
-@export var melee_dmg := 10
+@export var dmg := 10
 var target_player : Node2D = null
 var steps : float = 0
 enum states{moving, attacking, ability, no_target}
@@ -12,7 +11,7 @@ var current_state : states = states.moving
 var flip : int = 1
 var attack_lock = false
 
-var projectile = preload("uid://dahkbhbtvnwmk")
+var projectile = preload("uid://bfxq72qe2uogv")
 
 func _physics_process(delta: float) -> void:
 	z_index = int($Icon.global_position.y / 5)
@@ -59,7 +58,7 @@ func _physics_process(delta: float) -> void:
 	if current_state == states.moving:
 		$Icon.rotation = sin( (2 * PI) * steps) * (PI/24) * flip
 	elif current_state == states.attacking:
-		$Icon.rotation = (abs((sin((PI) * steps)) * (PI/-16))) * flip
+		$Icon.rotation = (abs((sin((5* PI) * steps)) * (PI/32))) * flip
 	else:
 		$Icon.rotation = 0
 	move_and_slide()
@@ -89,14 +88,14 @@ func find_target():
 
 func fire_projectile():
 	var pro = projectile.instantiate()
-	pro.dmg = ranged_dmg
+	pro.dmg = dmg/5.0
 	pro.trajectory = $MagicOrigin.global_position.direction_to(target_player.position)
 	get_parent().add_child(pro)
 	pro.position = $MagicOrigin.global_position
 
 func delay_damage():
 	attack_lock = false
-	await get_tree().create_timer(.0625).timeout #FIX that value idk
+	await get_tree().create_timer(.1).timeout #FIX that value idk
 	if target_player != null:
-		target_player.damage(melee_dmg)
+		target_player.damage(dmg)
 	attack_lock = true

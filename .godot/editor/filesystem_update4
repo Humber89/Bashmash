@@ -1,4 +1,13 @@
-res://demon_track.gd
+res://health_bar_manager.gd
+res://main.tscn
+res://mana_shield_switch.gd
 res://demon_track.tscn
 res://viewport.gdshader
-res://main.tscn
+res://demon_track.gd
+res://Ramon.tscn
+res://timer.gd
+res://ramon.gd
+res://witchlight_shot.gd
+res://Ramon_shot.tscn
+res://ramon_shot.gd
+res://mana_shield_switch.tscn

@@ -4,6 +4,8 @@ var mouse_on = false
 var held = false
 @export var speed = 6
 
+signal summon_demon
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass # Replace with function body.
@@ -17,6 +19,7 @@ func _process(delta: float) -> void:
 		print("IM READY")
 		await get_tree().create_timer(.5).timeout
 		if $Demon.position.y == -14:
+			summon_demon.emit()
 			print("IM SUMMONED")
 			$Demon.position.y = 104
 

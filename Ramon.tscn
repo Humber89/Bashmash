@@ -15,10 +15,10 @@ move_range = 300
 
 [node name="Icon" type="Sprite2D" parent="." unique_id=378234159]
 texture_filter = 1
-position = Vector2(0, 48)
+position = Vector2(0, 20)
 scale = Vector2(3, 3)
 texture = ExtResource("2_nntcr")
-offset = Vector2(0, -23)
+offset = Vector2(0, -13.666667)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=801301316]
 visible = false
@@ -28,7 +28,7 @@ shape = SubResource("RectangleShape2D_8ayjk")
 [node name="Nav" type="NavigationAgent2D" parent="." unique_id=430511632]
 
 [node name="Attack" type="Timer" parent="." unique_id=116582241]
-wait_time = 0.1
+wait_time = 0.2
 one_shot = true
 autostart = true
 
