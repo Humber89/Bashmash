@@ -23,8 +23,8 @@ func disable_loop():
 		await get_tree().create_timer(3).timeout
 		if not disabled:
 			disabled = true
-			var hero_hit = get_tree().get_nodes_in_group("Player").pick_random()
-			if hero_hit != null:
+			if get_tree().get_nodes_in_group("Player"):
+				var hero_hit = get_tree().get_nodes_in_group("Player").pick_random()
 				poison(hero_hit)
 
 func poison(target : Node2D):

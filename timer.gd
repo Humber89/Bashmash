@@ -74,10 +74,8 @@ func generate_enemies(value : int) -> Array[PackedScene]:
 	var val = value
 	for i in range(0,60):
 		var rand_pick = randi_range(0, weights.size() - 1)
-		print(str(val), " start")
 		if weights[rand_pick] * 2 <= val and randi_range(0,5) == 5 and round_num >= 3:
 			val -=  weights[rand_pick] * 2
-			print(str(val), " elite")
 			
 			var mod = enemy_pool[rand_pick].instantiate()
 			mod.health *= 2
@@ -93,7 +91,6 @@ func generate_enemies(value : int) -> Array[PackedScene]:
 				return ret
 		elif weights[rand_pick] <= val:
 			val -=  weights[rand_pick]
-			print(str(val), " normal")
 			
 			
 			ret.append(enemy_pool[rand_pick])

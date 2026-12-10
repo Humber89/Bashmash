@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://byqrkj7s58e31"]
+
+[ext_resource type="Script" uid="uid://c17hgktkd4mdf" path="res://fireball_bar.gd" id="1_sl6jc"]
+[ext_resource type="Texture2D" uid="uid://bsk0bvq5hcisp" path="res://art/demon_slide.png" id="2_qjvos"]
+[ext_resource type="Texture2D" uid="uid://3ji1v6rvblh3" path="res://art/demon_slide_handle.png" id="3_w7d1v"]
+[ext_resource type="Texture2D" uid="uid://d2ibsqor7e1pe" path="res://art/button_heal.png" id="4_rl8yu"]
+[ext_resource type="Texture2D" uid="uid://cyv5cbqfb0qoq" path="res://art/button_heal_down.png" id="5_l1tsr"]
+[ext_resource type="Texture2D" uid="uid://c43mf3m1543s5" path="res://art/button_heal_cool.png" id="6_48y7t"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rl8yu"]
+size = Vector2(73.14286, 118.85718)
+
+[node name="Fireball_bar" type="Node2D" unique_id=2076062350]
+script = ExtResource("1_sl6jc")
+
+[node name="Back" type="Sprite2D" parent="." unique_id=1220712768]
+scale = Vector2(3, 3)
+texture = ExtResource("2_qjvos")
+centered = false
+
+[node name="Demon" type="Sprite2D" parent="." unique_id=642519587]
+modulate = Color(0.4, 0.22352941, 0.19215687, 1)
+position = Vector2(24, 104.00001)
+scale = Vector2(3, 3)
+texture = ExtResource("3_w7d1v")
+
+[node name="Area2D" type="Area2D" parent="Demon" unique_id=23993807]
+position = Vector2(0, 15.999995)
+scale = Vector2(0.109375, 0.10937502)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Demon/Area2D" unique_id=1813688403]
+position = Vector2(0, 1.0967255e-05)
+scale = Vector2(1, 0.9999999)
+shape = SubResource("RectangleShape2D_rl8yu")
+
+[node name="TextureButton" type="TextureButton" parent="." unique_id=2054194339]
+offset_left = 48.0
+offset_right = 144.0
+offset_bottom = 96.0
+texture_normal = ExtResource("4_rl8yu")
+texture_pressed = ExtResource("5_l1tsr")
+texture_disabled = ExtResource("6_48y7t")
+stretch_mode = 0
+
+[connection signal="mouse_entered" from="Demon/Area2D" to="." method="_on_area_2d_mouse_entered"]
+[connection signal="mouse_exited" from="Demon/Area2D" to="." method="_on_area_2d_mouse_exited"]
+[connection signal="pressed" from="TextureButton" to="." method="_on_texture_button_pressed"]

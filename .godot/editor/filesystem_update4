@@ -8,3 +8,7 @@ res://overheat.tscn
 res://overheat.gd
 res://Spirose.gd
 res://demon_track.gd
+res://timer.tscn
+res://timer.gd
+res://fireball_bar.gd
+res://fireball_bar.tscn
