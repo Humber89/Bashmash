@@ -29,6 +29,7 @@
 [ext_resource type="PackedScene" uid="uid://d2fp24to7aswt" path="res://demon_track.tscn" id="27_a6jrf"]
 [ext_resource type="PackedScene" uid="uid://c2d2dgo3hb3vr" path="res://Poison.tscn" id="28_xuqvo"]
 [ext_resource type="PackedScene" uid="uid://g51s2b36byru" path="res://overheat.tscn" id="29_qsp4k"]
+[ext_resource type="PackedScene" uid="uid://byqrkj7s58e31" path="res://fireball_bar.tscn" id="30_kq58d"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_26ldq"]
 vertices = PackedVector2Array(1142, 638, 10, 638, 10, 10, 1142, 10)
@@ -213,9 +214,9 @@ offset_bottom = 564.0
 wizzy = NodePath("../SubViewportContainer/SubViewport/Wizzy")
 
 [node name="mana_shield_switch" parent="." unique_id=1933844904 instance=ExtResource("18_lswn8")]
-offset_left = 334.0
+offset_left = 326.0
 offset_top = 566.0
-offset_right = 390.0
+offset_right = 374.0
 offset_bottom = 602.0
 
 [node name="shield_button" parent="." unique_id=236669271 instance=ExtResource("17_yaehf")]
@@ -280,6 +281,10 @@ offset_left = 961.0
 offset_top = 424.0
 offset_right = 1093.0
 offset_bottom = 562.0
+
+[node name="Fireball_bar" parent="." unique_id=2076062350 node_paths=PackedStringArray("wizzy") instance=ExtResource("30_kq58d")]
+position = Vector2(423, 447)
+wizzy = NodePath("../SubViewportContainer/SubViewport/Wizzy")
 
 [connection signal="pressed" from="Health_bar_manager/heal_button_Bunnal" to="SubViewportContainer/SubViewport/Bunnal" method="_on_heal_button_bunnal_pressed"]
 [connection signal="pressed" from="Health_bar_manager/heal_button_Wizzy" to="SubViewportContainer/SubViewport/Wizzy" method="_on_heal_button_wizzy_pressed"]

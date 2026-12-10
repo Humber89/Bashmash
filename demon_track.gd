@@ -16,11 +16,9 @@ func _process(delta: float) -> void:
 	if not held:
 		$Demon.position.y = clamp($Demon.position.y - (delta * speed), -14, 104)
 	if $Demon.position.y == -14 and not held:
-		print("IM READY")
 		await get_tree().create_timer(.5).timeout
 		if $Demon.position.y == -14:
 			summon_demon.emit()
-			print("IM SUMMONED")
 			$Demon.position.y = 104
 
 func _input(event: InputEvent) -> void:
