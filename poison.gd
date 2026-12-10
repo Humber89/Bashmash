@@ -4,7 +4,7 @@ var norm_texture = preload("uid://d2ibsqor7e1pe")
 var local_off = false
 static var off = false
 
-var time = randf_range(30,40)
+var time := randf_range(30,40)
 var random_time_loop = 0
 
 func _process(delta: float) -> void:
@@ -17,7 +17,7 @@ func _process(delta: float) -> void:
 
 func _on_pressed() -> void:
 	off = true
-	time = 10
+	time = randf_range(30,40)
 	while time > 0:
 		await get_tree().process_frame
 	off = false
