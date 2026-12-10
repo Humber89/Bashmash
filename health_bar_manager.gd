@@ -32,3 +32,4 @@ func _process(_delta: float) -> void:
 			$Wizzy_bar.tint_progress = Color("909090")
 	else:
 		$Wizzy_bar.tint_progress = Color("ffffff")
+		#test

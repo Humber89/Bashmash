@@ -1,2 +1,13 @@
-res://witchlight_shot.tscn
+res://crank.tscn
 res://viewport.gdshader
+res://crank.gd
+res://mana_shield_switch.gd
+res://mana_shield_switch.tscn
+res://wizzy.gd
+res://main.tscn
+res://health_bar_manager.gd
+res://Ramon.tscn
+res://ramon.gd
+res://Poison.tscn
+res://poison.gd
+res://witchlight_shot.tscn
