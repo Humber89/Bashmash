@@ -8,12 +8,12 @@ button.gd::GDScript::2090237713899505264::1796864721::0::1::::<>TextureButton<><
 cobruo.gd::GDScript::1795209750593887730::1796864721::0::1::::<>CharacterBody2D<><>0<>0<><>::
 cobruo.tscn::PackedScene::4395622088628354704::1796864721::0::1::::<><><>0<>0<><>::uid://0tu3vydv60ks::::res://cobruo.gd<>uid://yne3e46xge0y::::res://art/cobruo.png
 crank.gd::GDScript::5664244386608652814::1796941235::0::1::::<>Node2D<><>0<>0<><>::
-crank.tscn::PackedScene::75132335822150507::1796941283::0::1::::<><><>0<>0<><>::uid://cmx2jo1rgptcg::::res://crank.gd<>uid://2upvv2igqqh4::::res://icon.svg
+crank.tscn::PackedScene::75132335822150507::1796945229::0::1::::<><><>0<>0<><>::uid://cmx2jo1rgptcg::::res://crank.gd<>uid://ktrv7351p68o::::res://art/Crank_heal.png
 default_bus_layout.tres::AudioBusLayout::1885707482590591445::1796781814::0::1::::<><><>0<>0<><>::
 demon_track.gd::GDScript::466885525928374686::1796939978::0::1::::<>Node2D<><>0<>0<><>::
 demon_track.tscn::PackedScene::9065643242610723911::1796868640::0::1::::<><><>0<>0<><>::uid://gwfsicvtums1::::res://demon_track.gd<>uid://bsk0bvq5hcisp::::res://art/demon_slide.png<>uid://3ji1v6rvblh3::::res://art/demon_slide_handle.png
-fireball_bar.gd::GDScript::6664247678862053939::1796943451::0::1::::<>Node2D<><>0<>0<><>::
-fireball_bar.tscn::PackedScene::4105033544890036490::1796943450::0::1::::<><><>0<>0<><>::uid://c17hgktkd4mdf::::res://fireball_bar.gd<>uid://dytndde232gqk::::res://art/fireball_bar_back.png<>uid://dirxi4ikrb224::::res://art/Fireball_Slider.png<>uid://ckwacravb00gk::::res://art/Fireball_button.png<>uid://ddwrruqgaqffx::::res://art/Fireball_button_down.png
+fireball_bar.gd::GDScript::6664247678862053939::1796943613::0::1::::<>Node2D<><>0<>0<><>::
+fireball_bar.tscn::PackedScene::4105033544890036490::1796943613::0::1::::<><><>0<>0<><>::uid://c17hgktkd4mdf::::res://fireball_bar.gd<>uid://dytndde232gqk::::res://art/fireball_bar_back.png<>uid://dirxi4ikrb224::::res://art/Fireball_Slider.png<>uid://ckwacravb00gk::::res://art/Fireball_button.png<>uid://ddwrruqgaqffx::::res://art/Fireball_button_down.png<>uid://ct7qtsc2utdux::::res://art/Fireball_button_disabled.png
 health_bar_manager.gd::GDScript::5152664810232424958::1796868548::0::1::::<>Node2D<><>0<>0<><>::
 heal_button.gd::GDScript::7560394360453938391::1796864721::0::1::::<>TextureButton<><>0<>0<><>::
 heal_button.tscn::PackedScene::2969005244657768774::1796784383::0::1::::<><><>0<>0<><>::uid://d2ibsqor7e1pe::::res://art/button_heal.png<>uid://cyv5cbqfb0qoq::::res://art/button_heal_down.png<>uid://c43mf3m1543s5::::res://art/button_heal_cool.png<>uid://dfykucwfqie8f::::res://heal_button.gd
@@ -59,7 +59,7 @@ wizzy.gd::GDScript::250439039571578912::1796864721::0::1::::<>CharacterBody2D<><
 Wizzy.tscn::PackedScene::4092457787663997736::1796864721::0::1::::<><><>0<>0<><>::uid://dtkxuynhn4qu::::res://wizzy.gd<>uid://brfhhclgl5cyk::::res://art/wizzy.png<>uid://bhneb3gltjpvo::::res://art/wizzy_dead.png
 wizzy_shot.gd::GDScript::6667941985276510128::1796603490::0::1::::<>Node2D<><>0<>0<><>::
 wizzy_shot.tscn::PackedScene::8880279033486654335::1796591016::0::1::::<><><>0<>0<><>::uid://c2aabba4vmomq::::res://wizzy_shot.gd<>uid://b1c4nenyxm56d::::res://art/wizzy_shot.png
-::res://art/::1796943486
+::res://art/::1796945476
 AdventurersScrib.ttf::FontFile::2609322749027912689::1796771523::1796771544::1::::<><><>0<>0<>dc002dba9a8a988363e46d837325db72<>res://.godot/imported/AdventurersScrib.ttf-8693fbc422092a151d09205491f8a95f.fontdata::
 bunal.png::CompressedTexture2D::5814742187852830441::1796568763::1796569030::1::::<><><>0<>0<>4f20b3b0346f0514cc26ead7db92ad80<>res://.godot/imported/bunal.png-a035d869dba3a65c1dd95ab0d40235af.ctex::
 bunal_dead.png::CompressedTexture2D::3311138884885474011::1796763315::1796763317::1::::<><><>0<>0<>05b1d85ccb1f081befd00345ac8e4053<>res://.godot/imported/bunal_dead.png-c8e5992f2003210d1a3a5e3d10c40896.ctex::
@@ -80,6 +80,7 @@ button_speedup.png::CompressedTexture2D::152945860742527930::1796574637::1796574
 button_speedup_cool.png::CompressedTexture2D::2423382612932937474::1796574615::1796574642::1::::<><><>0<>0<>0e820213952c2c303b0bac585d13268b<>res://.godot/imported/button_speedup_cool.png-029a6e3b3b650dbe3518d620ee917d8a.ctex::
 button_speedup_down.png::CompressedTexture2D::541855506191891436::1796574626::1796574642::1::::<><><>0<>0<>6fd1fb8b14b37b3061e62e626dc73006<>res://.godot/imported/button_speedup_down.png-17f36f94e9300bd252b6b9b5b23ee53b.ctex::
 cobruo.png::CompressedTexture2D::1711662284648161082::1796783898::1796783922::1::::<><><>0<>0<>5b5d3488e71cf70d8cfa7172fd081139<>res://.godot/imported/cobruo.png-c14c4c6884502cbdb3212010924e461a.ctex::
+Crank_heal.png::CompressedTexture2D::742183029656654532::1796945263::1796945267::1::::<><><>0<>0<>566781c46c7cd59b38f6c5a35f2f4ed9<>res://.godot/imported/Crank_heal.png-8fd7fb9757714c413b3f235d936bbd2a.ctex::
 demon.png::CompressedTexture2D::8173581031412500946::1796784971::1796784972::1::::<><><>0<>0<>4a04af0ae048ba29f61e4eedacebe202<>res://.godot/imported/demon.png-ddb072c049220fc511ee76e761bfd9f0.ctex::
 demon_slide.png::CompressedTexture2D::3671984486411077459::1796867372::1796867392::1::::<><><>0<>0<>6f05a058129ea1f7fbc1c0ddcc327c49<>res://.godot/imported/demon_slide.png-be470d81446cea76e7aeb213652d506e.ctex::
 demon_slide_handle.png::CompressedTexture2D::1984400339914911214::1796867391::1796867392::1::::<><><>0<>0<>46f73b1912034684986fc19fd5b99b00<>res://.godot/imported/demon_slide_handle.png-eeabce47e07a589344d6357714a138ac.ctex::
@@ -89,6 +90,7 @@ Fireball_button.png::CompressedTexture2D::5520150579797095218::1796942860::17969
 Fireball_button_disabled.png::CompressedTexture2D::6173495836371332227::1796943486::1796943493::1::::<><><>0<>0<>8959a13c3328b931c830a6f717162fc3<>res://.godot/imported/Fireball_button_disabled.png-d26298b52a9e4c9eb93f75393b243e45.ctex::
 Fireball_button_down.png::CompressedTexture2D::7416308515413249429::1796942913::1796942938::1::::<><><>0<>0<>76dd50e44bbf5ec9af7706cc6eab1d5a<>res://.godot/imported/Fireball_button_down.png-60148d5994a44c458f756cc8177938ec.ctex::
 Fireball_Slider.png::CompressedTexture2D::7757279535200179191::1796942825::1796942938::1::::<><><>0<>0<>f39a16a00ecd557c747b71f35fdf6536<>res://.godot/imported/Fireball_Slider.png-7953bba62f0b5f92b6c120bef4ec6eb0.ctex::
+heal_crank_base.png::CompressedTexture2D::2232889300161631394::1796945481::1796945482::1::::<><><>0<>0<>28f8db918da2d3d7a5ae59332e2904fe<>res://.godot/imported/heal_crank_base.png-a43543b9f35447baf70434f58464c0aa.ctex::
 lineup.png::CompressedTexture2D::1878688760655292133::1796609389::1796609390::1::::<><><>0<>0<>949e46f2896ff8329ceebe82977767d9<>res://.godot/imported/lineup.png-002fc54477c552917685da7974f6a4b6.ctex::
 mage_armor_button.png::CompressedTexture2D::661753316044425299::1796871166::1796871194::1::::<><><>0<>0<>d8a51f897c444df6136cca07c8a41ed3<>res://.godot/imported/mage_armor_button.png-c6ac0e65b41e56ce6fc4373166411a78.ctex::
 mage_armor_button_down.png::CompressedTexture2D::2067710377328136168::1796871263::1796871266::1::::<><><>0<>0<>7d6de2c59beaa0a958c70b94bd09a80e<>res://.godot/imported/mage_armor_button_down.png-e3b80ab13bbcb4a4c8f077125be86028.ctex::

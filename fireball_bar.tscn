@@ -28,7 +28,6 @@ position = Vector2(0, 0.99999523)
 scale = Vector2(0.109375, 0.10937502)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Demon/Area2D" unique_id=1813688403]
-visible = false
 position = Vector2(0, -13.714264)
 scale = Vector2(1, 0.9999999)
 shape = SubResource("RectangleShape2D_rl8yu")

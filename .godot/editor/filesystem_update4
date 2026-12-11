@@ -4,3 +4,5 @@ res://main.tscn
 res://crank.gd
 res://fireball_bar.gd
 res://fireball_bar.tscn
+res://overheat.gd
+res://demon_track.tscn

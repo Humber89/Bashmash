@@ -22,9 +22,8 @@ func _input(event: InputEvent) -> void:
 				checkpoint3 = true
 				#print("check3")
 			if $Icon.rotation > (-PI/6) and $Icon.rotation < (PI/6) and checkpoint1 and checkpoint2 and checkpoint3:
-				print("Full turn")
 				if not stag.dead:
-					stag.heal(25)
+					stag.heal(20)
 				checkpoint1 = false
 				checkpoint2 = false
 				checkpoint3 = false

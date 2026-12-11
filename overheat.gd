@@ -8,7 +8,7 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	heat += delta * 8
+	heat += delta * 7
 	$HeatBar.value = heat
 	if button_pressed and is_hovered():
 		$HeatBar.position = Vector2(21,33)
@@ -22,4 +22,4 @@ func _process(delta: float) -> void:
 
 
 func _on_pressed() -> void:
-	heat -= 10
+	heat = clamp(heat - 10, 0, 100)
