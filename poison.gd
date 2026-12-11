@@ -8,7 +8,8 @@ func _ready() -> void:
 	disable_loop()
 
 func _process(delta: float) -> void:
-	time -= delta
+	if visible:
+		time -= delta
 
 func _on_pressed() -> void:
 	disabled = true

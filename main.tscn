@@ -31,6 +31,11 @@
 [ext_resource type="PackedScene" uid="uid://g51s2b36byru" path="res://overheat.tscn" id="29_qsp4k"]
 [ext_resource type="PackedScene" uid="uid://byqrkj7s58e31" path="res://fireball_bar.tscn" id="30_kq58d"]
 [ext_resource type="PackedScene" uid="uid://bcnoh5oi0lqx" path="res://crank.tscn" id="31_seu75"]
+[ext_resource type="PackedScene" uid="uid://ckmn586muu6xv" path="res://pick.tscn" id="32_htxhm"]
+[ext_resource type="Script" uid="uid://ddr2f8v5bu313" path="res://Card.gd" id="33_ok6jj"]
+[ext_resource type="Texture2D" uid="uid://1d4sdjso6xhq" path="res://art/Crank_heal_center.png" id="34_facbu"]
+[ext_resource type="Texture2D" uid="uid://dcl84352yj3v6" path="res://art/fireball_bar_center.png" id="35_b1qrp"]
+[ext_resource type="Texture2D" uid="uid://jos8lm5ojich" path="res://art/mage_armor_button.png" id="36_come4"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_26ldq"]
 vertices = PackedVector2Array(1142, 638, 10, 638, 10, 10, 1142, 10)
@@ -46,6 +51,27 @@ shader_parameter/vignette_amount = 0.510000024225
 shader_parameter/vignette_intensity = 0.3
 shader_parameter/grille_amount = 0.00400000019
 shader_parameter/brightness_boost = 1.0
+
+[sub_resource type="Resource" id="Resource_h8e4i"]
+script = ExtResource("33_ok6jj")
+icon = ExtResource("34_facbu")
+description = "Crank to heal Stag by 20 health per full spin."
+node_to_show = "Heal_Crank"
+metadata/_custom_type_script = "uid://ddr2f8v5bu313"
+
+[sub_resource type="Resource" id="Resource_4lmeg"]
+script = ExtResource("33_ok6jj")
+icon = ExtResource("35_b1qrp")
+description = "Raise bar to set mana that Wizzy will use to cast a fireball. Once set press the button to have Wizzy to cast the fireball for the chosen amount of mana."
+node_to_show = "Fireball_bar"
+metadata/_custom_type_script = "uid://ddr2f8v5bu313"
+
+[sub_resource type="Resource" id="Resource_0cp0l"]
+script = ExtResource("33_ok6jj")
+icon = ExtResource("36_come4")
+description = "Toggle on and off Wizzy taking damage with their mana before taking damage with their health. However, if Wizzy takes damage with their health while this is on they take double damage."
+node_to_show = "mana_shield_switch"
+metadata/_custom_type_script = "uid://ddr2f8v5bu313"
 
 [node name="Main" type="Node2D" unique_id=1246680692]
 
@@ -215,6 +241,7 @@ offset_bottom = 564.0
 wizzy = NodePath("../SubViewportContainer/SubViewport/Wizzy")
 
 [node name="mana_shield_switch" parent="." unique_id=1933844904 instance=ExtResource("18_lswn8")]
+visible = false
 offset_left = 326.0
 offset_top = 566.0
 offset_right = 374.0
@@ -227,6 +254,7 @@ offset_right = 220.0
 offset_bottom = 607.0
 
 [node name="Demon track" parent="." unique_id=1013987542 instance=ExtResource("27_a6jrf")]
+visible = false
 position = Vector2(1094, 432)
 
 [node name="Timer" parent="." unique_id=1190966512 node_paths=PackedStringArray("spawn_points") instance=ExtResource("18_074og")]
@@ -234,6 +262,36 @@ position = Vector2(15, 558)
 spawn_points = [NodePath("../SubViewportContainer/SubViewport/Spawn"), NodePath("../SubViewportContainer/SubViewport/Spawn2"), NodePath("../SubViewportContainer/SubViewport/Spawn3"), NodePath("../SubViewportContainer/SubViewport/Spawn4"), NodePath("../SubViewportContainer/SubViewport/Spawn5"), NodePath("../SubViewportContainer/SubViewport/Spawn6"), NodePath("../SubViewportContainer/SubViewport/Spawn7"), NodePath("../SubViewportContainer/SubViewport/Spawn8"), NodePath("../SubViewportContainer/SubViewport/Spawn9")]
 enemy_pool = Array[PackedScene]([ExtResource("19_82xsv"), ExtResource("14_cegan"), ExtResource("14_d13ii"), ExtResource("14_1u8w0"), ExtResource("14_0odxb")])
 weights = Array[int]([3, 1, 3, 4, 5])
+
+[node name="Poison" parent="." unique_id=2142916994 instance=ExtResource("28_xuqvo")]
+visible = false
+offset_left = 975.0
+offset_top = 544.0
+offset_right = 1095.0
+offset_bottom = 664.0
+
+[node name="Overheat" parent="." unique_id=552097763 instance=ExtResource("29_qsp4k")]
+visible = false
+offset_left = 961.0
+offset_top = 424.0
+offset_right = 1093.0
+offset_bottom = 562.0
+
+[node name="Fireball_bar" parent="." unique_id=2076062350 node_paths=PackedStringArray("wizzy") instance=ExtResource("30_kq58d")]
+visible = false
+position = Vector2(423, 447)
+wizzy = NodePath("../SubViewportContainer/SubViewport/Wizzy")
+
+[node name="Heal_Crank" parent="." unique_id=699162751 node_paths=PackedStringArray("stag") instance=ExtResource("31_seu75")]
+visible = false
+position = Vector2(326, 481)
+stag = NodePath("../SubViewportContainer/SubViewport/Stag")
+
+[node name="Pick" parent="." unique_id=234965164 instance=ExtResource("32_htxhm")]
+process_mode = 3
+visible = false
+z_index = 2000
+cards = Array[ExtResource("33_ok6jj")]([SubResource("Resource_h8e4i"), SubResource("Resource_4lmeg"), SubResource("Resource_0cp0l")])
 
 [node name="Pause" type="ColorRect" parent="." unique_id=1767843916]
 process_mode = 3
@@ -270,26 +328,6 @@ offset_top = 307.0
 offset_right = 840.0
 offset_bottom = 323.0
 value = 100.0
-
-[node name="TextureButton" parent="." unique_id=2142916994 instance=ExtResource("28_xuqvo")]
-offset_left = 975.0
-offset_top = 544.0
-offset_right = 1095.0
-offset_bottom = 664.0
-
-[node name="Overheat" parent="." unique_id=552097763 instance=ExtResource("29_qsp4k")]
-offset_left = 961.0
-offset_top = 424.0
-offset_right = 1093.0
-offset_bottom = 562.0
-
-[node name="Fireball_bar" parent="." unique_id=2076062350 node_paths=PackedStringArray("wizzy") instance=ExtResource("30_kq58d")]
-position = Vector2(423, 447)
-wizzy = NodePath("../SubViewportContainer/SubViewport/Wizzy")
-
-[node name="Heal_Crank" parent="." unique_id=699162751 node_paths=PackedStringArray("stag") instance=ExtResource("31_seu75")]
-position = Vector2(326, 481)
-stag = NodePath("../SubViewportContainer/SubViewport/Stag")
 
 [connection signal="pressed" from="Health_bar_manager/heal_button_Bunnal" to="SubViewportContainer/SubViewport/Bunnal" method="_on_heal_button_bunnal_pressed"]
 [connection signal="pressed" from="Health_bar_manager/heal_button_Wizzy" to="SubViewportContainer/SubViewport/Wizzy" method="_on_heal_button_wizzy_pressed"]

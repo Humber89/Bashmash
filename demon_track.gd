@@ -13,13 +13,14 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	if not held:
-		$Demon.position.y = clamp($Demon.position.y - (delta * speed), -14, 104)
-	if $Demon.position.y == -14 and not held:
-		await get_tree().create_timer(.5).timeout
-		if $Demon.position.y == -14:
-			summon_demon.emit()
-			$Demon.position.y = 104
+	if visible:
+		if not held:
+			$Demon.position.y = clamp($Demon.position.y - (delta * speed), -14, 104)
+		if $Demon.position.y == -14 and not held:
+			await get_tree().create_timer(.5).timeout
+			if $Demon.position.y == -14:
+				summon_demon.emit()
+				$Demon.position.y = 104
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and mouse_on:

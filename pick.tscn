@@ -1,0 +1,156 @@
+[gd_scene format=3 uid="uid://ckmn586muu6xv"]
+
+[ext_resource type="Script" uid="uid://b76420njeau6a" path="res://pick.gd" id="1_egge6"]
+[ext_resource type="Script" uid="uid://ddr2f8v5bu313" path="res://Card.gd" id="2_hm0wx"]
+[ext_resource type="Texture2D" uid="uid://1d4sdjso6xhq" path="res://art/Crank_heal_center.png" id="3_hm0wx"]
+[ext_resource type="Texture2D" uid="uid://dcl84352yj3v6" path="res://art/fireball_bar_center.png" id="4_nk7mp"]
+[ext_resource type="Texture2D" uid="uid://jos8lm5ojich" path="res://art/mage_armor_button.png" id="5_nk7mp"]
+
+[sub_resource type="Resource" id="Resource_qch5m"]
+script = ExtResource("2_hm0wx")
+icon = ExtResource("3_hm0wx")
+description = "Crank to heal Stag by 20 health per full spin."
+metadata/_custom_type_script = "uid://ddr2f8v5bu313"
+
+[sub_resource type="Resource" id="Resource_nk7mp"]
+script = ExtResource("2_hm0wx")
+icon = ExtResource("4_nk7mp")
+description = "Raise bar to set mana that Wizzy will use to cast a fireball. Once set press the button to have Wizzy to cast the fireball for the chosen amount of mana."
+metadata/_custom_type_script = "uid://ddr2f8v5bu313"
+
+[sub_resource type="Resource" id="Resource_cpp7o"]
+script = ExtResource("2_hm0wx")
+icon = ExtResource("5_nk7mp")
+description = "Toggle on and off Wizzy taking damage with their mana before taking damage with their health. However, if Wizzy takes damage with their health while this is on they take double damage."
+metadata/_custom_type_script = "uid://ddr2f8v5bu313"
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wc1be"]
+bg_color = Color(0.072616674, 0.069, 0.1, 1)
+border_width_left = 16
+border_width_top = 16
+border_width_right = 16
+border_width_bottom = 16
+corner_radius_top_left = 32
+corner_radius_top_right = 32
+corner_radius_bottom_right = 32
+corner_radius_bottom_left = 32
+
+[node name="Pick" type="Node2D" unique_id=234965164]
+script = ExtResource("1_egge6")
+cards = Array[ExtResource("2_hm0wx")]([SubResource("Resource_qch5m"), SubResource("Resource_nk7mp"), SubResource("Resource_cpp7o")])
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=349870452]
+offset_right = 1152.0
+offset_bottom = 648.0
+color = Color(0.012999987, 0, 0.13, 0.49803922)
+
+[node name="Panel" type="Panel" parent="." unique_id=523574641]
+offset_right = 320.0
+offset_bottom = 520.0
+offset_transform_enabled = true
+offset_transform_position = Vector2(48, 64)
+offset_transform_visual_only = false
+theme_override_styles/panel = SubResource("StyleBoxFlat_wc1be")
+
+[node name="TextureRect" type="TextureRect" parent="Panel" unique_id=1490924684]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 32.0
+offset_right = 298.0
+offset_bottom = 224.0
+texture = ExtResource("3_hm0wx")
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="Panel" unique_id=1572307370]
+custom_maximum_size = Vector2(274, 246)
+layout_mode = 0
+offset_left = 24.0
+offset_top = 240.0
+offset_right = 298.0
+offset_bottom = 486.0
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+resize_font_to_fit = true
+
+[node name="Button" type="Button" parent="Panel" unique_id=1178560237]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_right = 320.0
+offset_bottom = 520.0
+
+[node name="Panel2" type="Panel" parent="." unique_id=1398121158]
+offset_left = 368.0
+offset_right = 688.0
+offset_bottom = 520.0
+offset_transform_enabled = true
+offset_transform_position = Vector2(48, 64)
+offset_transform_visual_only = false
+theme_override_styles/panel = SubResource("StyleBoxFlat_wc1be")
+
+[node name="TextureRect" type="TextureRect" parent="Panel2" unique_id=335279031]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 32.0
+offset_right = 298.0
+offset_bottom = 224.0
+texture = ExtResource("4_nk7mp")
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="Panel2" unique_id=1927340830]
+custom_maximum_size = Vector2(274, 246)
+layout_mode = 0
+offset_left = 24.0
+offset_top = 240.0
+offset_right = 298.0
+offset_bottom = 486.0
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+resize_font_to_fit = true
+
+[node name="Button2" type="Button" parent="Panel2" unique_id=123855680]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_right = 320.0
+offset_bottom = 520.0
+
+[node name="Panel3" type="Panel" parent="." unique_id=1241030918]
+offset_left = 736.0
+offset_right = 1056.0
+offset_bottom = 520.0
+offset_transform_enabled = true
+offset_transform_position = Vector2(48, 64)
+offset_transform_visual_only = false
+theme_override_styles/panel = SubResource("StyleBoxFlat_wc1be")
+
+[node name="TextureRect" type="TextureRect" parent="Panel3" unique_id=562149744]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 32.0
+offset_right = 298.0
+offset_bottom = 224.0
+texture = ExtResource("5_nk7mp")
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="Panel3" unique_id=1781441428]
+custom_maximum_size = Vector2(274, 246)
+layout_mode = 0
+offset_left = 24.0
+offset_top = 240.0
+offset_right = 298.0
+offset_bottom = 486.0
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+resize_font_to_fit = true
+
+[node name="Button3" type="Button" parent="Panel3" unique_id=1380497422]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_right = 320.0
+offset_bottom = 520.0
+
+[connection signal="pressed" from="Panel/Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="Panel2/Button2" to="." method="_on_button_2_pressed"]
+[connection signal="pressed" from="Panel3/Button3" to="." method="_on_button_3_pressed"]

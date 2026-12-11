@@ -23,6 +23,10 @@ func _process(delta: float) -> void:
 		$Label.text = "X"
 	if (wave_timer <= 0 and wave < 4) or (get_tree().get_nodes_in_group("Enemy").size() == 0):
 		
+		if wave == 4:
+			$"../Pick".show()
+			round_num += 1
+		
 		wave = (wave + 1) % 5
 		match wave: #controls light dots
 			0:
@@ -65,9 +69,7 @@ func _process(delta: float) -> void:
 		
 		next_wave.emit(wave_timer)
 		wave_timer = 8.0
-		if wave == 4:
-			#get_tree().paused = true
-			round_num += 1
+		
 
 func generate_enemies(value : int) -> Array[PackedScene]:
 	var ret : Array[PackedScene]

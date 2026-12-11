@@ -6,3 +6,11 @@ res://fireball_bar.gd
 res://fireball_bar.tscn
 res://overheat.gd
 res://demon_track.tscn
+res://demon_track.gd
+res://Poison.tscn
+res://poison.gd
+res://pick.gd
+res://pick.tscn
+res://Card.gd
+res://pause.gd
+res://timer.gd

@@ -14,7 +14,8 @@ func _process(_delta: float) -> void:
 			get_tree().paused = true
 		else:
 			hide()
-			get_tree().paused = false
+			if not $"../Pick".force_pause:
+				get_tree().paused = false
 
 
 func _on_h_slider_value_changed(value: float) -> void:
