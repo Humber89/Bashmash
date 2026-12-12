@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://unbg186kqm5v" path="res://mana_button.tscn" id="5_lquwl"]
 [ext_resource type="Texture2D" uid="uid://0872hirsghg7" path="res://art/spirose_bar.png" id="5_w48qg"]
 [ext_resource type="PackedScene" uid="uid://bikhc2qut5327" path="res://heal_button.tscn" id="7_yaehf"]
+[ext_resource type="Texture2D" uid="uid://drfbhi33lyq0n" path="res://art/grass.png" id="8_facbu"]
 [ext_resource type="PackedScene" uid="uid://bahkimrv48p58" path="res://Bunnal.tscn" id="10_w48qg"]
 [ext_resource type="PackedScene" uid="uid://dfeaye3lvkfrt" path="res://Stag.tscn" id="11_vivmo"]
 [ext_resource type="PackedScene" uid="uid://blokvypb2ed31" path="res://spawn.tscn" id="12_yaehf"]
@@ -169,6 +170,18 @@ size = Vector2i(672, 378)
 size_2d_override = Vector2i(1152, 648)
 size_2d_override_stretch = true
 render_target_update_mode = 4
+
+[node name="ColorRect2" type="ColorRect" parent="SubViewportContainer/SubViewport" unique_id=141490690]
+offset_left = -34.285736
+offset_top = -42.857143
+offset_right = 1169.1428
+offset_bottom = 656.5714
+color = Color(0.81, 0.55755, 0.3645, 1)
+
+[node name="Sprite2D" type="Sprite2D" parent="SubViewportContainer/SubViewport" unique_id=931766152]
+scale = Vector2(3.43, 3.43)
+texture = ExtResource("8_facbu")
+centered = false
 
 [node name="NavigationRegion2D" type="NavigationRegion2D" parent="SubViewportContainer/SubViewport" unique_id=1038196056]
 visible = false

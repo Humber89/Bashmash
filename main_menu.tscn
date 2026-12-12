@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://bmwpy1h8k707w"]
+
+[ext_resource type="Texture2D" uid="uid://rqo01f8awi2x" path="res://art/LOGO.png" id="1_7vrkn"]
+[ext_resource type="Texture2D" uid="uid://byq0nor76j76j" path="res://art/Menu_button.png" id="2_fu7sn"]
+
+[node name="MainMenu" type="Node2D" unique_id=1211165126]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=2103369330]
+offset_right = 1152.0
+offset_bottom = 648.0
+color = Color(0.4, 0.22352941, 0.19215687, 1)
+
+[node name="logo" type="Sprite2D" parent="." unique_id=1746172321]
+position = Vector2(576, 128)
+scale = Vector2(3, 3)
+texture = ExtResource("1_7vrkn")
+
+[node name="TextureButton" type="TextureButton" parent="." unique_id=587880957]
+offset_left = 488.0
+offset_top = 256.0
+offset_right = 664.0
+offset_bottom = 296.0
+offset_transform_enabled = true
+offset_transform_scale = Vector2(3, 3)
+offset_transform_visual_only = false
+texture_normal = ExtResource("2_fu7sn")
