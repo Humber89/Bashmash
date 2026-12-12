@@ -1,9 +1,13 @@
 [gd_scene format=3 uid="uid://bmwpy1h8k707w"]
 
 [ext_resource type="Texture2D" uid="uid://rqo01f8awi2x" path="res://art/LOGO.png" id="1_7vrkn"]
+[ext_resource type="Script" uid="uid://xig3rd71lp5" path="res://main_menu.gd" id="1_glbon"]
 [ext_resource type="Texture2D" uid="uid://byq0nor76j76j" path="res://art/Menu_button.png" id="2_fu7sn"]
+[ext_resource type="FontFile" uid="uid://io4ack7fnw32" path="res://art/aseprite-mini.otf" id="3_fu7sn"]
+[ext_resource type="Texture2D" uid="uid://d1o0ni612vgmf" path="res://art/Character_Bios.png" id="4_jix8l"]
 
 [node name="MainMenu" type="Node2D" unique_id=1211165126]
+script = ExtResource("1_glbon")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=2103369330]
 offset_right = 1152.0
@@ -11,16 +15,92 @@ offset_bottom = 648.0
 color = Color(0.4, 0.22352941, 0.19215687, 1)
 
 [node name="logo" type="Sprite2D" parent="." unique_id=1746172321]
-position = Vector2(576, 128)
+position = Vector2(576, 97)
 scale = Vector2(3, 3)
 texture = ExtResource("1_7vrkn")
 
 [node name="TextureButton" type="TextureButton" parent="." unique_id=587880957]
 offset_left = 488.0
-offset_top = 256.0
+offset_top = 225.0
 offset_right = 664.0
-offset_bottom = 296.0
+offset_bottom = 265.0
 offset_transform_enabled = true
 offset_transform_scale = Vector2(3, 3)
 offset_transform_visual_only = false
 texture_normal = ExtResource("2_fu7sn")
+
+[node name="Label" type="Label" parent="TextureButton" unique_id=863020917]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 5.0
+offset_right = 173.0
+offset_bottom = 19.0
+theme_override_colors/font_color = Color(0.6745098, 0.19607843, 0.19607843, 1)
+theme_override_fonts/font = ExtResource("3_fu7sn")
+theme_override_font_sizes/font_size = 10
+text = "PLAY"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1252955906]
+position = Vector2(576, 486)
+scale = Vector2(3, 3)
+texture = ExtResource("4_jix8l")
+
+[node name="Label" type="Label" parent="Sprite2D" unique_id=1709933597]
+custom_maximum_size = Vector2(94, -1)
+offset_left = -192.0
+offset_top = -6.0000515
+offset_right = -98.0
+offset_bottom = 38.999947
+theme_override_colors/font_color = Color(0.24313726, 0.101960786, 0.07450981, 1)
+theme_override_fonts/font = ExtResource("3_fu7sn")
+theme_override_font_sizes/font_size = 5
+text = "wizzy is a frail goblin wizard that is bad at making mana so you must mash their mana button so they can keep casting spells."
+horizontal_alignment = 1
+autowrap_mode = 3
+uppercase = true
+
+[node name="Label2" type="Label" parent="Sprite2D" unique_id=302350330]
+custom_maximum_size = Vector2(92, -1)
+offset_left = -93.99999
+offset_top = -6.0000005
+offset_right = -1.9999924
+offset_bottom = 39.0
+theme_override_colors/font_color = Color(0.24313726, 0.101960786, 0.07450981, 1)
+theme_override_fonts/font = ExtResource("3_fu7sn")
+theme_override_font_sizes/font_size = 5
+text = "Bunnal is a wise Lopun sage.  Bunnal tries to heal at the perfect time so when her heal buttons are green she can heal more."
+horizontal_alignment = 1
+autowrap_mode = 3
+uppercase = true
+
+[node name="Label3" type="Label" parent="Sprite2D" unique_id=972686784]
+custom_maximum_size = Vector2(92, -1)
+offset_left = 2.0
+offset_top = -6.0000005
+offset_right = 94.0
+offset_bottom = 47.0
+theme_override_colors/font_color = Color(0.24313726, 0.101960786, 0.07450981, 1)
+theme_override_fonts/font = ExtResource("3_fu7sn")
+theme_override_font_sizes/font_size = 5
+text = "Stag is a big beetloid tank. His button taunts an enemy to him while also making him take damage for a short time to help absorb damage for the team."
+horizontal_alignment = 1
+autowrap_mode = 3
+uppercase = true
+
+[node name="Label4" type="Label" parent="Sprite2D" unique_id=240775159]
+custom_maximum_size = Vector2(94, -1)
+offset_left = 98.0
+offset_top = -6.0000515
+offset_right = 192.0
+offset_bottom = 38.999947
+theme_override_colors/font_color = Color(0.24313726, 0.101960786, 0.07450981, 1)
+theme_override_fonts/font = ExtResource("3_fu7sn")
+theme_override_font_sizes/font_size = 5
+text = "spirose is a strong obeliskian knight. He uses his trusty spear to attack and when his button used he gets a speed and attack speed boost."
+horizontal_alignment = 1
+autowrap_mode = 3
+uppercase = true
+
+[connection signal="pressed" from="TextureButton" to="." method="_on_texture_button_pressed"]

@@ -3,12 +3,34 @@ extends Node2D
 @export var cards : Array[Card]
 var been_shown = false
 var force_pause = false
-var wait_time := 0.0
+var chosen_card := -1
+var base_stylebox = preload("res://Base_stylebox.tres")
+var pick_stylebox = preload("res://Picked_stylebox.tres")
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	wait_time += delta
+func _process(_delta: float) -> void:
+	match chosen_card:
+		-1:
+			$Confirm.disabled = true
+			$Panel.add_theme_stylebox_override("base", base_stylebox)
+			$Panel2.add_theme_stylebox_override("base", base_stylebox)
+			$Panel3.add_theme_stylebox_override("base", base_stylebox)
+		1:
+			$Confirm.disabled = false
+			$Panel.add_theme_stylebox_override("pick", pick_stylebox)
+			$Panel2.add_theme_stylebox_override("base", base_stylebox)
+			$Panel3.add_theme_stylebox_override("base", base_stylebox)
+		2:
+			$Confirm.disabled = false
+			$Panel.add_theme_stylebox_override("base", base_stylebox)
+			$Panel2.add_theme_stylebox_override("pick", pick_stylebox)
+			$Panel3.add_theme_stylebox_override("base", base_stylebox)
+		3:
+			$Confirm.disabled = false
+			$Panel.add_theme_stylebox_override("base", base_stylebox)
+			$Panel2.add_theme_stylebox_override("base", base_stylebox)
+			$Panel3.add_theme_stylebox_override("pick", pick_stylebox)
+			
 	if visible and not been_shown:
-		wait_time = 0.0
 		been_shown = true
 		force_pause = true
 		get_tree().paused = true
@@ -31,47 +53,23 @@ func _process(delta: float) -> void:
 
 
 func _on_button_pressed() -> void:
-	if wait_time > .5:
-		print(cards[0].description)
-		get_node("../" + cards[0].node_to_show).show()
-		cards.remove_at(0)
-		been_shown = false
-		force_pause = false
-		get_tree().paused = false
-		hide()
+	print("1")
+	chosen_card = 1
 
 
 func _on_button_2_pressed() -> void:
-	if wait_time > .5:
-		if cards.size() > 1:
-			print(cards[1].description)
-			get_node("../" + cards[1].node_to_show).show()
-			cards.remove_at(1)
-			been_shown = false
-			force_pause = false
-			get_tree().paused = false
-			hide()
-		else:
-			print(cards[0].description)
-			get_node("../" + cards[0].node_to_show).show()
-			cards.remove_at(0)
-			been_shown = false
-			force_pause = false
-			get_tree().paused = false
-			hide()
+	print("2")
+	chosen_card = 2
 
 
 func _on_button_3_pressed() -> void:
-	if wait_time > .5:
-		if cards.size() > 2:
-			print(cards[2].description)
-			get_node("../" + cards[2].node_to_show).show()
-			cards.remove_at(2)
-			been_shown = false
-			force_pause = false
-			get_tree().paused = false
-			hide()
-		else:
+	print("3")
+	chosen_card = 3
+
+
+func _on_confirm_pressed() -> void:
+	match chosen_card:
+		1:
 			print(cards[0].description)
 			get_node("../" + cards[0].node_to_show).show()
 			cards.remove_at(0)
@@ -79,3 +77,37 @@ func _on_button_3_pressed() -> void:
 			force_pause = false
 			get_tree().paused = false
 			hide()
+		2:
+			if cards.size() > 1:
+				print(cards[1].description)
+				get_node("../" + cards[1].node_to_show).show()
+				cards.remove_at(1)
+				been_shown = false
+				force_pause = false
+				get_tree().paused = false
+				hide()
+			else:
+				print(cards[0].description)
+				get_node("../" + cards[0].node_to_show).show()
+				cards.remove_at(0)
+				been_shown = false
+				force_pause = false
+				get_tree().paused = false
+				hide()
+		3:
+			if cards.size() > 2:
+				print(cards[2].description)
+				get_node("../" + cards[2].node_to_show).show()
+				cards.remove_at(2)
+				been_shown = false
+				force_pause = false
+				get_tree().paused = false
+				hide()
+			else:
+				print(cards[0].description)
+				get_node("../" + cards[0].node_to_show).show()
+				cards.remove_at(0)
+				been_shown = false
+				force_pause = false
+				get_tree().paused = false
+				hide()
