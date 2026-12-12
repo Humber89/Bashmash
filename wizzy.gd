@@ -20,7 +20,7 @@ var flip : int = 1
 var shielded := false
 
 var projectile = preload("uid://dyrw5sncr5sfn")
-
+var fireball_projectile = preload("res://Fireball_shot.tscn")
 func _physics_process(delta: float) -> void:
 	z_index = int($Icon.global_position.y / 5)
 	handle_mortality()
@@ -156,3 +156,10 @@ func _on_heal_button_wizzy_pressed() -> void:
 
 func _on_mana_shield_switch_toggled(toggled_on: bool) -> void:
 	shielded = toggled_on
+
+func fireball(mana_spent : int):
+	var fire = fireball_projectile.instantiate()
+	fire.trajectory = $MagicOrigin.global_position.direction_to(target_enemy.position)
+	fire.dmg = mana_spent
+	get_parent().add_child(fire)
+	fire.position = $MagicOrigin.global_position

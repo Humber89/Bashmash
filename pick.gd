@@ -4,31 +4,29 @@ extends Node2D
 var been_shown = false
 var force_pause = false
 var chosen_card := -1
-var base_stylebox = preload("res://Base_stylebox.tres")
-var pick_stylebox = preload("res://Picked_stylebox.tres")
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
 	match chosen_card:
 		-1:
 			$Confirm.disabled = true
-			$Panel.add_theme_stylebox_override("base", base_stylebox)
-			$Panel2.add_theme_stylebox_override("base", base_stylebox)
-			$Panel3.add_theme_stylebox_override("base", base_stylebox)
+			$Panel.self_modulate = Color("ffffff")
+			$Panel2.self_modulate = Color("ffffff")
+			$Panel3.self_modulate = Color("ffffff")
 		1:
 			$Confirm.disabled = false
-			$Panel.add_theme_stylebox_override("pick", pick_stylebox)
-			$Panel2.add_theme_stylebox_override("base", base_stylebox)
-			$Panel3.add_theme_stylebox_override("base", base_stylebox)
+			$Panel.self_modulate = Color("5fff96")
+			$Panel2.self_modulate = Color("ffffff")
+			$Panel3.self_modulate = Color("ffffff")
 		2:
 			$Confirm.disabled = false
-			$Panel.add_theme_stylebox_override("base", base_stylebox)
-			$Panel2.add_theme_stylebox_override("pick", pick_stylebox)
-			$Panel3.add_theme_stylebox_override("base", base_stylebox)
+			$Panel.self_modulate = Color("ffffff")
+			$Panel2.self_modulate = Color("5fff96")
+			$Panel3.self_modulate = Color("ffffff")
 		3:
 			$Confirm.disabled = false
-			$Panel.add_theme_stylebox_override("base", base_stylebox)
-			$Panel2.add_theme_stylebox_override("base", base_stylebox)
-			$Panel3.add_theme_stylebox_override("pick", pick_stylebox)
+			$Panel.self_modulate = Color("ffffff")
+			$Panel2.self_modulate = Color("ffffff")
+			$Panel3.self_modulate = Color("5fff96")
 			
 	if visible and not been_shown:
 		been_shown = true

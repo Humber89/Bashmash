@@ -1,0 +1,15 @@
+res://Base_stylebox.tres
+res://Picked_stylebox.tres
+res://viewport.gdshader
+res://pick.tscn
+res://main.tscn
+res://pick.gd
+res://Wizzy.tscn
+res://wizzy.gd
+res://wizzy_shot.tscn
+res://Fireball_shot.tscn
+res://fireball_shot.gd
+res://fireball_explosion.gd
+res://fireball_bar.tscn
+res://fireball_bar.gd
+res://fireball_explosion.tscn

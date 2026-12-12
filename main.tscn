@@ -254,7 +254,6 @@ offset_bottom = 564.0
 wizzy = NodePath("../SubViewportContainer/SubViewport/Wizzy")
 
 [node name="mana_shield_switch" parent="." unique_id=1933844904 instance=ExtResource("18_lswn8")]
-visible = false
 offset_left = 326.0
 offset_top = 566.0
 offset_right = 374.0
@@ -291,12 +290,10 @@ offset_right = 1093.0
 offset_bottom = 562.0
 
 [node name="Fireball_bar" parent="." unique_id=2076062350 node_paths=PackedStringArray("wizzy") instance=ExtResource("30_kq58d")]
-visible = false
 position = Vector2(423, 447)
 wizzy = NodePath("../SubViewportContainer/SubViewport/Wizzy")
 
 [node name="Heal_Crank" parent="." unique_id=699162751 node_paths=PackedStringArray("stag") instance=ExtResource("31_seu75")]
-visible = false
 position = Vector2(326, 481)
 stag = NodePath("../SubViewportContainer/SubViewport/Stag")
 
@@ -312,6 +309,7 @@ visible = false
 z_index = 2000
 offset_right = 1152.0
 offset_bottom = 648.0
+mouse_filter = 2
 color = Color(0.29, 0.29, 0.29, 0.62352943)
 script = ExtResource("21_ryguw")
 
