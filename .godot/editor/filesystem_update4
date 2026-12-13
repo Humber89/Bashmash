@@ -1,9 +1,7 @@
-res://nuke.gd
-res://nuke.tscn
-res://viewport.gdshader
 res://main.tscn
-res://fireball_explosion.gd
-res://Shield_sword_bar.tscn
-res://shield_sword_bar.gd
-res://Stag.tscn
-res://stag.gd
+res://viewport.gdshader
+res://poison.gd
+res://end.gd
+res://main.gd
+res://main_menu.tscn
+res://timer.gd

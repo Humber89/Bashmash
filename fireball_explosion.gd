@@ -9,7 +9,6 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	print(str(position))
 	factor = clamp(factor + (delta * 144), .33333, 18)
 	scale = Vector2(factor,factor)
 	if scale.x == 18:

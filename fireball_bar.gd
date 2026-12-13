@@ -30,4 +30,3 @@ func _on_texture_button_pressed() -> void:
 	if wizzy.mana >= mana_use:
 		wizzy.mana -= mana_use
 		wizzy.fireball(mana_use)
-		print(str(mana_use), " mana used")

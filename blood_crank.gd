@@ -23,8 +23,8 @@ func _input(event: InputEvent) -> void:
 				#print("check3")
 			if $Icon.rotation > (-PI/6) and $Icon.rotation < (PI/6) and checkpoint1 and checkpoint2 and checkpoint3:
 				if not bunnal.dead:
-					if bunnal.health > 40:
-						bunnal.damage(40)
+					if bunnal.health > 20:
+						bunnal.damage(20)
 					else:
 						bunnal.damage(bunnal.health - 1)
 					bunnal.blood_explosion()

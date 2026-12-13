@@ -10,6 +10,7 @@ var round_num := 1
 @export var weights : Array[int] ##must corespond with enemy_pool
 var ramon = preload("uid://beu150xj7r6co")
 signal new_round
+var enemies_made := 0
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass # Replace with function body.
@@ -27,8 +28,10 @@ func _process(delta: float) -> void:
 		if wave == 4:
 			if round_num == 3 or round_num == 5 or round_num == 7:
 				$"../CursedPick".show()
-			else:
+			elif round_num != 9:
 				$"../Pick".show()
+			else:
+				$"../End".win()
 			round_num += 1
 			new_round.emit()
 		
@@ -64,7 +67,7 @@ func _process(delta: float) -> void:
 				$dot3.show()
 				$dot4.show()
 				value_boost = 1
-		var spawns = generate_enemies(3 + value_boost + round_num)
+		var spawns = generate_enemies(2 + value_boost + round_num)
 		value_boost += 1
 		spawn_points.shuffle()
 		var i = 0
@@ -95,6 +98,7 @@ func generate_enemies(value : int) -> Array[PackedScene]:
 			packed.pack(mod)
 			ret.append(packed)
 			if val == 0:
+				enemies_made += ret.size()
 				return ret
 		elif weights[rand_pick] <= val:
 			val -=  weights[rand_pick]
@@ -102,9 +106,12 @@ func generate_enemies(value : int) -> Array[PackedScene]:
 			
 			ret.append(enemy_pool[rand_pick])
 			if val == 0:
+				enemies_made += ret.size()
 				return ret
+	enemies_made += ret.size()
 	return ret
 
 
 func _on_demon_track_summon_demon() -> void:
+	enemies_made += 1
 	spawn_points.pick_random().spawn(ramon)

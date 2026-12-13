@@ -6,8 +6,6 @@ var trajectory : Vector2
 var time_alive : float = 0
 var explosion = preload("res://fireball_explosion.tscn")
 # Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	print("created")
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

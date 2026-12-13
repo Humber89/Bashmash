@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://shq7mb4qhlm"]
+
+[ext_resource type="Script" uid="uid://bmqhp4wp644dr" path="res://end.gd" id="1_75yvt"]
+[ext_resource type="Texture2D" uid="uid://byq0nor76j76j" path="res://art/Menu_button.png" id="1_lt2ag"]
+[ext_resource type="Texture2D" uid="uid://yiefqcrgjat0" path="res://art/Menu_button_cool.png" id="2_75yvt"]
+[ext_resource type="FontFile" uid="uid://io4ack7fnw32" path="res://art/aseprite-mini.otf" id="3_jclhh"]
+
+[node name="End" type="Node2D" unique_id=2052038823]
+script = ExtResource("1_75yvt")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=181123153]
+offset_right = 1152.0
+offset_bottom = 648.0
+mouse_filter = 2
+color = Color(0.012999987, 0, 0.13, 0.49803922)
+
+[node name="Confirm" type="TextureButton" parent="." unique_id=2097370148]
+process_mode = 3
+process_priority = 1
+offset_left = -80.0
+offset_top = -32.0
+offset_right = 96.0
+offset_transform_enabled = true
+offset_transform_position = Vector2(573, 568)
+offset_transform_scale = Vector2(3, 3)
+offset_transform_visual_only = false
+texture_normal = ExtResource("1_lt2ag")
+texture_disabled = ExtResource("2_75yvt")
+
+[node name="Label" type="Label" parent="." unique_id=741894544]
+offset_left = 356.0
+offset_top = 519.0
+offset_right = 815.0
+offset_bottom = 555.0
+theme_override_colors/font_color = Color(0.6745098, 0.19607843, 0.19607843, 1)
+theme_override_fonts/font = ExtResource("3_jclhh")
+theme_override_font_sizes/font_size = 30
+text = "RETURN TO MENU"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="." unique_id=1523255409]
+offset_top = 64.0
+offset_right = 1151.0
+offset_bottom = 182.0
+theme_override_fonts/font = ExtResource("3_jclhh")
+theme_override_font_sizes/font_size = 60
+text = "YOU WIN"
+horizontal_alignment = 1
+vertical_alignment = 1
+uppercase = true
+
+[node name="Label3" type="Label" parent="." unique_id=1659090492]
+offset_top = 192.0
+offset_right = 1151.0
+offset_bottom = 490.0
+theme_override_fonts/font = ExtResource("3_jclhh")
+theme_override_font_sizes/font_size = 30
+text = "Round: 4
+
+ENEMIES KILLED: 20"
+horizontal_alignment = 1
+vertical_alignment = 1
+uppercase = true
+
+[connection signal="pressed" from="Confirm" to="." method="_on_confirm_pressed"]

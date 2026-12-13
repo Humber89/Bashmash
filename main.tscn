@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://cbludi458y8ic" path="res://art/overlay.png" id="1_7mycd"]
 [ext_resource type="PackedScene" uid="uid://cuwkvtco4lr6a" path="res://Spirose.tscn" id="1_ig7tw"]
+[ext_resource type="Script" uid="uid://bs74clul7r1t2" path="res://main.gd" id="1_rnkwl"]
 [ext_resource type="Texture2D" uid="uid://d1ww6ya28xdxb" path="res://art/bunnal_bar.png" id="2_kek77"]
 [ext_resource type="Script" uid="uid://cfn8vv6l5u2wg" path="res://health_bar_manager.gd" id="2_ycdy4"]
 [ext_resource type="Texture2D" uid="uid://dgspl2xdbjm62" path="res://art/wizzy_bar.png" id="3_dg77c"]
@@ -55,6 +56,7 @@
 [ext_resource type="PackedScene" uid="uid://o7tkrb4ome2w" path="res://dice.tscn" id="50_hrvbo"]
 [ext_resource type="PackedScene" uid="uid://cej6mtytcwk03" path="res://nuke.tscn" id="52_blkrb"]
 [ext_resource type="PackedScene" uid="uid://b8dbpbjxww1ex" path="res://Shield_sword_bar.tscn" id="54_6iyjs"]
+[ext_resource type="PackedScene" uid="uid://shq7mb4qhlm" path="res://end.tscn" id="54_e71vb"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_26ldq"]
 vertices = PackedVector2Array(1142, 638, 10, 638, 10, 10, 1142, 10)
@@ -163,6 +165,7 @@ node_to_show = "Poison"
 metadata/_custom_type_script = "uid://ddr2f8v5bu313"
 
 [node name="Main" type="Node2D" unique_id=1246680692]
+script = ExtResource("1_rnkwl")
 
 [node name="bg" type="Sprite2D" parent="." unique_id=1068784187]
 position = Vector2(576, 324)
@@ -348,35 +351,43 @@ offset_right = 220.0
 offset_bottom = 607.0
 
 [node name="mana_shield_switch" parent="." unique_id=1933844904 instance=ExtResource("18_lswn8")]
+visible = false
 offset_left = 326.0
 offset_top = 566.0
 offset_right = 374.0
 offset_bottom = 602.0
 
 [node name="Heal_Crank" parent="." unique_id=699162751 node_paths=PackedStringArray("stag") instance=ExtResource("31_seu75")]
+visible = false
 position = Vector2(326, 481)
 stag = NodePath("../SubViewportContainer/SubViewport/Stag")
 
 [node name="Fireball_bar" parent="." unique_id=2076062350 node_paths=PackedStringArray("wizzy") instance=ExtResource("30_kq58d")]
+visible = false
 position = Vector2(423, 447)
 wizzy = NodePath("../SubViewportContainer/SubViewport/Wizzy")
 
 [node name="Dash_stick" parent="." unique_id=546072470 node_paths=PackedStringArray("spirose") instance=ExtResource("42_0cp0l")]
+visible = false
 position = Vector2(531, 598)
 spirose = NodePath("../SubViewportContainer/SubViewport/Knight")
 
 [node name="Math" parent="." unique_id=1888519214 node_paths=PackedStringArray("bunnal") instance=ExtResource("23_gngh3")]
+visible = false
 position = Vector2(692, 570)
 bunnal = NodePath("../SubViewportContainer/SubViewport/Bunnal")
 
 [node name="simon" parent="." unique_id=408920364 instance=ExtResource("46_qnost")]
+visible = false
 position = Vector2(849, 590)
 
 [node name="blood_Crank" parent="." unique_id=971762010 node_paths=PackedStringArray("bunnal") instance=ExtResource("48_f6a44")]
+visible = false
 position = Vector2(626, 472)
 bunnal = NodePath("../SubViewportContainer/SubViewport/Bunnal")
 
 [node name="Dice" parent="." unique_id=630941966 node_paths=PackedStringArray("spirose") instance=ExtResource("50_hrvbo")]
+visible = false
 offset_left = 704.0
 offset_top = 440.00003
 offset_right = 736.0
@@ -384,22 +395,27 @@ offset_bottom = 472.00003
 spirose = NodePath("../SubViewportContainer/SubViewport/Knight")
 
 [node name="Nuke" parent="." unique_id=1946213901 instance=ExtResource("52_blkrb")]
+visible = false
 position = Vector2(891, 488)
 
 [node name="Damage Shield track" parent="." unique_id=556872847 node_paths=PackedStringArray("stag") instance=ExtResource("54_6iyjs")]
+visible = false
 position = Vector2(942, 546)
 stag = NodePath("../SubViewportContainer/SubViewport/Stag")
 
 [node name="Demon track" parent="." unique_id=1013987542 instance=ExtResource("27_a6jrf")]
+visible = false
 position = Vector2(1094, 432)
 
 [node name="Poison" parent="." unique_id=2142916994 instance=ExtResource("28_xuqvo")]
+visible = false
 offset_left = 977.0
 offset_top = 391.0
 offset_right = 1097.0
 offset_bottom = 511.0
 
 [node name="Overheat" parent="." unique_id=552097763 instance=ExtResource("29_qsp4k")]
+visible = false
 offset_left = 971.0
 offset_top = 507.0
 offset_right = 1103.0
@@ -421,6 +437,10 @@ cards = Array[ExtResource("33_ok6jj")]([SubResource("Resource_h8e4i"), SubResour
 process_mode = 3
 visible = false
 cards = Array[ExtResource("33_ok6jj")]([SubResource("Resource_come4"), SubResource("Resource_d2t1y"), SubResource("Resource_gngh3")])
+
+[node name="End" parent="." unique_id=2052038823 instance=ExtResource("54_e71vb")]
+process_mode = 3
+visible = false
 
 [node name="Pause" type="ColorRect" parent="." unique_id=1767843916]
 process_mode = 3
@@ -459,6 +479,16 @@ offset_right = 840.0
 offset_bottom = 323.0
 value = 100.0
 
+[node name="Button" type="Button" parent="Pause" unique_id=879532884]
+layout_mode = 0
+offset_left = 346.0
+offset_top = 373.0
+offset_right = 807.0
+offset_bottom = 411.0
+theme_override_fonts/font = ExtResource("41_4lmeg")
+theme_override_font_sizes/font_size = 30
+text = "MENU (WILL NOT SAVE)"
+
 [connection signal="pressed" from="Health_bar_manager/heal_button_Bunnal" to="SubViewportContainer/SubViewport/Bunnal" method="_on_heal_button_bunnal_pressed"]
 [connection signal="pressed" from="Health_bar_manager/heal_button_Wizzy" to="SubViewportContainer/SubViewport/Wizzy" method="_on_heal_button_wizzy_pressed"]
 [connection signal="pressed" from="Health_bar_manager/heal_button_Stag" to="SubViewportContainer/SubViewport/Stag" method="_on_heal_button_stag_pressed"]
@@ -475,4 +505,6 @@ value = 100.0
 [connection signal="next_wave" from="Timer" to="Health_bar_manager/heal_button_Bunnal" method="_on_timer_next_wave"]
 [connection signal="next_wave" from="Timer" to="Speedup_button" method="_on_timer_next_wave"]
 [connection signal="next_wave" from="Timer" to="shield_button" method="_on_timer_next_wave"]
+[connection signal="to_menu" from="End" to="." method="_on_end_to_menu"]
 [connection signal="value_changed" from="Pause/HSlider" to="Pause" method="_on_h_slider_value_changed"]
+[connection signal="pressed" from="Pause/Button" to="." method="_on_button_pressed"]
