@@ -34,3 +34,5 @@ res://Spirose.tscn
 res://health_bar_manager.gd
 res://Stolick.tscn
 res://stolick.gd
+res://math.gd
+res://math.tscn

@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://s04ksq4gbsyk"]
+
+[ext_resource type="Script" uid="uid://3hmpvyyvrq0o" path="res://math.gd" id="1_wr5ai"]
+[ext_resource type="Texture2D" uid="uid://b1ytoiitoaw5q" path="res://art/math.png" id="2_itx1u"]
+[ext_resource type="FontFile" uid="uid://io4ack7fnw32" path="res://art/aseprite-mini.otf" id="3_itx1u"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qtlh2"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[node name="Math" type="Node2D" unique_id=1888519214]
+script = ExtResource("1_wr5ai")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1584233314]
+scale = Vector2(3, 3)
+texture = ExtResource("2_itx1u")
+
+[node name="Problem" type="Label" parent="." unique_id=1223695878]
+offset_left = -69.0
+offset_top = -12.0
+offset_right = 72.0
+offset_bottom = 15.0
+theme_override_colors/font_color = Color(0.8509804, 0.34117648, 0.3882353, 1)
+theme_override_fonts/font = ExtResource("3_itx1u")
+theme_override_font_sizes/font_size = 15
+text = "99+99"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="." unique_id=2025006597]
+offset_left = -66.0
+offset_top = 27.0
+offset_right = -33.0
+offset_bottom = 45.0
+theme_override_colors/font_color = Color(0.8509804, 0.34117648, 0.3882353, 1)
+theme_override_colors/font_focus_color = Color(0.8509804, 0.34117648, 0.3882353, 1)
+theme_override_colors/font_pressed_color = Color(0.8509804, 0.34117648, 0.3882353, 1)
+theme_override_colors/font_hover_color = Color(0.85, 0.12749998, 0.19974992, 1)
+theme_override_fonts/font = ExtResource("3_itx1u")
+theme_override_font_sizes/font_size = 10
+theme_override_styles/normal = SubResource("StyleBoxFlat_qtlh2")
+text = "100"
+
+[node name="Button2" type="Button" parent="." unique_id=1199372189]
+offset_left = -15.0
+offset_top = 27.0
+offset_right = 18.0
+offset_bottom = 45.0
+theme_override_colors/font_color = Color(0.8509804, 0.34117648, 0.3882353, 1)
+theme_override_colors/font_focus_color = Color(0.8509804, 0.34117648, 0.3882353, 1)
+theme_override_colors/font_pressed_color = Color(0.8509804, 0.34117648, 0.3882353, 1)
+theme_override_colors/font_hover_color = Color(0.85, 0.12749998, 0.19974992, 1)
+theme_override_fonts/font = ExtResource("3_itx1u")
+theme_override_font_sizes/font_size = 10
+theme_override_styles/normal = SubResource("StyleBoxFlat_qtlh2")
+text = "100"
+
+[node name="Button3" type="Button" parent="." unique_id=1945397824]
+offset_left = 36.0
+offset_top = 27.0
+offset_right = 69.0
+offset_bottom = 45.0
+theme_override_colors/font_color = Color(0.8509804, 0.34117648, 0.3882353, 1)
+theme_override_colors/font_focus_color = Color(0.8509804, 0.34117648, 0.3882353, 1)
+theme_override_colors/font_pressed_color = Color(0.8509804, 0.34117648, 0.3882353, 1)
+theme_override_colors/font_hover_color = Color(0.85, 0.12749998, 0.19974992, 1)
+theme_override_fonts/font = ExtResource("3_itx1u")
+theme_override_font_sizes/font_size = 10
+theme_override_styles/normal = SubResource("StyleBoxFlat_qtlh2")
+text = "100"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="Button2" to="." method="_on_button_2_pressed"]
+[connection signal="pressed" from="Button3" to="." method="_on_button_3_pressed"]
