@@ -159,7 +159,14 @@ func _on_mana_shield_switch_toggled(toggled_on: bool) -> void:
 
 func fireball(mana_spent : int):
 	var fire = fireball_projectile.instantiate()
-	fire.trajectory = $MagicOrigin.global_position.direction_to(target_enemy.position)
+	if target_enemy:
+		fire.trajectory = $MagicOrigin.global_position.direction_to(target_enemy.position)
+	else:
+		fire.trajectory = Vector2(0,1)
 	fire.dmg = mana_spent
 	get_parent().add_child(fire)
 	fire.position = $MagicOrigin.global_position
+
+func _on_timer_new_round() -> void:
+	dead = false
+	health = clamp(health + (max_health / 2.0), 0, max_health)

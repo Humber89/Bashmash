@@ -9,9 +9,9 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	factor = clamp(factor + (delta * 72), .33333, 9)
+	factor = clamp(factor + (delta * 144), .33333, 18)
 	scale = Vector2(factor,factor)
-	if scale.x == 9:
+	if scale.x == 18:
 		for enemy in $Area2D.get_overlapping_bodies():
 			if enemy.is_in_group("Enemy"):
 				enemy.damage(dmg)

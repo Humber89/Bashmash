@@ -138,3 +138,7 @@ func _on_heal_button_bunnal_pressed() -> void:
 		heal(200)
 	else:
 		heal(100)
+
+func _on_timer_new_round() -> void:
+	dead = false
+	health = clamp(health + (max_health / 2.0), 0, max_health)

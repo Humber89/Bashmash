@@ -152,3 +152,19 @@ func _on_heal_button_spirose_pressed() -> void:
 		heal(200)
 	else:
 		heal(100)
+
+
+func _on_timer_new_round() -> void:
+	dead = false
+	health = clamp(health + (max_health / 2.0), 0, max_health)
+
+func dash(angle : Vector2):
+	var all_hit : Array[Node2D]
+	while true:
+		$Dashhit.force_raycast_update()
+		var hit = $Dashhit.get_collider()
+		if hit == null:
+			break
+		$Dashhit.add_exception(hit)
+		if hit.is_in_group("Enemy"):
+			all_hit.append(hit)

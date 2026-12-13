@@ -8,6 +8,8 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
+	disabled = wizzy.dead
+	
 	$ManaBar.value = wizzy.mana
 	if button_pressed and is_hovered():
 		$ManaBar.position = Vector2(21,33)

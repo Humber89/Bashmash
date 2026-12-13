@@ -154,3 +154,7 @@ func _on_shield_button_pressed() -> void:
 	shield = 2
 	await get_tree().create_timer(6).timeout
 	shield = 1
+
+func _on_timer_new_round() -> void:
+	dead = false
+	health = clamp(health + (max_health / 2.0), 0, max_health)

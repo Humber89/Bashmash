@@ -9,6 +9,7 @@ var round_num := 1
 @export var enemy_pool : Array[PackedScene]
 @export var weights : Array[int] ##must corespond with enemy_pool
 var ramon = preload("uid://beu150xj7r6co")
+signal new_round
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass # Replace with function body.
@@ -24,8 +25,12 @@ func _process(delta: float) -> void:
 	if (wave_timer <= 0 and wave < 4) or (get_tree().get_nodes_in_group("Enemy").size() == 0):
 		
 		if wave == 4:
-			$"../Pick".show()
+			if round_num == 3 or round_num == 5 or round_num == 7:
+				$"../CursedPick".show()
+			else:
+				$"../Pick".show()
 			round_num += 1
+			new_round.emit()
 		
 		wave = (wave + 1) % 5
 		match wave: #controls light dots
@@ -46,7 +51,7 @@ func _process(delta: float) -> void:
 				$dot2.show()
 				$dot3.hide()
 				$dot4.hide()
-				value_boost = 1
+				value_boost = 0
 			3:
 				$dot1.show()
 				$dot2.show()
@@ -58,7 +63,7 @@ func _process(delta: float) -> void:
 				$dot2.show()
 				$dot3.show()
 				$dot4.show()
-				value_boost = 2
+				value_boost = 1
 		var spawns = generate_enemies(3 + value_boost + round_num)
 		value_boost += 1
 		spawn_points.shuffle()
@@ -76,7 +81,7 @@ func generate_enemies(value : int) -> Array[PackedScene]:
 	var val = value
 	for i in range(0,60):
 		var rand_pick = randi_range(0, weights.size() - 1)
-		if weights[rand_pick] * 2 <= val and randi_range(0,5) == 5 and round_num >= 3:
+		if weights[rand_pick] * 2 <= val and randi_range(wave,6) == 6 and round_num >= 3:
 			val -=  weights[rand_pick] * 2
 			
 			var mod = enemy_pool[rand_pick].instantiate()

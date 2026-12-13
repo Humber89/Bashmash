@@ -18,3 +18,16 @@ res://pick_curse.gd
 res://pause.gd
 res://overheat.tscn
 res://overheat.gd
+res://Poison.tscn
+res://timer.gd
+res://Spirose.gd
+res://bunnal.gd
+res://stag.gd
+res://shield_button.gd
+res://mana_button.tscn
+res://mana_button.gd
+res://shield_button.tscn
+res://button.gd
+res://dash_stick.tscn
+res://dash_stick.gd
+res://Spirose.tscn

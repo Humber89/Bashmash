@@ -4,12 +4,14 @@
 [ext_resource type="Texture2D" uid="uid://obfnwb5mbs8f" path="res://art/button_mana_down.png" id="1_ahaar"]
 [ext_resource type="Script" uid="uid://cysd0x61nb813" path="res://mana_button.gd" id="2_80acp"]
 [ext_resource type="Texture2D" uid="uid://bc7p1vb7jsbvs" path="res://art/button_mana_bar.png" id="3_hrasg"]
+[ext_resource type="Texture2D" uid="uid://ba8b3wnmkploa" path="res://art/button_mana_bar_cool.png" id="3_tkm5p"]
 
 [node name="Mana_button" type="TextureButton" unique_id=1169992544]
 offset_right = 132.0
 offset_bottom = 138.0
 texture_normal = ExtResource("1_80acp")
 texture_pressed = ExtResource("1_ahaar")
+texture_disabled = ExtResource("3_tkm5p")
 stretch_mode = 0
 script = ExtResource("2_80acp")
 

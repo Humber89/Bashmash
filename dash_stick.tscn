@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://bawuxcb83k1l2"]
+
+[ext_resource type="Script" uid="uid://bmek3v683vgeg" path="res://dash_stick.gd" id="1_qtlh2"]
+[ext_resource type="Texture2D" uid="uid://rxtu2lmvmpwb" path="res://art/joystick_dash_back.png" id="2_5hf54"]
+[ext_resource type="Texture2D" uid="uid://bdva0xrtd6c0k" path="res://art/joystick_dash_stick.png" id="3_5jmel"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qtlh2"]
+size = Vector2(14, 13)
+
+[node name="Dash_stick" type="Node2D" unique_id=546072470]
+script = ExtResource("1_qtlh2")
+
+[node name="back" type="Sprite2D" parent="." unique_id=1995400308]
+scale = Vector2(3, 3)
+texture = ExtResource("2_5hf54")
+
+[node name="stick" type="Sprite2D" parent="." unique_id=956593395]
+scale = Vector2(3, 3)
+texture = ExtResource("3_5jmel")
+
+[node name="Area2D" type="Area2D" parent="stick" unique_id=632122323]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="stick/Area2D" unique_id=703381803]
+position = Vector2(-1, -0.5)
+shape = SubResource("RectangleShape2D_qtlh2")
+
+[connection signal="mouse_entered" from="stick/Area2D" to="." method="_on_area_2d_mouse_entered"]
+[connection signal="mouse_exited" from="stick/Area2D" to="." method="_on_area_2d_mouse_exited"]
