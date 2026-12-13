@@ -14,7 +14,7 @@ func _process(_delta: float) -> void:
 			get_tree().paused = true
 		else:
 			hide()
-			if not $"../Pick".force_pause:
+			if not $"../Pick".force_pause or $"../CursedPick".force_pause:
 				get_tree().paused = false
 
 

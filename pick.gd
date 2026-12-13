@@ -29,6 +29,7 @@ func _process(_delta: float) -> void:
 			$Panel3.self_modulate = Color("5fff96")
 			
 	if visible and not been_shown:
+		chosen_card = -1
 		been_shown = true
 		force_pause = true
 		get_tree().paused = true

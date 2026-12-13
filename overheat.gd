@@ -12,9 +12,9 @@ func _process(delta: float) -> void:
 		heat += delta * 7
 		$HeatBar.value = heat
 		if button_pressed and is_hovered():
-			$HeatBar.position = Vector2(21,33)
+			$HeatBar.position = Vector2(36,39)
 		else:
-			$HeatBar.position = Vector2(24,24)
+			$HeatBar.position = Vector2(39,24)
 		
 		if heat >= 100:
 			heat = 0

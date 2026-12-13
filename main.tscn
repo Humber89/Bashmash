@@ -36,7 +36,9 @@
 [ext_resource type="Script" uid="uid://ddr2f8v5bu313" path="res://Card.gd" id="33_ok6jj"]
 [ext_resource type="Texture2D" uid="uid://1d4sdjso6xhq" path="res://art/Crank_heal_center.png" id="34_facbu"]
 [ext_resource type="Texture2D" uid="uid://dcl84352yj3v6" path="res://art/fireball_bar_center.png" id="35_b1qrp"]
+[ext_resource type="PackedScene" uid="uid://dju872ih0bk2p" path="res://pick_curse.tscn" id="36_b1qrp"]
 [ext_resource type="Texture2D" uid="uid://jos8lm5ojich" path="res://art/mage_armor_button.png" id="36_come4"]
+[ext_resource type="Texture2D" uid="uid://dgky4jlgoxd3e" path="res://art/demon_slide_center.png" id="37_come4"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_26ldq"]
 vertices = PackedVector2Array(1142, 638, 10, 638, 10, 10, 1142, 10)
@@ -72,6 +74,21 @@ script = ExtResource("33_ok6jj")
 icon = ExtResource("36_come4")
 description = "Toggle on and off Wizzy taking damage with their mana before taking damage with their health. However, if Wizzy takes damage with their health while this is on they take double damage."
 node_to_show = "mana_shield_switch"
+metadata/_custom_type_script = "uid://ddr2f8v5bu313"
+
+[sub_resource type="Resource" id="Resource_come4"]
+script = ExtResource("33_ok6jj")
+icon = ExtResource("37_come4")
+description = "Keep the demon from getting to the top of the track or else they will summon themself!"
+node_to_show = "Demon track"
+metadata/_custom_type_script = "uid://ddr2f8v5bu313"
+
+[sub_resource type="Resource" id="Resource_d2t1y"]
+script = ExtResource("33_ok6jj")
+metadata/_custom_type_script = "uid://ddr2f8v5bu313"
+
+[sub_resource type="Resource" id="Resource_gngh3"]
+script = ExtResource("33_ok6jj")
 metadata/_custom_type_script = "uid://ddr2f8v5bu313"
 
 [node name="Main" type="Node2D" unique_id=1246680692]
@@ -276,14 +293,12 @@ enemy_pool = Array[PackedScene]([ExtResource("19_82xsv"), ExtResource("14_cegan"
 weights = Array[int]([3, 1, 3, 4, 5])
 
 [node name="Poison" parent="." unique_id=2142916994 instance=ExtResource("28_xuqvo")]
-visible = false
 offset_left = 975.0
 offset_top = 544.0
 offset_right = 1095.0
 offset_bottom = 664.0
 
 [node name="Overheat" parent="." unique_id=552097763 instance=ExtResource("29_qsp4k")]
-visible = false
 offset_left = 961.0
 offset_top = 424.0
 offset_right = 1093.0
@@ -302,6 +317,10 @@ process_mode = 3
 visible = false
 z_index = 2000
 cards = Array[ExtResource("33_ok6jj")]([SubResource("Resource_h8e4i"), SubResource("Resource_4lmeg"), SubResource("Resource_0cp0l")])
+
+[node name="CursedPick" parent="." unique_id=1895623850 instance=ExtResource("36_b1qrp")]
+visible = false
+cards = Array[ExtResource("33_ok6jj")]([SubResource("Resource_come4"), SubResource("Resource_d2t1y"), SubResource("Resource_gngh3")])
 
 [node name="Pause" type="ColorRect" parent="." unique_id=1767843916]
 process_mode = 3
