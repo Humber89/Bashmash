@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://bxtt7y6ixmm8d"]
+
+[ext_resource type="Script" uid="uid://ctk623vsmlr7d" path="res://blood_crank.gd" id="1_wtvfp"]
+[ext_resource type="Texture2D" uid="uid://dfesw7h175402" path="res://art/blood_crank_base.png" id="2_wtvfp"]
+[ext_resource type="Texture2D" uid="uid://cojo4i7ip7d23" path="res://art/crank_blood_center.png" id="3_8bhrw"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_peh6c"]
+size = Vector2(4.6875, 0.46875003)
+
+[node name="blood_Crank" type="Node2D" unique_id=699162751]
+script = ExtResource("1_wtvfp")
+
+[node name="Base" type="Sprite2D" parent="." unique_id=718217345]
+position = Vector2(3, 3)
+scale = Vector2(3, 3)
+texture = ExtResource("2_wtvfp")
+
+[node name="Icon" type="Sprite2D" parent="." unique_id=180594919]
+scale = Vector2(3, 3)
+texture = ExtResource("3_8bhrw")
+offset = Vector2(9, 1)
+
+[node name="Area2D" type="Area2D" parent="Icon" unique_id=1300012821]
+position = Vector2(17, 0)
+scale = Vector2(6.4000006, 32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Icon/Area2D" unique_id=415711994]
+position = Vector2(-1.2499995, 0.046874963)
+scale = Vector2(0.99999976, 0.99999976)
+shape = SubResource("RectangleShape2D_peh6c")
+
+[connection signal="mouse_entered" from="Icon/Area2D" to="." method="_on_area_2d_mouse_entered"]
+[connection signal="mouse_exited" from="Icon/Area2D" to="." method="_on_area_2d_mouse_exited"]

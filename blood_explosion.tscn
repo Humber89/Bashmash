@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://c6cnw22xfb1c5"]
+
+[ext_resource type="Script" uid="uid://cxutyw34ukg86" path="res://fireball_explosion.gd" id="1_qfb3w"]
+[ext_resource type="Texture2D" uid="uid://cd0e8nus2347u" path="res://art/blood_explosion.png" id="2_qfb3w"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pd8pr"]
+size = Vector2(16, 16)
+
+[node name="BloodExplosion" type="Node2D" unique_id=1800445010]
+scale = Vector2(3, 3)
+script = ExtResource("1_qfb3w")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1330251801]
+texture = ExtResource("2_qfb3w")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=256797965]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1582367330]
+shape = SubResource("RectangleShape2D_pd8pr")

@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://o7tkrb4ome2w"]
+
+[ext_resource type="Texture2D" uid="uid://shbujptivcck" path="res://art/dice.png" id="1_xak8u"]
+[ext_resource type="Texture2D" uid="uid://buf61rebtlsmd" path="res://art/dice_down.png" id="2_8eu0n"]
+[ext_resource type="Script" uid="uid://dbsw38sx5iwiv" path="res://dice.gd" id="3_0c8ac"]
+[ext_resource type="FontFile" uid="uid://io4ack7fnw32" path="res://art/aseprite-mini.otf" id="4_y4pxb"]
+
+[node name="Dice" type="TextureButton" unique_id=630941966]
+offset_right = 32.0
+offset_bottom = 32.0
+scale = Vector2(3, 3)
+texture_normal = ExtResource("1_xak8u")
+texture_pressed = ExtResource("2_8eu0n")
+script = ExtResource("3_0c8ac")
+
+[node name="Label" type="Label" parent="." unique_id=707181019]
+layout_mode = 0
+offset_left = 11.999999
+offset_top = 9.0
+offset_right = 19.0
+offset_bottom = 13.0
+theme_override_colors/font_color = Color(0.20822828, 0.035610404, 0.035610404, 1)
+theme_override_fonts/font = ExtResource("4_y4pxb")
+theme_override_font_sizes/font_size = 5
+text = "1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]

@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://dru4b1o61n51n"]
+
+[ext_resource type="Script" uid="uid://bl6dtpobb3lt5" path="res://simon.gd" id="1_it25k"]
+[ext_resource type="Texture2D" uid="uid://bnkryqy7o2mnw" path="res://art/Simon_back.png" id="2_dy5hj"]
+[ext_resource type="Texture2D" uid="uid://u78xsoih6jvp" path="res://art/simon_red.png" id="3_qrc2d"]
+[ext_resource type="Texture2D" uid="uid://dj47lrawwc1da" path="res://art/simon_green.png" id="4_e0v20"]
+[ext_resource type="Texture2D" uid="uid://5xgl4kmys2mv" path="res://art/simon_yellow.png" id="5_aj5fy"]
+[ext_resource type="Texture2D" uid="uid://ci15pp4wflh7r" path="res://art/simon_blue.png" id="6_oh4pu"]
+[ext_resource type="Texture2D" uid="uid://cq8fncgcvdwlj" path="res://art/simon_button.png" id="7_tlu3b"]
+[ext_resource type="Texture2D" uid="uid://blplquomprey6" path="res://art/simon_button_down.png" id="8_rvdj8"]
+[ext_resource type="Texture2D" uid="uid://cbh6m5s6pc1l7" path="res://art/simon_button_cool.png" id="9_6i8qc"]
+
+[node name="simon" type="Node2D" unique_id=408920364]
+scale = Vector2(3, 3)
+script = ExtResource("1_it25k")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1549169543]
+texture = ExtResource("2_dy5hj")
+
+[node name="TextureButton" type="TextureButton" parent="." unique_id=396071241]
+offset_left = -11.0
+offset_top = -12.0
+offset_right = -3.0
+offset_bottom = -4.0
+texture_normal = ExtResource("3_qrc2d")
+
+[node name="TextureButton2" type="TextureButton" parent="." unique_id=2044501724]
+offset_left = -2.0
+offset_top = -12.0
+offset_right = 6.0
+offset_bottom = -4.0
+texture_normal = ExtResource("4_e0v20")
+
+[node name="TextureButton3" type="TextureButton" parent="." unique_id=1641707419]
+offset_left = -11.0
+offset_top = -3.0
+offset_right = -3.0
+offset_bottom = 5.0
+texture_normal = ExtResource("5_aj5fy")
+
+[node name="TextureButton4" type="TextureButton" parent="." unique_id=1666127317]
+offset_left = -2.0
+offset_top = -3.0
+offset_right = 6.0
+offset_bottom = 5.0
+texture_normal = ExtResource("6_oh4pu")
+
+[node name="Play" type="TextureButton" parent="." unique_id=20152357]
+offset_left = 8.0
+offset_top = -4.9999995
+offset_right = 13.0
+texture_normal = ExtResource("7_tlu3b")
+texture_pressed = ExtResource("8_rvdj8")
+texture_disabled = ExtResource("9_6i8qc")
+
+[connection signal="pressed" from="TextureButton" to="." method="_on_texture_button_pressed"]
+[connection signal="pressed" from="TextureButton2" to="." method="_on_texture_button_2_pressed"]
+[connection signal="pressed" from="TextureButton3" to="." method="_on_texture_button_3_pressed"]
+[connection signal="pressed" from="TextureButton4" to="." method="_on_texture_button_4_pressed"]

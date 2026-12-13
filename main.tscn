@@ -26,6 +26,7 @@
 [ext_resource type="PackedScene" uid="uid://ctdrqkvcrmeo7" path="res://mana_shield_switch.tscn" id="18_lswn8"]
 [ext_resource type="PackedScene" uid="uid://mipgv6diqg1a" path="res://placeholder_enemy.tscn" id="19_82xsv"]
 [ext_resource type="Script" uid="uid://bpttqut05s81r" path="res://pause.gd" id="21_ryguw"]
+[ext_resource type="PackedScene" uid="uid://s04ksq4gbsyk" path="res://math.tscn" id="23_gngh3"]
 [ext_resource type="PackedScene" uid="uid://d2fp24to7aswt" path="res://demon_track.tscn" id="27_a6jrf"]
 [ext_resource type="PackedScene" uid="uid://c2d2dgo3hb3vr" path="res://Poison.tscn" id="28_xuqvo"]
 [ext_resource type="PackedScene" uid="uid://g51s2b36byru" path="res://overheat.tscn" id="29_qsp4k"]
@@ -41,8 +42,19 @@
 [ext_resource type="Texture2D" uid="uid://dsraucxxuqhkb" path="res://art/joystick_dash_center.png" id="37_d2t1y"]
 [ext_resource type="Texture2D" uid="uid://culog1qxh6r2i" path="res://art/overheat_center.png" id="38_4lmeg"]
 [ext_resource type="Texture2D" uid="uid://c2uhpeudvb33u" path="res://art/button_poison.png" id="39_0cp0l"]
+[ext_resource type="Texture2D" uid="uid://cl6kujdx35j4b" path="res://art/math_center.png" id="39_0n3wm"]
 [ext_resource type="FontFile" uid="uid://io4ack7fnw32" path="res://art/aseprite-mini.otf" id="41_4lmeg"]
+[ext_resource type="Texture2D" uid="uid://d0oqyqb188ufx" path="res://art/Simon_center.png" id="41_wnkbs"]
 [ext_resource type="PackedScene" uid="uid://bawuxcb83k1l2" path="res://dash_stick.tscn" id="42_0cp0l"]
+[ext_resource type="Texture2D" uid="uid://cojo4i7ip7d23" path="res://art/crank_blood_center.png" id="43_0cbny"]
+[ext_resource type="Texture2D" uid="uid://shbujptivcck" path="res://art/dice.png" id="45_uypp3"]
+[ext_resource type="PackedScene" uid="uid://dru4b1o61n51n" path="res://simon.tscn" id="46_qnost"]
+[ext_resource type="Texture2D" uid="uid://cidlaf15gfhkq" path="res://art/Nuke_center.png" id="47_abqjc"]
+[ext_resource type="PackedScene" uid="uid://bxtt7y6ixmm8d" path="res://blood_crank.tscn" id="48_f6a44"]
+[ext_resource type="Texture2D" uid="uid://xp67eeyoqn25" path="res://art/damage_shield_center.png" id="49_4w656"]
+[ext_resource type="PackedScene" uid="uid://o7tkrb4ome2w" path="res://dice.tscn" id="50_hrvbo"]
+[ext_resource type="PackedScene" uid="uid://cej6mtytcwk03" path="res://nuke.tscn" id="52_blkrb"]
+[ext_resource type="PackedScene" uid="uid://b8dbpbjxww1ex" path="res://Shield_sword_bar.tscn" id="54_6iyjs"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_26ldq"]
 vertices = PackedVector2Array(1142, 638, 10, 638, 10, 10, 1142, 10)
@@ -85,6 +97,48 @@ script = ExtResource("33_ok6jj")
 icon = ExtResource("37_d2t1y")
 description = "Makes Spirose dash in the chosen direction dealing damage to all hit enemies and then changing his target to the last hit one."
 node_to_show = "Dash_stick"
+metadata/_custom_type_script = "uid://ddr2f8v5bu313"
+
+[sub_resource type="Resource" id="Resource_itx1u"]
+script = ExtResource("33_ok6jj")
+icon = ExtResource("39_0n3wm")
+description = "Answer math problems to clear the minds of the heroes and heal them using Bunnal's sage powers. "
+node_to_show = "Math"
+metadata/_custom_type_script = "uid://ddr2f8v5bu313"
+
+[sub_resource type="Resource" id="Resource_qnost"]
+script = ExtResource("33_ok6jj")
+icon = ExtResource("41_wnkbs")
+description = "Click button to get a sequence to repeat. Once 3 sequences are successfully repeated a hero is revived."
+node_to_show = "simon"
+metadata/_custom_type_script = "uid://ddr2f8v5bu313"
+
+[sub_resource type="Resource" id="Resource_f6a44"]
+script = ExtResource("33_ok6jj")
+icon = ExtResource("43_0cbny")
+description = "Deal 40 damage to Bunnal each full crank to have them tap into dark magic and make a blood explosion."
+node_to_show = "blood_Crank"
+metadata/_custom_type_script = "uid://ddr2f8v5bu313"
+
+[sub_resource type="Resource" id="Resource_xak8u"]
+script = ExtResource("33_ok6jj")
+icon = ExtResource("45_uypp3")
+description = "Roll the dice to deal 1 to 6 damage to Spirose's target but if a 1 is rolled Spirose takes 12 damage."
+node_to_show = "Dice"
+metadata/_custom_type_script = "uid://ddr2f8v5bu313"
+
+[sub_resource type="Resource" id="Resource_q5itk"]
+script = ExtResource("33_ok6jj")
+icon = ExtResource("47_abqjc")
+description = "Set up a positon for the nukes that drop every 5 seconds!"
+node_to_show = "Nuke"
+metadata/_custom_type_script = "uid://ddr2f8v5bu313"
+
+[sub_resource type="Resource" id="Resource_6iyjs"]
+script = ExtResource("33_ok6jj")
+icon = ExtResource("49_4w656")
+description = "Move down towards red to make Stag deal and take more damage. On the other hand, move up to blue so Stag takes less and deals less damage."
+node_to_show = "Damage Shield track"
 metadata/_custom_type_script = "uid://ddr2f8v5bu313"
 
 [sub_resource type="Resource" id="Resource_come4"]
@@ -311,19 +365,41 @@ wizzy = NodePath("../SubViewportContainer/SubViewport/Wizzy")
 position = Vector2(531, 598)
 spirose = NodePath("../SubViewportContainer/SubViewport/Knight")
 
+[node name="Math" parent="." unique_id=1888519214 node_paths=PackedStringArray("bunnal") instance=ExtResource("23_gngh3")]
+position = Vector2(692, 570)
+bunnal = NodePath("../SubViewportContainer/SubViewport/Bunnal")
+
+[node name="simon" parent="." unique_id=408920364 instance=ExtResource("46_qnost")]
+position = Vector2(849, 590)
+
+[node name="blood_Crank" parent="." unique_id=971762010 node_paths=PackedStringArray("bunnal") instance=ExtResource("48_f6a44")]
+position = Vector2(626, 472)
+bunnal = NodePath("../SubViewportContainer/SubViewport/Bunnal")
+
+[node name="Dice" parent="." unique_id=630941966 node_paths=PackedStringArray("spirose") instance=ExtResource("50_hrvbo")]
+offset_left = 704.0
+offset_top = 440.00003
+offset_right = 736.0
+offset_bottom = 472.00003
+spirose = NodePath("../SubViewportContainer/SubViewport/Knight")
+
+[node name="Nuke" parent="." unique_id=1946213901 instance=ExtResource("52_blkrb")]
+position = Vector2(891, 488)
+
+[node name="Damage Shield track" parent="." unique_id=556872847 node_paths=PackedStringArray("stag") instance=ExtResource("54_6iyjs")]
+position = Vector2(942, 546)
+stag = NodePath("../SubViewportContainer/SubViewport/Stag")
+
 [node name="Demon track" parent="." unique_id=1013987542 instance=ExtResource("27_a6jrf")]
-visible = false
 position = Vector2(1094, 432)
 
 [node name="Poison" parent="." unique_id=2142916994 instance=ExtResource("28_xuqvo")]
-visible = false
 offset_left = 977.0
 offset_top = 391.0
 offset_right = 1097.0
 offset_bottom = 511.0
 
 [node name="Overheat" parent="." unique_id=552097763 instance=ExtResource("29_qsp4k")]
-visible = false
 offset_left = 971.0
 offset_top = 507.0
 offset_right = 1103.0
@@ -339,7 +415,7 @@ weights = Array[int]([3, 1, 3, 4, 5])
 process_mode = 3
 visible = false
 z_index = 2000
-cards = Array[ExtResource("33_ok6jj")]([SubResource("Resource_h8e4i"), SubResource("Resource_4lmeg"), SubResource("Resource_0cp0l"), SubResource("Resource_0n3wm")])
+cards = Array[ExtResource("33_ok6jj")]([SubResource("Resource_h8e4i"), SubResource("Resource_4lmeg"), SubResource("Resource_0cp0l"), SubResource("Resource_0n3wm"), SubResource("Resource_itx1u"), SubResource("Resource_qnost"), SubResource("Resource_f6a44"), SubResource("Resource_xak8u"), SubResource("Resource_q5itk"), SubResource("Resource_6iyjs")])
 
 [node name="CursedPick" parent="." unique_id=1895623850 instance=ExtResource("36_b1qrp")]
 process_mode = 3

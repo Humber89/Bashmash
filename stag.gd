@@ -23,6 +23,8 @@ var shield := 1
 
 var attack_lock := false
 
+var mult := 1.0
+
 func _physics_process(delta: float) -> void:
 	z_index = int($Icon.global_position.y / 5)
 	handle_mortality()
@@ -105,12 +107,12 @@ func delay_damage():
 	attack_lock = true
 	await get_tree().create_timer(.464 / (base_atk_speed/$Attack.wait_time)).timeout
 	if target_enemy != null:
-		target_enemy.damage(dmg)
+		target_enemy.damage(dmg * mult)
 	attack_lock = false
 
 
 func damage(amount):
-	health -= amount / shield
+	health -= amount * mult / shield
 	damage_flash()
 	if health <= 0:
 		dead = true

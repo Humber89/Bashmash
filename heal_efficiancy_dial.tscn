@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://dxmg64lulobj3"]
+
+[ext_resource type="Script" uid="uid://bvr6gfr2n7t7r" path="res://heal_efficiancy_dial.gd" id="1_2c327"]
+[ext_resource type="Texture2D" uid="uid://2upvv2igqqh4" path="res://icon.svg" id="2_gbgaa"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ghp1u"]
+size = Vector2(128, 128)
+
+[node name="Heal_efficiancy_dial" type="Node2D" unique_id=828136509]
+script = ExtResource("1_2c327")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1727480969]
+position = Vector2(362, 214)
+texture = ExtResource("2_gbgaa")
+
+[node name="Area2D" type="Area2D" parent="Sprite2D" unique_id=389865956]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D/Area2D" unique_id=1513147186]
+shape = SubResource("RectangleShape2D_ghp1u")
+
+[connection signal="mouse_entered" from="Sprite2D/Area2D" to="." method="_on_area_2d_mouse_entered"]
+[connection signal="mouse_exited" from="Sprite2D/Area2D" to="." method="_on_area_2d_mouse_exited"]

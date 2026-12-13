@@ -18,6 +18,8 @@ var flip : int = 1
 
 var projectile = preload("uid://u28o8ucv40vn")
 
+var blood = preload("res://blood_explosion.tscn")
+
 func _physics_process(delta: float) -> void:
 	z_index = int($Icon.global_position.y / 5)
 	handle_mortality()
@@ -142,3 +144,9 @@ func _on_heal_button_bunnal_pressed() -> void:
 func _on_timer_new_round() -> void:
 	dead = false
 	health = clamp(health + (max_health / 2.0), 0, max_health)
+
+func blood_explosion():
+	var explode = blood.instantiate()
+	explode.dmg = 40
+	get_parent().add_child(explode)
+	explode.global_position = global_position
