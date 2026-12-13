@@ -372,6 +372,7 @@ offset_right = 374.0
 offset_bottom = 602.0
 
 [node name="Heal_Crank" parent="." unique_id=699162751 node_paths=PackedStringArray("stag") instance=ExtResource("31_seu75")]
+visible = false
 position = Vector2(326, 481)
 stag = NodePath("../SubViewportContainer/SubViewport/Stag")
 
@@ -435,7 +436,6 @@ offset_right = 1103.0
 offset_bottom = 645.0
 
 [node name="Timer" parent="." unique_id=1190966512 node_paths=PackedStringArray("spawn_points") instance=ExtResource("18_074og")]
-visible = false
 position = Vector2(15, 558)
 spawn_points = [NodePath("../SubViewportContainer/SubViewport/Spawn"), NodePath("../SubViewportContainer/SubViewport/Spawn2"), NodePath("../SubViewportContainer/SubViewport/Spawn3"), NodePath("../SubViewportContainer/SubViewport/Spawn4"), NodePath("../SubViewportContainer/SubViewport/Spawn5"), NodePath("../SubViewportContainer/SubViewport/Spawn6"), NodePath("../SubViewportContainer/SubViewport/Spawn7"), NodePath("../SubViewportContainer/SubViewport/Spawn8"), NodePath("../SubViewportContainer/SubViewport/Spawn9")]
 enemy_pool = Array[PackedScene]([ExtResource("19_82xsv"), ExtResource("14_cegan"), ExtResource("14_d13ii"), ExtResource("14_1u8w0"), ExtResource("14_0odxb")])
