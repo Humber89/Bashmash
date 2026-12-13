@@ -29,7 +29,7 @@ func _physics_process(delta: float) -> void:
 			$Nav.target_position = Vector2(target_player.global_position.x - move_range, target_player.global_position.y)
 		else:
 			$Nav.target_position = Vector2(target_player.global_position.x + move_range*.3 , target_player.global_position.y)
-		if position.distance_to($Nav.target_position) >= move_range:
+		if position.distance_to($Nav.target_position) >= move_range and not attack_lock:
 			velocity = to_local($Nav.get_next_path_position()).normalized() * speed * delta
 			current_state = states.moving
 			steps += delta
@@ -91,6 +91,9 @@ func find_target():
 func delay_damage():
 	attack_lock = false
 	await get_tree().create_timer(.0625).timeout
-	if target_player != null:
-		target_player.damage(dmg)
+	for player in get_tree().get_nodes_in_group("Player"):
+		if player.position.distance_to(position) <= 70:
+			player.damage(dmg)
+	#if target_player != null:
+		#target_player.damage(dmg)
 	attack_lock = true

@@ -38,6 +38,7 @@
 [ext_resource type="PackedScene" uid="uid://dju872ih0bk2p" path="res://pick_curse.tscn" id="36_b1qrp"]
 [ext_resource type="Texture2D" uid="uid://jos8lm5ojich" path="res://art/mage_armor_button.png" id="36_come4"]
 [ext_resource type="Texture2D" uid="uid://dgky4jlgoxd3e" path="res://art/demon_slide_center.png" id="37_come4"]
+[ext_resource type="Texture2D" uid="uid://dsraucxxuqhkb" path="res://art/joystick_dash_center.png" id="37_d2t1y"]
 [ext_resource type="Texture2D" uid="uid://culog1qxh6r2i" path="res://art/overheat_center.png" id="38_4lmeg"]
 [ext_resource type="Texture2D" uid="uid://c2uhpeudvb33u" path="res://art/button_poison.png" id="39_0cp0l"]
 [ext_resource type="FontFile" uid="uid://io4ack7fnw32" path="res://art/aseprite-mini.otf" id="41_4lmeg"]
@@ -68,7 +69,7 @@ metadata/_custom_type_script = "uid://ddr2f8v5bu313"
 [sub_resource type="Resource" id="Resource_4lmeg"]
 script = ExtResource("33_ok6jj")
 icon = ExtResource("35_b1qrp")
-description = "Raise bar to set mana that Wizzy will use to cast a fireball. Once set press the button to have Wizzy to cast the fireball for the chosen amount of mana."
+description = "Raise bar to set mana that Wizzy will use to cast a fireball. Once set, press the button to have Wizzy cast the fireball for the chosen amount of mana which coresponds to the amount of damage the fireball and explosion will do."
 node_to_show = "Fireball_bar"
 metadata/_custom_type_script = "uid://ddr2f8v5bu313"
 
@@ -77,6 +78,13 @@ script = ExtResource("33_ok6jj")
 icon = ExtResource("36_come4")
 description = "Toggle on and off Wizzy taking damage with their mana before taking damage with their health. However, if Wizzy takes damage with their health while this is on they take double damage."
 node_to_show = "mana_shield_switch"
+metadata/_custom_type_script = "uid://ddr2f8v5bu313"
+
+[sub_resource type="Resource" id="Resource_0n3wm"]
+script = ExtResource("33_ok6jj")
+icon = ExtResource("37_d2t1y")
+description = "Makes Spirose dash in the chosen direction dealing damage to all hit enemies and then changing his target to the last hit one."
+node_to_show = "Dash_stick"
 metadata/_custom_type_script = "uid://ddr2f8v5bu313"
 
 [sub_resource type="Resource" id="Resource_come4"]
@@ -279,17 +287,17 @@ offset_top = 426.0
 offset_bottom = 564.0
 wizzy = NodePath("../SubViewportContainer/SubViewport/Wizzy")
 
-[node name="mana_shield_switch" parent="." unique_id=1933844904 instance=ExtResource("18_lswn8")]
-offset_left = 326.0
-offset_top = 566.0
-offset_right = 374.0
-offset_bottom = 602.0
-
 [node name="shield_button" parent="." unique_id=236669271 instance=ExtResource("17_yaehf")]
 offset_left = 164.0
 offset_top = 571.0
 offset_right = 220.0
 offset_bottom = 607.0
+
+[node name="mana_shield_switch" parent="." unique_id=1933844904 instance=ExtResource("18_lswn8")]
+offset_left = 326.0
+offset_top = 566.0
+offset_right = 374.0
+offset_bottom = 602.0
 
 [node name="Heal_Crank" parent="." unique_id=699162751 node_paths=PackedStringArray("stag") instance=ExtResource("31_seu75")]
 position = Vector2(326, 481)
@@ -304,15 +312,18 @@ position = Vector2(531, 598)
 spirose = NodePath("../SubViewportContainer/SubViewport/Knight")
 
 [node name="Demon track" parent="." unique_id=1013987542 instance=ExtResource("27_a6jrf")]
+visible = false
 position = Vector2(1094, 432)
 
 [node name="Poison" parent="." unique_id=2142916994 instance=ExtResource("28_xuqvo")]
+visible = false
 offset_left = 977.0
 offset_top = 391.0
 offset_right = 1097.0
 offset_bottom = 511.0
 
 [node name="Overheat" parent="." unique_id=552097763 instance=ExtResource("29_qsp4k")]
+visible = false
 offset_left = 971.0
 offset_top = 507.0
 offset_right = 1103.0
@@ -328,7 +339,7 @@ weights = Array[int]([3, 1, 3, 4, 5])
 process_mode = 3
 visible = false
 z_index = 2000
-cards = Array[ExtResource("33_ok6jj")]([SubResource("Resource_h8e4i"), SubResource("Resource_4lmeg"), SubResource("Resource_0cp0l")])
+cards = Array[ExtResource("33_ok6jj")]([SubResource("Resource_h8e4i"), SubResource("Resource_4lmeg"), SubResource("Resource_0cp0l"), SubResource("Resource_0n3wm")])
 
 [node name="CursedPick" parent="." unique_id=1895623850 instance=ExtResource("36_b1qrp")]
 process_mode = 3
@@ -378,8 +389,8 @@ value = 100.0
 [connection signal="pressed" from="Health_bar_manager/heal_button_Spirose" to="SubViewportContainer/SubViewport/Knight" method="_on_heal_button_spirose_pressed"]
 [connection signal="pressed" from="Speedup_button" to="SubViewportContainer/SubViewport/Knight" method="_on_speedup_button_pressed"]
 [connection signal="pressed" from="Mana_button" to="SubViewportContainer/SubViewport/Wizzy" method="_on_mana_button_pressed"]
-[connection signal="toggled" from="mana_shield_switch" to="SubViewportContainer/SubViewport/Wizzy" method="_on_mana_shield_switch_toggled"]
 [connection signal="pressed" from="shield_button" to="SubViewportContainer/SubViewport/Stag" method="_on_shield_button_pressed"]
+[connection signal="toggled" from="mana_shield_switch" to="SubViewportContainer/SubViewport/Wizzy" method="_on_mana_shield_switch_toggled"]
 [connection signal="summon_demon" from="Demon track" to="Timer" method="_on_demon_track_summon_demon"]
 [connection signal="new_round" from="Timer" to="SubViewportContainer/SubViewport/Knight" method="_on_timer_new_round"]
 [connection signal="new_round" from="Timer" to="SubViewportContainer/SubViewport/Wizzy" method="_on_timer_new_round"]

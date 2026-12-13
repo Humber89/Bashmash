@@ -31,3 +31,6 @@ res://button.gd
 res://dash_stick.tscn
 res://dash_stick.gd
 res://Spirose.tscn
+res://health_bar_manager.gd
+res://Stolick.tscn
+res://stolick.gd

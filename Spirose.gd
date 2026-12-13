@@ -159,8 +159,9 @@ func _on_timer_new_round() -> void:
 	health = clamp(health + (max_health / 2.0), 0, max_health)
 
 func dash(angle : Vector2):
+	$Dashhit.target_position = Vector2(angle.x * 100, angle.y * 100)
 	var all_hit : Array[Node2D]
-	while true:
+	while $Dashhit.is_colliding():
 		$Dashhit.force_raycast_update()
 		var hit = $Dashhit.get_collider()
 		if hit == null:
@@ -168,3 +169,10 @@ func dash(angle : Vector2):
 		$Dashhit.add_exception(hit)
 		if hit.is_in_group("Enemy"):
 			all_hit.append(hit)
+	for i in range(0,5):
+		await get_tree().process_frame
+	for enemy in all_hit:
+		enemy.damage(10)
+	all_hit = all_hit.filter(func(node): return is_instance_valid(node))
+	if all_hit:
+		target_enemy = all_hit[all_hit.size()-1]
