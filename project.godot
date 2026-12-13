@@ -19,6 +19,10 @@ config/icon="uid://2upvv2igqqh4"
 
 buses/default_bus_layout="uid://14pldx6andq8"
 
+[autoload]
+
+BgMusic="*uid://w3hmikp6tlsq"
+
 [display]
 
 window/stretch/mode="canvas_items"

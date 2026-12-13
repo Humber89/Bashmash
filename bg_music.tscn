@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://w3hmikp6tlsq"]
+
+[ext_resource type="AudioStream" uid="uid://dmstjrvs2c2jq" path="res://Music.wav" id="1_p1osb"]
+
+[node name="bg_music" type="AudioStreamPlayer" unique_id=2002654186]
+process_mode = 3
+stream = ExtResource("1_p1osb")
+volume_db = -15.0
+autoplay = true
+bus = &"music"

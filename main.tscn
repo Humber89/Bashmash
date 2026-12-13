@@ -57,6 +57,9 @@
 [ext_resource type="PackedScene" uid="uid://cej6mtytcwk03" path="res://nuke.tscn" id="52_blkrb"]
 [ext_resource type="PackedScene" uid="uid://b8dbpbjxww1ex" path="res://Shield_sword_bar.tscn" id="54_6iyjs"]
 [ext_resource type="PackedScene" uid="uid://shq7mb4qhlm" path="res://end.tscn" id="54_e71vb"]
+[ext_resource type="AudioStream" uid="uid://dtvdvtrmiin6c" path="res://pickupCoin (1).wav" id="58_uit24"]
+[ext_resource type="Script" uid="uid://usv3h77jiuc5" path="res://audio_stream_player.gd" id="59_ruth0"]
+[ext_resource type="AudioStream" uid="uid://413u7mwr65cv" path="res://crank_click.wav" id="60_ruth0"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_26ldq"]
 vertices = PackedVector2Array(1142, 638, 10, 638, 10, 10, 1142, 10)
@@ -163,6 +166,17 @@ icon = ExtResource("39_0cp0l")
 description = "Poison will randomly go green, when that happens the posion button must be pressed within 4 seconds or else a random hero will take 70 damage."
 node_to_show = "Poison"
 metadata/_custom_type_script = "uid://ddr2f8v5bu313"
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_rnkwl"]
+random_pitch = 3.1748018
+random_volume_offset_db = 10.0
+streams_count = 1
+stream_0/stream = ExtResource("58_uit24")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_p1osb"]
+random_volume_offset_db = 5.0
+streams_count = 1
+stream_0/stream = ExtResource("60_ruth0")
 
 [node name="Main" type="Node2D" unique_id=1246680692]
 script = ExtResource("1_rnkwl")
@@ -358,7 +372,6 @@ offset_right = 374.0
 offset_bottom = 602.0
 
 [node name="Heal_Crank" parent="." unique_id=699162751 node_paths=PackedStringArray("stag") instance=ExtResource("31_seu75")]
-visible = false
 position = Vector2(326, 481)
 stag = NodePath("../SubViewportContainer/SubViewport/Stag")
 
@@ -422,6 +435,7 @@ offset_right = 1103.0
 offset_bottom = 645.0
 
 [node name="Timer" parent="." unique_id=1190966512 node_paths=PackedStringArray("spawn_points") instance=ExtResource("18_074og")]
+visible = false
 position = Vector2(15, 558)
 spawn_points = [NodePath("../SubViewportContainer/SubViewport/Spawn"), NodePath("../SubViewportContainer/SubViewport/Spawn2"), NodePath("../SubViewportContainer/SubViewport/Spawn3"), NodePath("../SubViewportContainer/SubViewport/Spawn4"), NodePath("../SubViewportContainer/SubViewport/Spawn5"), NodePath("../SubViewportContainer/SubViewport/Spawn6"), NodePath("../SubViewportContainer/SubViewport/Spawn7"), NodePath("../SubViewportContainer/SubViewport/Spawn8"), NodePath("../SubViewportContainer/SubViewport/Spawn9")]
 enemy_pool = Array[PackedScene]([ExtResource("19_82xsv"), ExtResource("14_cegan"), ExtResource("14_d13ii"), ExtResource("14_1u8w0"), ExtResource("14_0odxb")])
@@ -468,7 +482,7 @@ offset_top = 281.0
 offset_right = 1152.0
 offset_bottom = 304.0
 theme_override_fonts/font = ExtResource("41_4lmeg")
-text = "VOLUME"
+text = "SFX VOLUME"
 horizontal_alignment = 1
 
 [node name="HSlider" type="HSlider" parent="Pause" unique_id=319259100]
@@ -477,17 +491,49 @@ offset_left = 312.0
 offset_top = 307.0
 offset_right = 840.0
 offset_bottom = 323.0
-value = 100.0
+max_value = 1.5
+step = 0.001
+value = 1.0
+
+[node name="Label3" type="Label" parent="Pause" unique_id=1976682187]
+layout_mode = 0
+offset_top = 372.0
+offset_right = 1152.0
+offset_bottom = 395.0
+theme_override_fonts/font = ExtResource("41_4lmeg")
+text = "MUSIC VOLUME"
+horizontal_alignment = 1
+
+[node name="HSlider2" type="HSlider" parent="Pause" unique_id=1146919696]
+layout_mode = 0
+offset_left = 312.0
+offset_top = 398.0
+offset_right = 840.0
+offset_bottom = 414.0
+max_value = 1.5
+step = 0.001
+value = 1.0
 
 [node name="Button" type="Button" parent="Pause" unique_id=879532884]
 layout_mode = 0
 offset_left = 346.0
-offset_top = 373.0
+offset_top = 450.0
 offset_right = 807.0
-offset_bottom = 411.0
+offset_bottom = 488.0
 theme_override_fonts/font = ExtResource("41_4lmeg")
 theme_override_font_sizes/font_size = 30
 text = "MENU (WILL NOT SAVE)"
+
+[node name="clicks" type="AudioStreamPlayer" parent="." unique_id=668712968]
+stream = SubResource("AudioStreamRandomizer_rnkwl")
+volume_db = -20.0
+bus = &"sfx"
+script = ExtResource("59_ruth0")
+
+[node name="crank click" type="AudioStreamPlayer" parent="." unique_id=120048790]
+stream = SubResource("AudioStreamRandomizer_p1osb")
+volume_db = -5.0
+bus = &"sfx"
 
 [connection signal="pressed" from="Health_bar_manager/heal_button_Bunnal" to="SubViewportContainer/SubViewport/Bunnal" method="_on_heal_button_bunnal_pressed"]
 [connection signal="pressed" from="Health_bar_manager/heal_button_Wizzy" to="SubViewportContainer/SubViewport/Wizzy" method="_on_heal_button_wizzy_pressed"]
@@ -507,4 +553,5 @@ text = "MENU (WILL NOT SAVE)"
 [connection signal="next_wave" from="Timer" to="shield_button" method="_on_timer_next_wave"]
 [connection signal="to_menu" from="End" to="." method="_on_end_to_menu"]
 [connection signal="value_changed" from="Pause/HSlider" to="Pause" method="_on_h_slider_value_changed"]
+[connection signal="value_changed" from="Pause/HSlider2" to="Pause" method="_on_h_slider_2_value_changed"]
 [connection signal="pressed" from="Pause/Button" to="." method="_on_button_pressed"]

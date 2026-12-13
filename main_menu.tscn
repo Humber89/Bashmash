@@ -5,6 +5,14 @@
 [ext_resource type="Texture2D" uid="uid://byq0nor76j76j" path="res://art/Menu_button.png" id="2_fu7sn"]
 [ext_resource type="FontFile" uid="uid://io4ack7fnw32" path="res://art/aseprite-mini.otf" id="3_fu7sn"]
 [ext_resource type="Texture2D" uid="uid://d1o0ni612vgmf" path="res://art/Character_Bios.png" id="4_jix8l"]
+[ext_resource type="AudioStream" uid="uid://dtvdvtrmiin6c" path="res://pickupCoin (1).wav" id="6_qe12f"]
+[ext_resource type="Script" uid="uid://usv3h77jiuc5" path="res://audio_stream_player.gd" id="7_8qtwp"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_dy7ct"]
+random_pitch = 3.1748018
+random_volume_offset_db = 10.0
+streams_count = 1
+stream_0/stream = ExtResource("6_qe12f")
 
 [node name="MainMenu" type="Node2D" unique_id=1211165126]
 script = ExtResource("1_glbon")
@@ -102,5 +110,10 @@ text = "spirose is a strong obeliskian knight. He uses his trusty spear to attac
 horizontal_alignment = 1
 autowrap_mode = 3
 uppercase = true
+
+[node name="clicks" type="AudioStreamPlayer" parent="." unique_id=1955609801]
+stream = SubResource("AudioStreamRandomizer_dy7ct")
+volume_db = -20.0
+script = ExtResource("7_8qtwp")
 
 [connection signal="pressed" from="TextureButton" to="." method="_on_texture_button_pressed"]

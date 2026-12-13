@@ -5,3 +5,9 @@ res://end.gd
 res://main.gd
 res://main_menu.tscn
 res://timer.gd
+res://audio_stream_player.gd
+res://blood_crank.gd
+res://crank.gd
+res://bg_music.tscn
+res://default_bus_layout.tres
+res://pause.gd
