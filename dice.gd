@@ -20,6 +20,7 @@ func _process(_delta: float) -> void:
 func _on_pressed() -> void:
 	if not spirose.dead:
 		roll = randi_range(1,6)
-		spirose.target_enemy.damage(roll * 2)
+		if spirose.target_enemy:
+			spirose.target_enemy.damage(roll * 2)
 		if roll == 1:
-			spirose.damage(6)
+			spirose.damage(18)

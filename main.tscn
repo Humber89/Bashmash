@@ -128,7 +128,7 @@ metadata/_custom_type_script = "uid://ddr2f8v5bu313"
 [sub_resource type="Resource" id="Resource_xak8u"]
 script = ExtResource("33_ok6jj")
 icon = ExtResource("45_uypp3")
-description = "Roll the dice to deal double the roll as damage to Spirose's target but if a 1 is rolled Spirose takes 6 damage."
+description = "Roll the dice to deal double the roll as damage to Spirose's target but if a 1 is rolled Spirose takes 18 damage."
 node_to_show = "Dice"
 metadata/_custom_type_script = "uid://ddr2f8v5bu313"
 

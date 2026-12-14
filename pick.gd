@@ -110,3 +110,4 @@ func _on_confirm_pressed() -> void:
 				force_pause = false
 				get_tree().paused = false
 				hide()
+	cards.shuffle()
