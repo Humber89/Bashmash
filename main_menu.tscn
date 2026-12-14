@@ -116,4 +116,14 @@ stream = SubResource("AudioStreamRandomizer_dy7ct")
 volume_db = -20.0
 script = ExtResource("7_8qtwp")
 
+[node name="Label" type="Label" parent="." unique_id=882253637]
+offset_top = 141.0
+offset_right = 1152.0
+offset_bottom = 185.0
+theme_override_colors/font_color = Color(0.24313726, 0.101960786, 0.07450981, 1)
+theme_override_fonts/font = ExtResource("3_fu7sn")
+text = "CHECK DESCRIPTION FOR A HOW TO PLAY"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [connection signal="pressed" from="TextureButton" to="." method="_on_texture_button_pressed"]

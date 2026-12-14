@@ -115,6 +115,7 @@ func damage(amount):
 		
 
 func heal(amount):
+	print(str(amount))
 	health = clamp(health + amount, 0, max_health)
 
 func handle_mortality():
@@ -148,5 +149,6 @@ func _on_timer_new_round() -> void:
 func blood_explosion():
 	var explode = blood.instantiate()
 	explode.dmg = 40
+	explode.bunnal = self
 	get_parent().add_child(explode)
 	explode.global_position = global_position

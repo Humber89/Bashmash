@@ -25,7 +25,7 @@ func _process(delta: float) -> void:
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and mouse_on:
 		while Input.is_action_pressed("click"):
-			$Demon.position.y = clamp(get_local_mouse_position().y -48,-14,104)
+			$Demon.position.y = clamp(get_local_mouse_position().y -48, $Demon.position.y,104)
 			held = true
 			await get_tree().process_frame
 		held = false

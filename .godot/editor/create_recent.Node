@@ -1,6 +1,6 @@
+Label
 AudioStreamPlayer
 Button
-Label
 CollisionShape2D
 Area2D
 Sprite2D

@@ -8,6 +8,7 @@ size = Vector2(42, 39)
 
 [node name="RamonShot" type="Node2D" unique_id=70253465]
 script = ExtResource("1_yifat")
+dmg = 10
 
 [node name="Icon" type="Sprite2D" parent="." unique_id=2141303329]
 scale = Vector2(3, 3)

@@ -29,6 +29,6 @@ func disable_loop():
 				poison(hero_hit)
 
 func poison(target : Node2D):
-	for i in range(0,14):
+	for i in range(0,18):
 		target.damage(5)
-		await get_tree().create_timer(.33).timeout
+		await get_tree().create_timer(.5).timeout

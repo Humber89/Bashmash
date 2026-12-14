@@ -121,14 +121,14 @@ metadata/_custom_type_script = "uid://ddr2f8v5bu313"
 [sub_resource type="Resource" id="Resource_f6a44"]
 script = ExtResource("33_ok6jj")
 icon = ExtResource("43_0cbny")
-description = "Deal 40 damage to Bunnal each full crank to have them tap into dark magic and make a blood explosion."
+description = "Deal 20 damage to Bunnal each full crank (Can't kill Bunnal) to have them tap into dark magic and make a blood explosion which deals 25 damage to all close enemies and heals Bunnal 7 hp per hit enemy."
 node_to_show = "blood_Crank"
 metadata/_custom_type_script = "uid://ddr2f8v5bu313"
 
 [sub_resource type="Resource" id="Resource_xak8u"]
 script = ExtResource("33_ok6jj")
 icon = ExtResource("45_uypp3")
-description = "Roll the dice to deal 1 to 6 damage to Spirose's target but if a 1 is rolled Spirose takes 12 damage."
+description = "Roll the dice to deal double the roll as damage to Spirose's target but if a 1 is rolled Spirose takes 6 damage."
 node_to_show = "Dice"
 metadata/_custom_type_script = "uid://ddr2f8v5bu313"
 
@@ -163,7 +163,7 @@ metadata/_custom_type_script = "uid://ddr2f8v5bu313"
 [sub_resource type="Resource" id="Resource_gngh3"]
 script = ExtResource("33_ok6jj")
 icon = ExtResource("39_0cp0l")
-description = "Poison will randomly go green, when that happens the posion button must be pressed within 4 seconds or else a random hero will take 70 damage."
+description = "Poison will randomly go green, when that happens the posion button must be pressed within 4 seconds or else a random hero will take 90 damage over 9 seconds."
 node_to_show = "Poison"
 metadata/_custom_type_script = "uid://ddr2f8v5bu313"
 
