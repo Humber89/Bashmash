@@ -16,7 +16,7 @@ res://fireball_explosion.tscn::6e7df6ad510e5a5fd1a05f93f8ca50f9::1797283000::res
 res://Fireball_shot.tscn::4766a3e4afc231488dfb88d962a04574::1797133826::res://.godot/exported/133200997/export-a535e8ef8e2df9fe8ca40382cf7f3ebc-Fireball_shot.scn
 res://heal_button.tscn::c0c52f4b85f45a6fcfd3970774ef60cc::1796818479::res://.godot/exported/133200997/export-5959301d8128816108ef944f489d1cd4-heal_button.scn
 res://heal_efficiancy_dial.tscn::4b885de7c97d0cbdf68322fc96cba154::1797138357::res://.godot/exported/133200997/export-9c6c6f3ede29815fad79c7ef37d990f4-heal_efficiancy_dial.scn
-res://main.tscn::e2583c9d8950c67b8b96691669f34c5b::1797283928::res://.godot/exported/133200997/export-3070c538c03ee49b7677ff960a3f5195-main.scn
+res://main.tscn::e2583c9d8950c67b8b96691669f34c5b::1797285383::res://.godot/exported/133200997/export-3070c538c03ee49b7677ff960a3f5195-main.scn
 res://main_menu.tscn::463ad6675a7fac1a2b5b5569834aab00::1797283153::res://.godot/exported/133200997/export-8b03550a1e82db90fe95208a9e9dbb82-main_menu.scn
 res://mana_button.tscn::dec96d1b2c69f802c39fcfe90231f85b::1797133826::res://.godot/exported/133200997/export-7b9f0b479723622f4692d06170d1767c-mana_button.scn
 res://mana_shield_switch.tscn::9eb6915b2ebc214ee093e3b710969ace::1796905035::res://.godot/exported/133200997/export-d69863187af0bccec4155a5db7b04383-mana_shield_switch.scn
